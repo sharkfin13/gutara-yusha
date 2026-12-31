@@ -251,7 +251,7 @@ nav button.on{background:#c99a3e33}
 #title label{font-size:13px;font-weight:700;color:#fff;text-shadow:0 0 6px #000}
 #title input,#setname{font-size:18px;padding:8px;border-radius:10px;border:2px solid #c99a3e;background:#15112ae6;color:#fff;text-align:center;min-width:0}
 #setname{flex:1;font-size:15px;padding:4px}
-#start{font-size:22px;font-weight:900;padding:12px;background:linear-gradient(#ffe45c,#ff9a2a);color:#4a1a08;animation:sglow .8s infinite alternate}@keyframes sglow{to{box-shadow:0 0 22px 4px #ffe45c}}
+#start{font-size:22px;font-weight:900;padding:12px;background:linear-gradient(#ffe45c,#ff9a2a);color:#4a1a08;box-shadow:0 0 12px 1px #ffe45c99}
 #modal{z-index:18}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .slot{padding:2px;height:96px;display:flex;flex-direction:column;align-items:center;border:2px solid #8f9bb3;border-radius:10px;background:#201a37;overflow:hidden;min-width:0}
@@ -665,7 +665,6 @@ const MON={
 "⛄":()=>C(50,92,32,"#eaf4ff")+C(50,44,28,"#eaf4ff")+P("M24 66q26 12 52 0v12q-26 12-52 0z","#e8556b")+P("M32 20h36L62 2H38z","#4f6fd0")+mf(42)+C(50,92,3,INK),
 };
  // 団員id→画像。用意できた団員は絵の代わりに表示する
-
 /* ===== 着せ替え =====
    見た目を足すとき：IMG(と大きい絵のHD)に画像を入れて、ここに1行足すだけ。
    キーは今の見た目の名前（進化後は "nebo2" のように2が付く）。
@@ -817,7 +816,6 @@ function rankingHtml(){
   const l=[{n:S.name+"(自分)",sc:S.ev.best},...S.guild.map(g=>({n:g.n,sc:g.w===week()?g.sc:0}))].sort((a,b)=>b.sc-a.sc);
   return `<div class="box"><h2>ギルド内ランキング(今週)</h2>${l.map((r,i)=>`<div class="row"><b>${i+1}位</b><div class="grow">${esc(r.n)}</div><b class="gold">${fmt(r.sc)}</b></div>`).join("")}</div>`;
 }
-
 function scenery(){return ""}
 function scene(){const el=$("#stage");if(!el)return;let g=el.querySelector(".bgl");if(!g){g=document.createElement("div");g.className="bgl";el.prepend(g)}g.style.backgroundImage=`url(${BGS[((S.stage-1)/5|0)%4]})`;el.classList.toggle("calm",!!soft)}
 function attack(i){const a=$("#al"+i);if(a){a.classList.remove("atk");void a.offsetWidth;a.classList.add("atk")}}
@@ -923,7 +921,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* --- 音 --- */
 let AC=null;
 addEventListener("pointerdown",()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();loadSnd()}}else if(AC.state==="suspended")AC.resume()},true);
-
 const BUF={},played={},SOFT={boom:.62,rush:.75,charge:.8,kill:.85,killA:.85,killC:.7,ult:.75,warn:.8};let OUT=null,loading=false;
 function loadSnd(){if(!AC||loading)return;loading=true;const c=AC.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=6;const m=AC.createGain();m.gain.value=.76;c.connect(m).connect(AC.destination);OUT=c;
   for(const k in SND)AC.decodeAudioData(Uint8Array.from(atob(SND[k]),ch=>ch.charCodeAt(0)).buffer).then(b=>BUF[k]=b)}
@@ -1319,8 +1316,15 @@ addEventListener("keydown",ev=>{if((ev.code!=="Space"&&ev.code!=="Enter")||ev.re
   if($("#raid"))return use(()=>tapAt($("#raid .rboss")));
   if(sm)return use(()=>(sm.querySelector(".label button, .stagebox button")||sm).click());
   if(md){const b=$("#mbox button.main")||$("#mbox [data-a=close]");if(b)use(()=>b.click());return}
-  if(curTab==="home"&&$("#stage")&&!$("#detail")){if(ev.code==="Enter"&&gauge>=100)return use(()=>ult());if($("#enemy"))use(()=>tapAt($("#enemy")))}});
+  if(curTab==="home"&&$("#stage")&&!$("#detail")&&!$("#title")){if(ev.code==="Enter"&&gauge>=100)return use(()=>ult());if($("#enemy"))use(()=>tapAt($("#enemy")))}});
 
+/* --- スタート画面 --- */
+function titleScreen(){const t=add(document.body,"title",`<div class="tbg" style="background-image:url(${BGS[Math.floor((S.stage-1)/5)%BGS.length]})"></div>
+  <h1><small>だらだら放置RPG</small><span>ぐうたら</span><span>勇者団</span></h1>
+  <div class="tparty">${S.party.slice(0,4).map((id,i)=>`<div style="animation-delay:${.35+i*.1}s">${art(akey({id,evo:S.own[id]?.evo,...CHARS.find(c=>c.id===id)}))}</div>`).join("")}</div>
+  <form><label for="pname">あなたの名前</label><input id="pname" maxlength="10" placeholder="10文字まで" autocomplete="off" value="${S.name==="ななし団長"?"":esc(S.name)}"><button id="start" type="submit">${isNew?"はじめる":"つづきから"}</button></form>`);
+  t.id="title";t.querySelector("form").onsubmit=ev=>{ev.preventDefault();setName($("#pname").value);save();t.classList.add("out");setTimeout(()=>{play("win",{vol:.6});t.remove()},350);render()}}
+titleScreen();
 let last=Date.now(),acc=0;
 setInterval(()=>{
   const now=Date.now(),gap=(now-last)/1000;last=now;
