@@ -253,6 +253,10 @@ nav button.on{background:#c99a3e33}
 #setname{flex:1;font-size:15px;padding:4px}
 #start{font-size:22px;font-weight:900;padding:12px;background:linear-gradient(#ffe45c,#ff9a2a);color:#4a1a08;box-shadow:0 0 12px 1px #ffe45c99}
 #modal{z-index:18}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.lu{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:10px;border:2px solid #5ab0ff;background:#15112a}.lu.SR{border-color:#c060ff}.lu.SSR{border-color:#ffc830}
+.lu .pic{height:110px;width:100%;display:flex;justify-content:center}.lu .pic>*{max-width:100%;max-height:100%;object-fit:contain}.lu b{font-size:14px}.lu small{font-size:11px;text-align:center}
+.uptoast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;background:#15112a;border:2px solid #c99a3e;color:#ffe45c;font-weight:900;padding:10px 18px;border-radius:20px;white-space:nowrap}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .slot{padding:2px;height:96px;display:flex;flex-direction:column;align-items:center;border:2px solid #8f9bb3;border-radius:10px;background:#201a37;overflow:hidden;min-width:0}
 .slot.SR{border-color:#c98bff}.slot.SSR{border-color:var(--gold)}.slot .art-img,.slot .art{height:72px;width:100%}.slot span{font-size:10px;white-space:nowrap}.slot.empty{justify-content:center;font-size:26px;color:var(--sub);border-style:dashed}
@@ -541,8 +545,9 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script src="data1.js"></script>
-<script src="data2.js"></script>
+<script>window.BUILD="052891494579"</script>
+<script src="data1.js?v=052891494579"></script>
+<script src="data2.js?v=052891494579"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -664,7 +669,6 @@ const MON={
 "🐙":()=>[10,30,50,70,90].map((x,i)=>L(`M${40+i*5} 80Q${x} 100 ${x+(i<3?-6:6)} 120`,"#d0486a",11)).join("")+EL(50,52,38,42,"#e8607f")+mf(58)+P("M26 14h48l-4 14H30z","#fff3da"),
 "⛄":()=>C(50,92,32,"#eaf4ff")+C(50,44,28,"#eaf4ff")+P("M24 66q26 12 52 0v12q-26 12-52 0z","#e8556b")+P("M32 20h36L62 2H38z","#4f6fd0")+mf(42)+C(50,92,3,INK),
 };
- // 団員id→画像。用意できた団員は絵の代わりに表示する
 /* ===== 着せ替え =====
    見た目を足すとき：IMG(と大きい絵のHD)に画像を入れて、ここに1行足すだけ。
    キーは今の見た目の名前（進化後は "nebo2" のように2が付く）。
@@ -728,17 +732,18 @@ function tick(dt){
   if($("#title"))return;
   if(performance.now()<holdT)return;
   B.time+=dt;skT+=dt;
-  B.ehp-=dpsOf(B.t,B.e.col)*dt;
   if(skT>=4){skT=0;const idx=skW++%B.t.length,u=B.t[idx];skFired($("#al"+idx));
-    B.ehp-=u.atk*3*adv(u.col,B.e.col);
+    {const d=u.atk*3*adv(u.col,B.e.col),b=B;if(curTab==="home"&&!document.hidden)setTimeout(()=>{if(B===b)b.ehp-=d},500);else b.ehp-=d}
     if(u.heal){B.php=Math.min(B.mhp,B.php+u.heal*8);allyNum("+"+fmt(u.heal*8),"heal")}
     shout(u.name+"「"+u.skill+"！」");attack(idx);
     if(curTab==="home"&&!document.hidden){popup(u.atk*3*adv(u.col,B.e.col),true,u.col);if((OPT.cutf?u.rare==="SSR":u.rare!=="R")&&performance.now()-cutT>(OPT.cutf?25000:7000)){cutT=performance.now();cutin(u)}else{skillName(u);homeFx(u)}}
     const f=$("#enemy span");if(f){f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}
   }
-  foeT+=dt;if(foeT>=(B.e.boss?1.2:2.4)){foeT=0;allyNum("-"+fmt(B.e.atk*(B.e.boss?1.2:2.4)),"hurt")}
-  hitT+=dt;if(hitT>=.45&&curTab==="home"&&!document.hidden){hitT=0;const i=hitN++%B.t.length,u=B.t[i];attack(i);popup(u.atk*adv(u.col,B.e.col)*.45*B.t.length,false,u.col)}
-  B.php=Math.min(B.mhp,B.php+(B.t.reduce((s,u)=>s+u.heal,0)-B.e.atk)*dt);
+  const seen=curTab==="home"&&!document.hidden;
+  /* 体力は攻撃が当たった瞬間だけ減る */
+  foeT+=dt;const gap=B.e.boss?1.2:2.4;if(foeT>=gap){foeT-=gap;const d=B.e.atk*gap;B.php-=d;if(seen){allyNum("-"+fmt(d),"hurt");foeHit()}}
+  hitT+=dt;if(hitT>=.45){hitT-=.45;const i=hitN++%B.t.length,u=B.t[i],d=dpsOf(B.t,B.e.col)*.45;B.ehp-=d;if(seen){attack(i);popup(d,false,u.col);const f=$("#enemy span");if(f){f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}}}
+  if(B.php>0)B.php=Math.min(B.mhp,B.php+B.t.reduce((s,u)=>s+u.heal,0)*dt);
   if(B.ehp<=0){
     S.gold+=B.e.gold;S.missions.kills++;S.kill++;
     if(S.stage===S.best){S.best++;S.gem+=B.e.boss?100:10}
@@ -749,6 +754,8 @@ function tick(dt){
     updateHome();shout("力不足…手前で修行します(強くなったら「進む」)");
   }
 }
+function foeHit(){const e=$("#enemy");if(e)e.animate([{translate:"0 0"},{translate:"-26px 10px",offset:.35},{translate:"0 0"}],{duration:260});
+  document.querySelectorAll(".ally").forEach(a=>a.animate([{translate:"0 0",filter:"none"},{translate:"-7px 0",filter:"sepia(1) saturate(4) hue-rotate(-40deg)",offset:.3},{translate:"0 0",filter:"none"}],{duration:300,delay:120}))}
 function offline(){
   const sec=Math.min(8*3600,(Date.now()-S.last)/1000);
   if(sec<60)return;
@@ -792,7 +799,7 @@ chars(){
 },
 gacha(){
   return `<div class="box" style="text-align:center"><div class="bust"><div>${art("maou")}</div><div style="height:135px;width:105px">${art("ten")}</div><div>${art("dora")}</div></div><h2>ぐうたら召喚</h2><p class="sub">SSR 3%／SR 17%／R 80%<br>10連はSR以上1人確定。あと${60-S.pity}回以内にSSR確定。<br>かぶった団員は★が上がる(最大★5、それ以降は💎30返却)</p>
-  <p class="line"><button class="main" data-a="pull" data-v="1" ${S.gem<150?"disabled":""}>1回 💎150</button> <button class="main" data-a="pull" data-v="10" ${S.gem<1500?"disabled":""}>10回 💎1500</button></p><p><button data-a="quick" class="qkg">${qkLabel()}</button></p><p class="sub">課金はありません。💎はステージ初クリア・ログイン・ミッション・イベントでもらえます。</p></div>`;
+  <p class="line"><button class="main" data-a="pull" data-v="1" ${S.gem<150?"disabled":""}>1回 💎150</button> <button class="main" data-a="pull" data-v="10" ${S.gem<1500?"disabled":""}>10回 💎1500</button></p><p><button data-a="lineup">📋 ラインナップを見る</button></p><p><button data-a="quick" class="qkg">${qkLabel()}</button></p><p class="sub">課金はありません。💎はステージ初クリア・ログイン・ミッション・イベントでもらえます。</p></div>`;
 },
 story(){
   const TEASE=["すべてはここから","名前会議。鷹の団はアリなのか","魔王、まさかのレジ打ち","目覚ましを配らせていたのは誰？","一度入ったら出られない恐怖の罠","時給の出ない最終決戦"];
@@ -1300,6 +1307,8 @@ const skinModal=id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo),key=akey(u),
   ${list.length<2?'<p class="sub">新しい見た目は準備中です。増えるとここで選べます。</p>':""}<button data-a="close">とじる</button>`)};
 A.skin=skinModal;
 A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();skinModal(id)};
+A.lineup=()=>{const ban=typeof gb==="string"?gb:"",pool=CHARS.filter(c=>(c.g||"")===ban),rate={SSR:3,SR:17,R:80};
+  modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
 A.quick=()=>{OPT.quick=!OPT.quick;saveOpt()};
 /* --- PC：右側の編成一覧 --- */
 const side=add(document.body,"","");side.id="side";
@@ -1324,7 +1333,14 @@ function titleScreen(){const t=add(document.body,"title",`<div class="tbg" style
   <div class="tparty">${S.party.slice(0,4).map((id,i)=>`<div style="animation-delay:${.35+i*.1}s">${art(akey({id,evo:S.own[id]?.evo,...CHARS.find(c=>c.id===id)}))}</div>`).join("")}</div>
   <form><label for="pname">あなたの名前</label><input id="pname" maxlength="10" placeholder="10文字まで" autocomplete="off" value="${S.name==="ななし団長"?"":esc(S.name)}"><button id="start" type="submit">${isNew?"はじめる":"つづきから"}</button></form>`);
   t.id="title";t.querySelector("form").onsubmit=ev=>{ev.preventDefault();setName($("#pname").value);save();t.classList.add("out");setTimeout(()=>{play("win",{vol:.6});t.remove()},350);render()}}
-titleScreen();
+if(!(location.search.startsWith("?v=")&&window.BUILD))titleScreen();
+if(window.BUILD&&location.protocol!=="file:"){let busy=false;const check=async()=>{if(busy)return;try{
+    const v=(await(await fetch("version.txt?t="+Date.now(),{cache:"no-store"})).text()).trim();
+    if(!/^[0-9a-f]{12}$/.test(v)||v===window.BUILD||sessionStorage.getItem("gutara-upd")===v)return;
+    if(allOut||$(".summon")||$("#raid")||$("#title")||$("#modal").style.display==="flex")return;
+    busy=true;sessionStorage.setItem("gutara-upd",v);save();add(document.body,"uptoast","ゲームを更新します…");
+    setTimeout(()=>{save();const L=FRAMED?parent.location:location;L.replace(L.pathname+"?v="+v)},1500)}catch(e){}};
+  setInterval(check,30000);addEventListener("focus",check);setTimeout(check,3000)}
 let last=Date.now(),acc=0;
 setInterval(()=>{
   const now=Date.now(),gap=(now-last)/1000;last=now;
