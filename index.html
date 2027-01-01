@@ -551,14 +551,14 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="23c005acd15e"</script>
-<script src="data1.js?v=23c005acd15e"></script>
-<script src="data2.js?v=23c005acd15e"></script>
-<script src="data3.js?v=23c005acd15e"></script>
-<script src="data4.js?v=23c005acd15e"></script>
-<script src="data5.js?v=23c005acd15e"></script>
-<script src="data6.js?v=23c005acd15e"></script>
-<script src="data7.js?v=23c005acd15e"></script>
+<script>window.BUILD="ba8ee5ba1947"</script>
+<script src="data1.js?v=ba8ee5ba1947"></script>
+<script src="data2.js?v=ba8ee5ba1947"></script>
+<script src="data3.js?v=ba8ee5ba1947"></script>
+<script src="data4.js?v=ba8ee5ba1947"></script>
+<script src="data5.js?v=ba8ee5ba1947"></script>
+<script src="data6.js?v=ba8ee5ba1947"></script>
+<script src="data7.js?v=ba8ee5ba1947"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -1456,23 +1456,38 @@ function accHTML(){
 const accShow=m=>{accMsg=m;if(document.querySelector('[data-a^="acc"]'))settings()};
 A.accOpen=()=>{accOpen=true;accMsg="";settings()};
 const accApply=(data,a)=>{const o=JSON.parse(data);if(!o||!o.own||!o.party)return false;noSave=true;localStorage.setItem(KEY,data);accSet({...a,at:o.last});location.reload();return true};
-/* ほかの端末が後から保存していたらそれを読み込み、そうでなければこの端末の分を保存する */
+/* 同時に遊べるのは1か所だけ。開いた端末が使用権を持ち、ほかは止まる。古いサーバーでは従来の動き */
+const SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+let accMine=false,accOld=false,accLocked=false,accTimer=0;
+function accLock(){
+  if(accLocked)return;accLocked=true;noSave=true;
+  const d=document.createElement("div");d.id="acclock";
+  d.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(20,14,34,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#f6efdc";
+  d.innerHTML='<h2>ほかの端末で遊んでいます</h2><p>同時には遊べません。<br>ここで続けると最新の状態を読み込み、<br>もう片方は止まります。</p><button class="main" onclick="location.reload()">ここで続ける</button>';
+  document.body.appendChild(d);
+}
+/* manual=「今すぐ保存」を押した時 */
 async function accSync(manual){
-  const a=accGet();if(!a||!accOn()||accBusy)return;accBusy=true;
+  const a=accGet();if(!a||!accOn()||accBusy||accLocked)return;
+  if(!accMine&&!accOld&&document.hidden)return;
+  accBusy=true;
   try{
-    const r=await accCall({act:"load",name:a.n,code:a.c});
-    if(!r.ok){if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
-    let cl=null;try{cl=JSON.parse(r.data)}catch(e){}
-    if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
+    if(!accMine){
+      const r=await accCall({act:accOld?"load":"open",name:a.n,code:a.c,session:SID});
+      if(!r.ok){if(r.error==="bad"&&!accOld){accOld=true;return}if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
+      let cl=null;try{cl=JSON.parse(r.data)}catch(e){}
+      if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
+      if(!accOld)accMine=true;
+    }
     save();const d=JSON.stringify(S),at=S.last;
-    const w=await accCall({act:"save",name:a.n,code:a.c,data:d});
-    if(w.ok)accSet({...a,at});
+    const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID});
+    if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
 }
 A.accNew=async()=>{if(accBusy)return;if($("#setname"))setName($("#setname").value);const n=S.name;if(n==="ななし団長")return accShow("先に、上の「あなたの名前」を入れてください");accBusy=true;accShow("作っています…");
-  save();const d=JSON.stringify(S),at=S.last,r=await accCall({act:"register",name:n,data:d});accBusy=false;
-  if(r.ok){accSet({n,c:r.code,at});accShow("できました。パスコードをメモしておいてね")}else accShow(r.error==="name"?"名前は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください。上の「あなたの名前」を直してね":r.error==="taken"?"その名前はもう使われています。上の「あなたの名前」を変えてね":ACC_ERR[r.error]||ACC_ERR.net)};
+  save();const d=JSON.stringify(S),at=S.last,r=await accCall({act:"register",name:n,data:d,session:SID});accBusy=false;
+  if(r.ok){accSet({n,c:r.code,at});accMine=true;accShow("できました。パスコードをメモしておいてね")}else accShow(r.error==="name"?"名前は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください。上の「あなたの名前」を直してね":r.error==="taken"?"その名前はもう使われています。上の「あなたの名前」を変えてね":ACC_ERR[r.error]||ACC_ERR.net)};
 let accPending=null;
 A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(accBusy)return;accInName=n;accBusy=true;accShow("確認しています…");
   const r=await accCall({act:"load",name:n,code:c});accBusy=false;
@@ -1484,13 +1499,15 @@ A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.va
 A.accYes=()=>{if(accPending)accApply(accPending.data,accPending.a)};
 A.accSync=()=>{accShow("保存しています…");accSync(true)};
 A.accOff=()=>{modal('<h2>連携をやめる？</h2><p class="line">この端末のデータはそのまま残ります。もう一度つなぐにはパスコードが必要なので、メモしてからにしてね。</p><div class="wide"><button class="main" data-a="accOffYes">やめる</button><button data-a="close">もどる</button></div>')};
-A.accOffYes=()=>{accSet(null);accMsg="";settings()};
+A.accOffYes=()=>{accSet(null);accMine=false;accMsg="";settings()};
 A.accDel=()=>{const a=accGet();if(!a)return;modal(`<h2>アカウントを削除する？</h2><p class="line">「${esc(a.n)}」の引き継ぎ用データをサーバーから消します。元には戻せません。</p><p class="line">この端末で遊んでいるデータはそのまま残ります。</p><div class="wide"><button class="main" data-a="accDelYes">削除する</button><button data-a="accDelNo">もどる</button></div>`)};
 A.accDelNo=()=>settings();
 A.accDelYes=async()=>{const a=accGet();if(!a)return settings();settings();if(accBusy)return accShow("通信中です。少し待ってからもう一度押してください");accBusy=true;accShow("削除しています…");
   const r=await accCall({act:"delete",name:a.n,code:a.c});accBusy=false;
-  if(r.ok){accSet(null);accOpen=false;accShow("アカウントを削除しました")}else accShow(ACC_ERR[r.error]||"削除できませんでした。時間をおいてもう一度試してください")};
-setTimeout(()=>accSync(false),1500);setInterval(()=>accSync(false),90000);
+  if(r.ok){accSet(null);accMine=false;accOpen=false;accShow("アカウントを削除しました")}else accShow(ACC_ERR[r.error]||"削除できませんでした。時間をおいてもう一度試してください")};
+setTimeout(()=>accSync(false),800);setInterval(()=>accSync(false),15000);
+/* 操作した少し後にも保存する(ガチャや強化がすぐ反映されるように) */
+addEventListener("click",()=>{if(!accMine)return;clearTimeout(accTimer);accTimer=setTimeout(()=>accSync(false),2500)},true);
 addEventListener("visibilitychange",()=>accSync(false));
 let last=Date.now(),acc=0;
 setInterval(()=>{
