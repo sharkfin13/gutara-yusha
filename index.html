@@ -99,10 +99,7 @@ nav button.on{background:#c99a3e33}
 .art-img.foe{object-position:50% 100%}
 #enemy{width:46%}#enemy.boss{width:48%;height:80%}
 /* ===== 演出 ===== */
-#lost{position:absolute;z-index:15;cursor:default}#lost.card{inset:0;display:flex;align-items:center;justify-content:center;background:#0a0414d9}
-#lost .lbox{width:min(92%,340px);max-height:100%;overflow-y:auto;text-align:center;background:#2a1a46;border:3px solid #ff6a5a;border-radius:14px;padding:10px 12px;color:#fff}
-#lost h3{margin:0;font-size:28px;color:#ff8a7a}#lost p{margin:5px 0}#lost .who{font-size:16px;font-weight:900}#lost .now{font-size:15px;color:#ffe08a}
-#lost .lbar{height:12px;border-radius:8px;background:#0006;overflow:hidden}#lost .lbar i{display:block;height:100%;background:#ff5a4a}
+#lost{position:absolute;z-index:15}
 #lost.chip{left:8px;pointer-events:none;display:flex;align-items:center;gap:8px;background:#1c2f52ee;border:2px solid #6ab8ff;border-radius:12px;padding:4px 12px 4px 6px;color:#fff}
 #lost.chip img{width:64px;height:64px;object-fit:contain}#lost.chip b{font-size:18px;white-space:nowrap}#lost.chip .tag{font-size:16px}
 .wide .rebtn{font-weight:900;min-width:0;white-space:nowrap}
@@ -554,10 +551,10 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="2c116ba7d3a9"</script>
-<script src="data1.js?v=2c116ba7d3a9"></script>
-<script src="data2.js?v=2c116ba7d3a9"></script>
-<script src="data3.js?v=2c116ba7d3a9"></script>
+<script>window.BUILD="16dce2a0c251"</script>
+<script src="data1.js?v=16dce2a0c251"></script>
+<script src="data2.js?v=16dce2a0c251"></script>
+<script src="data3.js?v=16dce2a0c251"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -745,7 +742,6 @@ function tick(dt){
   if(!B)newBattle();
   if($("#title"))return;
   if(performance.now()<holdT)return;
-  if($("#lost.card"))return; /* 負けた表示を読んでいる間は止める */
   B.time+=dt;skT+=dt;
   if(skT>=4){skT=0;const idx=skW++%B.t.length,u=B.t[idx];skFired($("#al"+idx));
     {const d=u.atk*3*adv(u.col,B.e.col),b=B;if(curTab==="home"&&!document.hidden)setTimeout(()=>{if(B===b)b.ehp-=d},500);else b.ehp-=d}
@@ -766,7 +762,7 @@ function tick(dt){
     if(S.auto)S.stage++;
     const boss=B.e.boss;FX.kill(B.e);if(boss&&curTab==="home"&&!document.hidden)holdT=performance.now()+1600;newBattle();updateHome();if(B.e.boss)setTimeout(FX.boss,boss?1600:0);
   }else if(B.php<=0||(B.e.boss&&B.time>30)){
-    if(!S.lost||S.stage>=S.lost.stage)S.lost={stage:S.stage,name:B.e.name,boss:B.e.boss,dead:B.php<=0,left:Math.max(1,Math.ceil(B.ehp/B.e.hp*100)),col:B.e.col,open:B.php<=0};
+    if(!S.lost||S.stage>=S.lost.stage)S.lost={stage:S.stage,name:B.e.name,boss:B.e.boss,dead:B.php<=0,left:Math.max(1,Math.ceil(B.ehp/B.e.hp*100)),col:B.e.col};
     S.stage=Math.max(1,S.stage-1);S.auto=false;newBattle();save();
     updateHome();shout("ステージ"+S.lost.stage+"で負けました");
   }
@@ -860,23 +856,13 @@ function scene(){const el=$("#stage");if(!el)return;let g=el.querySelector(".bgl
 function attack(i){const a=$("#al"+i);if(a){a.classList.remove("atk");void a.offsetWidth;a.classList.add("atk")}}
 let hitT=0,hitN=0;
 /* 負けたときの表示 */
-let lostT=0;
 function lostView(){
   const st=$("#stage"),l=S.lost;if(!st)return;
   $("#lost")?.remove();
-  if(l&&!l.dead)l.open=false;
-  if(!l||(!l.open&&S.stage>=l.stage))return;
-  const who=(l.boss?"ボス「":"「")+l.name+"」",d=document.createElement("div");d.id="lost";d.className=l.open?"card":"chip";
-  d.innerHTML=l.open?`<div class="lbox"><h3>💫 全滅…</h3><p class="who">ステージ${l.stage}の${who}<br>に勝てませんでした</p>
-    <p class="sub">敵の体力は あと<b>${l.left}%</b></p><div class="lbar"><i style="width:${l.left}%"></i></div>
-    <p class="now">いまは<b>ステージ${S.stage}</b>で修行中<br>(自動で先へは止まっています)</p>
-    <p class="sub">団員を強化するか、${tag((l.col+1)%3)}の団員を編成すると勝ちやすくなります</p>
-    <p class="line"><button class="main" data-a="retry">🔁 もう一度挑戦</button><button data-a="train">修行を続ける</button></p></div>`
-    :`${mon("",l.name)}<b>有利 ${tag((l.col+1)%3)}</b>`;
-  d.onpointerdown=ev=>ev.stopPropagation();st.appendChild(d);
-  if(!l.open)d.style.top=($(".foebar").offsetTop+$(".foebar").offsetHeight+4)+"px";
-  if(l.open){for(const e of document.querySelectorAll("#sfxbox>*,#fx>*,#stage>.skname,#stage>.banner,#stage>.elem,.cut2"))e.remove();
-    clearTimeout(lostT);lostT=setTimeout(()=>{if(S.lost===l&&l.open){l.open=false;updateHome()}},10000)}
+  if(!l||S.stage>=l.stage)return;
+  const d=document.createElement("div");d.id="lost";d.className="chip";
+  d.innerHTML=`${mon("",l.name)}<b>有利 ${tag((l.col+1)%3)}</b>`;
+  st.appendChild(d);d.style.top=($(".foebar").offsetTop+$(".foebar").offsetHeight+4)+"px";
 }
 function updateHome(){
   if(curTab!=="home"||!$("#et"))return;const e=B.e;lostView();
@@ -937,7 +923,6 @@ const A={
   board:()=>modal(boardHTML()),
   speed:()=>{S.speed=S.speed===2?1:2;save()},
   retry:()=>{const l=S.lost;if(!l)return;S.stage=l.stage;S.auto=true;S.lost=null;newBattle();updateHome();if(B.e.boss)FX.boss()},
-  train:()=>{if(S.lost)S.lost.open=false;updateHome()},
   prev:()=>{S.stage=Math.max(1,S.stage-1);S.auto=false;newBattle()},
   next:()=>{if(!S.auto){S.auto=true;if(S.stage<S.best)S.stage++;newBattle()}else{S.auto=false}},
   login:()=>{if(S.login.last===day())return;S.gem+=loginGem();S.login={last:day(),n:S.login.n+1}},
