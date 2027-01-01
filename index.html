@@ -255,7 +255,7 @@ nav button.on{background:#c99a3e33}
 #title form{display:flex;flex-direction:column;gap:8px;width:100%;max-width:300px}
 #title label{font-size:13px;font-weight:700;color:#fff;text-shadow:0 0 6px #000}
 #title input,#setname{font-size:18px;padding:8px;border-radius:10px;border:2px solid #c99a3e;background:#15112ae6;color:#fff;text-align:center;min-width:0}
-#setname{flex:1;font-size:15px;padding:4px}
+#setname{flex:1;font-size:15px;padding:4px}#accname,#acccode{flex:1;min-width:0;font-size:16px;padding:6px;border-radius:10px;border:2px solid #c99a3e;background:#15112ae6;color:#fff;text-align:center}
 #start{font-size:22px;font-weight:900;padding:12px;background:linear-gradient(#ffe45c,#ff9a2a);color:#4a1a08;box-shadow:0 0 12px 1px #ffe45c99}
 #modal{z-index:18}
 .gcard{margin-bottom:10px}
@@ -551,11 +551,11 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="d5b396c80569"</script>
-<script src="data1.js?v=d5b396c80569"></script>
-<script src="data2.js?v=d5b396c80569"></script>
-<script src="data3.js?v=d5b396c80569"></script>
-<script src="data4.js?v=d5b396c80569"></script>
+<script>window.BUILD="1b674bbebfcc"</script>
+<script src="data1.js?v=1b674bbebfcc"></script>
+<script src="data2.js?v=1b674bbebfcc"></script>
+<script src="data3.js?v=1b674bbebfcc"></script>
+<script src="data4.js?v=1b674bbebfcc"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -705,7 +705,7 @@ const fresh=()=>({gold:0,gem:1500,stage:1,best:1,kill:0,auto:true,own:{nebo:{lv:
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}
 const localStorage_has=()=>{try{return !!localStorage.getItem(KEY)}catch(e){return true}};
-const save=()=>{S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function rollover(){
   if(S.ev.week!==week()){S.ev={week:week(),tries:{},best:0,got:[]}}
   if(S.missions.day!==day())S.missions={day:day(),kills:0,pulls:0,got:[]};
@@ -966,7 +966,7 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;
   rollover();const a=b.dataset.a;A[a](b.dataset.v);save();
   if(a==="copy"){b.textContent="コピーしました";return}
-  if(["ult","mute","se","opt","pick"].includes(a))return;
+  if(["ult","mute","se","opt","pick"].includes(a)||a.startsWith("acc"))return;
   render();
 });
 const setName=v=>{S.name=String(v).trim().slice(0,10)||"ななし団長"};
@@ -1109,6 +1109,7 @@ function settings(){const sl=(k,n)=>`<label class="vol"><span>${n}</span><input 
   modal(`<h2>⚙️ 設定</h2><label class="vol"><span>あなたの名前</span><input id="setname" maxlength="10" value="${esc(S.name)}"></label>${sl("all","全体")}${sl("tap","タップ攻撃")}${sl("auto","自動攻撃")}${sl("fx","撃破・必殺技・ガチャ")}${sl("ui","ボタン")}
   <p class="sub">画面の演出</p>${ch("soft","",[["","はで"],["1","ひかえめ"]])}
   <p class="sub">必殺技の大きな文字</p>${ch("cutf","",[["","ふつう"],["1","少なめ"]])}
+  ${accHTML()}
   <button data-a="mute">${OPT.mute?"🔇 消音中（押すと音を出す）":"🔊 すべて消音する"}</button> <button class="main" data-a="close">とじる</button>`)}
 A.opt=settings;
 A.pick=v=>{const[k,x]=v.split(":");OPT[k]=x;saveOpt();if(k==="soft"){soft=!!x;settings();return}settings();if(k==="tap")SE.tap();else if(k==="kill")SE.kill();else SE.combo(5)};
@@ -1418,6 +1419,55 @@ if(window.BUILD&&location.protocol!=="file:"){let busy=false;const check=async()
     busy=true;sessionStorage.setItem("gutara-upd",v);save();add(document.body,"uptoast","ゲームを更新します…");
     setTimeout(()=>{save();const L=FRAMED?parent.location:location;L.replace(L.pathname+"?v="+v)},1500)}catch(e){}};
   setInterval(check,30000);addEventListener("focus",check);setTimeout(check,3000)}
+/* --- アカウント連携(公開版だけ) --- */
+const ACC_URL="https://script.google.com/macros/s/AKfycbzMFKTEWhugikTFWMPUOJbf64h7H9ydhAULHh0QthJUnZHYZGavfYnbwi0r-NIzSIhB/exec",AKEY="gutara-acc";
+const accOn=()=>!!window.BUILD&&ACC_URL.startsWith("https://script.google.com/");
+const accGet=()=>{try{return JSON.parse(localStorage.getItem(AKEY))}catch(e){return null}};
+const accSet=v=>{try{v?localStorage.setItem(AKEY,JSON.stringify(v)):localStorage.removeItem(AKEY)}catch(e){}};
+const ACC_ERR={name:"ユーザー名は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください",taken:"そのユーザー名はもう使われています",auth:"ユーザー名かパスコードが違います",locked:"何度も間違えたので10分ほど待ってください",full:"いまは新しく登録できません。時間をおいてください",big:"データが大きすぎて保存できません",net:"通信できませんでした。電波を確認してください"};
+const accCall=async q=>{try{const r=await fetch(ACC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q),redirect:"follow"});return await r.json()}catch(e){return{ok:false,error:"net"}}};
+let accMsg="",accBusy=false;
+function accHTML(){
+  const head='<p class="sub">アカウント連携</p>';
+  if(!accOn())return head+'<p class="sub">公開版のページで使えます。</p>';
+  const a=accGet(),msg=accMsg?`<p class="line">${esc(accMsg)}</p>`:"";
+  if(a)return head+`<p class="line">連携中：<b>${esc(a.n)}</b><br>パスコード：<b class="gold" style="user-select:all;letter-spacing:2px">${esc(a.c)}</b></p><p class="sub">別の端末で続きを遊ぶときに、この2つを入れます。人に教えないでね。</p>${msg}<div class="wide"><button data-a="accSync">今すぐ保存</button><button data-a="accOff">連携をやめる</button></div>`;
+  return head+`<label class="vol"><span>ユーザー名</span><input id="accname" maxlength="12" autocomplete="off" placeholder="2〜12文字"></label><div class="wide"><button class="main" data-a="accNew">新しく登録する</button></div>
+  <p class="sub">ほかの端末の続きから遊ぶ場合は、上にユーザー名、下にパスコード</p><label class="vol"><span>パスコード</span><input id="acccode" maxlength="14" autocomplete="off" placeholder="10文字"></label><div class="wide"><button data-a="accIn">引き継ぐ</button></div>${msg}`;
+}
+const accShow=m=>{accMsg=m;if($("#accname")||document.querySelector('[data-a="accSync"],[data-a="accOff"]'))settings()};
+const accApply=(data,a)=>{const o=JSON.parse(data);if(!o||!o.own||!o.party)return false;noSave=true;localStorage.setItem(KEY,data);accSet({...a,at:o.last});location.reload();return true};
+/* ほかの端末が後から保存していたらそれを読み込み、そうでなければこの端末の分を保存する */
+async function accSync(manual){
+  const a=accGet();if(!a||!accOn()||accBusy)return;accBusy=true;
+  try{
+    const r=await accCall({act:"load",name:a.n,code:a.c});
+    if(!r.ok){if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
+    let cl=null;try{cl=JSON.parse(r.data)}catch(e){}
+    if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
+    save();const d=JSON.stringify(S),at=S.last;
+    const w=await accCall({act:"save",name:a.n,code:a.c,data:d});
+    if(w.ok)accSet({...a,at});
+    if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
+  }finally{accBusy=false}
+}
+A.accNew=async()=>{const n=($("#accname")?.value||"").trim();if(accBusy)return;accBusy=true;accShow("登録しています…");
+  save();const d=JSON.stringify(S),at=S.last,r=await accCall({act:"register",name:n,data:d});accBusy=false;
+  if(r.ok){accSet({n,c:r.code,at});accShow("登録しました。パスコードをメモしておいてね")}else accShow(ACC_ERR[r.error]||ACC_ERR.net)};
+let accPending=null;
+A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(accBusy)return;accBusy=true;accShow("確認しています…");
+  const r=await accCall({act:"load",name:n,code:c});accBusy=false;
+  if(!r.ok)return accShow(ACC_ERR[r.error]||ACC_ERR.net);
+  let o=null;try{o=JSON.parse(r.data)}catch(e){}
+  if(!o||!o.own)return accShow("セーブデータが読めませんでした");
+  accPending={data:r.data,a:{n,c}};accMsg="";
+  modal(`<h2>このデータに引き継ぐ？</h2><p class="line">${esc(o.name||n)}　ステージ${+o.best||1}　団員${Object.keys(o.own).length}人</p><p class="line">この端末の今のデータは消えて、上のデータになります。</p><div class="wide"><button class="main" data-a="accYes">引き継ぐ</button><button data-a="close">やめる</button></div>`)};
+A.accYes=()=>{if(accPending)accApply(accPending.data,accPending.a)};
+A.accSync=()=>{accShow("保存しています…");accSync(true)};
+A.accOff=()=>{modal('<h2>連携をやめる？</h2><p class="line">この端末のデータはそのまま残ります。もう一度つなぐにはパスコードが必要なので、メモしてからにしてね。</p><div class="wide"><button class="main" data-a="accOffYes">やめる</button><button data-a="close">もどる</button></div>')};
+A.accOffYes=()=>{accSet(null);accMsg="";settings()};
+setTimeout(()=>accSync(false),1500);setInterval(()=>accSync(false),90000);
+addEventListener("visibilitychange",()=>accSync(false));
 let last=Date.now(),acc=0;
 setInterval(()=>{
   const now=Date.now(),gap=(now-last)/1000;last=now;
