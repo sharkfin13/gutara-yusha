@@ -564,6 +564,11 @@ body.has-side{padding-right:264px}
 .detail.GR{background:linear-gradient(#a03ac8,#4a1458 45%,#15112a 75%)}
 .slot.GR,.lu.GR{border-color:#ff8ae8}
 .ccard.GR::after{animation:none;content:none}
+.lendh{margin:10px 0 4px;font-weight:bold;color:var(--gold)}.lendgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.lendgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;margin:0;min-width:0;border-width:2px}.lendgrid button span{display:block;width:100%;height:76px}.lendgrid .art-img,.lendgrid .art{width:100%;height:76px;object-fit:contain}
+.lendgrid b{font-size:12px;line-height:1.3}.lendgrid small{font-size:11px}.lendgrid i{font-style:normal;padding:0 4px;border-radius:4px}.lendgrid button.sel{outline:3px solid #6fe08a;outline-offset:-1px}.lendgrid button.sel b::before{content:"✔ "}
+.tix{text-align:center;font-size:18px}.tix b{font-size:28px;color:var(--gold);margin:0 4px}.tix small{display:block;font-size:12px;color:var(--sub)}
+.sklist{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 0;border-bottom:1px solid #ffffff22}.sklist>span{flex:0 0 56px;height:70px}.sklist .art-img,.sklist .art{width:56px;height:70px;object-fit:contain}.sklist>div{flex:1;min-width:0}.sklist p{margin:0}.sklist em{display:block;font-style:normal;font-weight:bold;font-size:16px;color:var(--gold)}.sklist small{display:block;font-size:12px}.sklist i{font-style:normal;font-size:11px;padding:0 4px;border-radius:4px}.sklist i.heal{background:#2f8f4f;color:#d8ffe0}.sklist.no>span{filter:grayscale(1) brightness(.6)}
 </style>
 </head>
 <body>
@@ -573,15 +578,15 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="d23ae2663dc5"</script>
-<script src="data1.js?v=d23ae2663dc5"></script>
-<script src="data2.js?v=d23ae2663dc5"></script>
-<script src="data3.js?v=d23ae2663dc5"></script>
-<script src="data4.js?v=d23ae2663dc5"></script>
-<script src="data5.js?v=d23ae2663dc5"></script>
-<script src="data6.js?v=d23ae2663dc5"></script>
-<script src="data7.js?v=d23ae2663dc5"></script>
-<script src="data8.js?v=d23ae2663dc5"></script>
+<script>window.BUILD="6949c8e68fe4"</script>
+<script src="data1.js?v=6949c8e68fe4"></script>
+<script src="data2.js?v=6949c8e68fe4"></script>
+<script src="data3.js?v=6949c8e68fe4"></script>
+<script src="data4.js?v=6949c8e68fe4"></script>
+<script src="data5.js?v=6949c8e68fe4"></script>
+<script src="data6.js?v=6949c8e68fe4"></script>
+<script src="data7.js?v=6949c8e68fe4"></script>
+<script src="data8.js?v=6949c8e68fe4"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -868,11 +873,12 @@ chars(){
   return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
+  <div class="wide"><button data-a="skills">📜 必殺技表</button></div>
   <div class="cgrid">${list.map(card).join("")}</div>
   <p class="sub" style="text-align:center">集めた団員 ${Object.keys(S.own).filter(i=>!CH[i].base).length}/${CHARS.length}　神寝 ${Object.keys(S.own).filter(i=>CH[i].base).length}/${Object.keys(EVO).length}　色の相性：赤→緑→青→赤（有利1.5倍）</p>`;
 },
 gacha(){
-  const ev=eventNow(),nx=eventNext();
+  const ev=eventNow(),nx=eventNext(),tix=`<div class="box tix">🎟️ 衣装チケット <b>${S.coin||0}</b>枚<small>衣装の開放は20枚。ガールズ・ボーイズ召喚を1回引くと1枚増えます</small></div>`;
   const card=ban=>{const lock=ban&&!ev,pity=(ban?S.pity2:S.pity)||0;
     const bust=ban==="girl"?["hiru_ny","yoru_ny","mofu_ny"]:ban==="boy"?["suya_ny","teru_ny","negu_ny"]:["maou","ten","dora"];
     const title=ban?(ban==="girl"?"ガールズ":"ボーイズ")+"召喚"+(ev?`（${ev[0]}）`:""):"ぐうたら召喚";
@@ -882,7 +888,7 @@ gacha(){
     <p class="sub">あと${60-pity}回以内にSSR確定${ban?"（ガールズ・ボーイズ共通）":""}</p>
     <p class="line"><button class="main" data-a="pull" data-v="1:${ban}" ${lock||S.gem<150?"disabled":""}>1回 💎150</button> <button class="main" data-a="pull" data-v="10:${ban}" ${lock||S.gem<1500?"disabled":""}>10回 💎1500</button></p>
     <p><button data-a="lineup" data-v="${ban}">📋 ラインナップを見る</button></p></div>`};
-  return ["","girl","boy"].map(card).join("")+`<div class="box" style="text-align:center"><p><button data-a="quick" class="qkg">${qkLabel()}</button></p>
+  return tix+["","girl","boy"].map(card).join("")+`<div class="box" style="text-align:center"><p><button data-a="quick" class="qkg">${qkLabel()}</button></p>
   <p class="sub">SSR 3%／SR 17%／R 80%<br>10連はSR以上1人確定。<br>かぶった団員は★が上がる(最大★5、それ以降は💎30返却)</p>
   <p class="sub">ガールズ・ボーイズは1回引くごとに🎟️1枚。20枚で、団員画面の「着せ替え」から衣装を開放<br>いま 🎟️<b class="gold">${S.coin||0}</b></p>
   <p class="sub">課金はありません。💎はステージ初クリア・ログイン・ミッション・イベントでもらえます。</p></div>`;
@@ -901,7 +907,7 @@ event(){
   <button class="main" data-a="raid" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button><p class="sub">挑戦ごとに💎50。ベストは「ギルド」のランキングに載ります。</p></div>`+rankingHtml();
 },
 guild(){
-  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><label class="sub">貸し出す団員（タップで選ぶ）</label><div class="lendrow">${Object.keys(S.own).map(id=>`<button data-a="lend" data-v="${id}" class="${S.lend===id?"main":""}">${CH[id].name}</button> `).join("")}</div>
+  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><label class="sub">貸し出す団員（タップで選ぶ）</label>${lendHTML()}
   <textarea id="mycode" readonly rows="4" onclick="this.select()">${myCode()}</textarea><button data-a="copy">コードをコピー</button><p class="sub">このコードを友達に送ると、友達があなたの団員を借りられます。強化やスコア更新のあとは送り直してください。</p></div>
   <div class="box"><h2>友達を登録</h2><textarea id="fcode" rows="3" placeholder="友達のコードをはりつけ"></textarea><button class="main" data-a="add">登録・更新</button></div>
   <div class="box"><h2>ギルドメンバー</h2>${S.guild.length?S.guild.map((g,i)=>`<div class="row">${face({...CH[g.c],evo:g.e})}<div class="grow"><b>${esc(g.n)}</b> <span class="gst ${S.helper===i?"on":""}">${S.helper===i?"借りている":"借りていない"}</span> <span class="gst ${g.w===week()?"ok":""}">${g.w===week()?"今週の記録あり":"記録が古い"}</span><div class="sub">${g.e&&EVO[g.c]?EVO[g.c].name:CH[g.c].name} Lv${g.l} ★${g.s}</div></div><button data-a="borrow" data-v="${i}" class="${S.helper===i?"main":""}">${S.helper===i?"貸出中":"借りる"}</button><button data-a="del" data-v="${i}">✕</button></div>`).join(""):'<p class="sub">まだだれもいません。コードを交換すると増えます。</p>'}<p class="sub">借りた団員のLvは、自分の団の最高Lv+10まで。</p></div>`+rankingHtml();
@@ -951,6 +957,9 @@ function paint(){
 function modal(h){$("#mbox").innerHTML=h;$("#modal").style.display="flex"}
 const loginGem=()=>[150,150,200,200,250,300,600][S.login.n%7];
 /* ===== コード ===== */
+/* 貸し出す団員はシリーズごとに分けて、レア度の高い順に並べる */
+const lendHTML=()=>{const rk={R:0,SR:1,SSR:2,GR:3},ids=Object.keys(S.own).sort((a,b)=>rk[CH[b].rare]-rk[CH[a].rare]||S.own[b].lv-S.own[a].lv);
+  return [["神寝",c=>c.base],["ぐうたら",c=>!c.base&&!c.g],["ガールズ",c=>c.g==="girl"],["ボーイズ",c=>c.g==="boy"]].map(([t,f])=>{const l=ids.filter(i=>f(CH[i]));return l.length?`<p class="sub lendh">${t}（${l.length}人）</p><div class="lendgrid">${l.map(id=>`<button data-a="lend" data-v="${id}" class="${CH[id].rare}${S.lend===id?" sel":""}"><span>${art(id)}</span><b>${CH[id].name}</b><small><i class="rb ${CH[id].rare}">${RL(CH[id].rare)}</i> Lv${S.own[id].lv}</small></button>`).join("")}</div>`:""}).join("")};
 const myCode=()=>{const o=S.own[S.lend];return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:0,sc:Math.floor(S.ev.best),w:week()}))))};
 function readCode(t){
   try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.trim().replace(/^GUTA-/,"")),c=>c.charCodeAt(0))));
@@ -1443,6 +1452,8 @@ const skinModal=id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo),key=akey(u),
 A.skin=skinModal;
 A.buyskin=v=>{const[id,k]=v.split(":"),x=(SKINS[id]||[]).find(x=>x.id===k);if(!x||(S.coin||0)<x.cost||(S.skinOwn||[]).includes(k))return;S.coin-=x.cost;(S.skinOwn=S.skinOwn||[]).push(k);SE.up();A.wear(v)};
 A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();refresh();render();skinModal(id)};
+A.skills=()=>{const rk={R:0,SR:1,SSR:2,GR:3};
+  modal(`<h2>📜 必殺技表</h2><p class="sub">必殺技は敵に攻撃の3倍のダメージ。「回復」がつく技は団の体力も回復します。</p><button data-a="close">とじる</button>${[["神寝",c=>c.base],["ぐうたら",c=>!c.base&&!c.g],["ガールズ",c=>c.g==="girl"],["ボーイズ",c=>c.g==="boy"]].map(([t,f])=>`<p class="lendh">${t}</p>`+Object.values(CH).filter(f).sort((a,b)=>rk[b.rare]-rk[a.rare]).map(c=>`<div class="sklist${S.own[c.id]?"":" no"}"><span>${art(c.id)}</span><div><p><b>${c.name}</b> <i class="rb ${c.rare}">${RL(c.rare)}</i>${c.heal?' <i class="heal">回復</i>':""}${S.own[c.id]?"":" <i>未入手</i>"}</p><em>${c.skill}</em><small>${SKD[c.id]||""}</small></div></div>`).join("")).join("")}<button class="main" data-a="close">とじる</button>`);$("#mbox").scrollTop=0};
 A.lineup=v=>{const ban=gb=v||"",pool=CHARS.filter(c=>(c.g||"")===ban),rate={SSR:3,SR:17,R:80};
   modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":S.own[c.id+"2"]?"神寝に進化":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
 A.quick=()=>{OPT.quick=!OPT.quick;saveOpt()};
@@ -1467,7 +1478,7 @@ addEventListener("keydown",ev=>{if((ev.code!=="Space"&&ev.code!=="Enter")||ev.re
 function titleScreen(){const t=add(document.body,"title",`<div class="tbg" style="background-image:url(${BGS[Math.floor((S.stage-1)/5)%BGS.length]})"></div>
   <h1><small>だらだら放置RPG</small><span>ぐうたら</span><span>勇者団</span></h1>
   <div class="tparty">${S.party.slice(0,4).map((id,i)=>`<div style="animation-delay:${.35+i*.1}s">${art(akey({id,evo:S.own[id]?.evo,...CHARS.find(c=>c.id===id)}))}</div>`).join("")}</div>
-  <form><label for="pname">あなたの名前</label><input id="pname" maxlength="10" placeholder="10文字まで" autocomplete="off" value="${S.name==="ななし団長"?"":esc(S.name)}"><button id="start" type="submit">${isNew?"はじめる":"つづきから"}</button></form>`);
+  <form><label for="pname">あなたの名前</label><input id="pname" maxlength="10" placeholder="10文字まで" autocomplete="off" value="${S.name==="ななし団長"?"":esc(S.name)}"><button id="start" type="submit">${isNew?"はじめる":"つづきから"}</button></form>${window.BUILD?'<p style="margin:6px 0 0;font-size:13px;color:#f6efdc;text-shadow:0 1px 3px #000">引き継ぎ用にデータをサーバーに保存します</p>':""}`);
   t.id="title";t.querySelector("form").onsubmit=ev=>{ev.preventDefault();setName($("#pname").value);save();t.classList.add("out");setTimeout(()=>{play("win",{vol:.6});t.remove()},350);render()}}
 if(!(location.search.startsWith("?v=")&&window.BUILD))titleScreen();
 if(window.BUILD&&location.protocol!=="file:"){let busy=false;const check=async()=>{if(busy)return;try{
@@ -1481,7 +1492,7 @@ if(window.BUILD&&location.protocol!=="file:"){let busy=false;const check=async()
 const ACC_URL="https://script.google.com/macros/s/AKfycbzMFKTEWhugikTFWMPUOJbf64h7H9ydhAULHh0QthJUnZHYZGavfYnbwi0r-NIzSIhB/exec",AKEY="gutara-acc";
 const accOn=()=>!!window.BUILD&&ACC_URL.startsWith("https://script.google.com/");
 const accGet=()=>{try{return JSON.parse(localStorage.getItem(AKEY))}catch(e){return null}};
-const accSet=v=>{try{v?localStorage.setItem(AKEY,JSON.stringify(v)):localStorage.removeItem(AKEY)}catch(e){}};
+const accSet=v=>{try{v?(localStorage.removeItem("gutara-accoff"),localStorage.setItem(AKEY,JSON.stringify(v))):localStorage.removeItem(AKEY)}catch(e){}};
 const ACC_ERR={name:"ユーザー名は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください",taken:"そのユーザー名はもう使われています",auth:"名前かパスコードが違います",locked:"何度も間違えたので10分ほど待ってください",full:"いまは新しく登録できません。時間をおいてください",big:"データが大きすぎて保存できません",net:"通信できませんでした。電波を確認してください"};
 const accCall=async q=>{try{const r=await fetch(ACC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q),redirect:"follow"});return await r.json()}catch(e){return{ok:false,error:"net"}}};
 let accMsg="",accBusy=false,accOpen=false,accInName="";
@@ -1491,7 +1502,7 @@ function accHTML(){
   const a=accGet(),msg=accMsg?`<p class="line">${esc(accMsg)}</p>`:"";
   if(a)return head+`<p class="line">引き継ぎ用の名前：<b>${esc(a.n)}</b><br>パスコード：<b class="gold" style="user-select:all;letter-spacing:2px">${esc(a.c)}</b></p><p class="sub">別の端末で続きを遊ぶときに、この2つを入れます。人に教えないでね。</p>${msg}<div class="wide"><button data-a="accSync">今すぐ保存</button><button data-a="accOff">連携をやめる</button></div>`;
   const nm=S.name==="ななし団長"?"":S.name;
-  return head+`<p class="sub">上の「あなたの名前」がユーザー名になります。パスコードは自動で作ります。</p><div class="wide"><button class="main" data-a="accNew">パスコードを作る</button></div>`
+  return head+`<p class="sub">${accOffed()?"この端末は連携が切れています。":"引き継ぎ用のパスコードは自動で作ります。"}</p>`
     +(accOpen?`<p class="sub">前の端末の名前とパスコードを入れてください。</p><label class="vol"><span>名前</span><input id="accname" maxlength="12" autocomplete="off" value="${esc(accInName||nm)}"></label><label class="vol"><span>パスコード</span><input id="acccode" maxlength="14" autocomplete="off" placeholder="10文字"></label><div class="wide"><button data-a="accIn">引き継ぐ</button></div>`
     :`<div class="wide"><button data-a="accOpen">ほかの端末から引き継ぐ</button></div>`)+msg;
 }
@@ -1508,6 +1519,12 @@ function accLock(){
   d.innerHTML='<h2>ほかの端末で遊んでいます</h2><p>同時には遊べません。<br>ここで続けると最新の状態を読み込み、<br>もう片方は止まります。</p><button class="main" onclick="location.reload()">ここで続ける</button>';
   document.body.appendChild(d);
 }
+/* ほかの端末でパスコードが変わった(連携を切られた) */
+function accKick(a){
+  const now=accGet();if(!now||now.c!==a.c||now.n!==a.n)return;
+  accSet(null);accOffSet();accMine=false;accMsg="";
+  modal('<h2>連携が切れました</h2><p class="line">ほかの端末の操作で、この端末の連携が切れました。遊んだデータはこの端末に残っています。</p><p class="sub">もう一度つなぐときは、設定の「ほかの端末から引き継ぐ」に新しいパスコードを入れてね。</p><div class="wide"><button class="main" data-a="close">OK</button></div>');
+}
 /* manual=「今すぐ保存」を押した時 */
 async function accSync(manual){
   const a=accGet();if(!a||!accOn()||accBusy||accLocked)return;
@@ -1516,20 +1533,47 @@ async function accSync(manual){
   try{
     if(!accMine){
       const r=await accCall({act:accOld?"load":"open",name:a.n,code:a.c,session:SID});
-      if(!r.ok){if(r.error==="bad"&&!accOld){accOld=true;return}if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
+      if(!r.ok){if(r.error==="bad"&&!accOld){accOld=true;return}if(r.error==="auth"){accKick(a);return}if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
       let cl=null;try{cl=JSON.parse(r.data)}catch(e){}
       if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
       if(!accOld)accMine=true;
     }
     save();const d=JSON.stringify(S),at=S.last;
     const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID});
-    if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}
+    if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
 }
-A.accNew=async()=>{if(accBusy)return;if($("#setname"))setName($("#setname").value);const n=S.name;if(n==="ななし団長")return accShow("先に、上の「あなたの名前」を入れてください");accBusy=true;accShow("作っています…");
-  save();const d=JSON.stringify(S),at=S.last,r=await accCall({act:"register",name:n,data:d,session:SID});accBusy=false;
-  if(r.ok){accSet({n,c:r.code,at});accMine=true;accShow("できました。パスコードをメモしておいてね")}else accShow(r.error==="name"?"名前は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください。上の「あなたの名前」を直してね":r.error==="taken"?"その名前はもう使われています。上の「あなたの名前」を変えてね":ACC_ERR[r.error]||ACC_ERR.net)};
+/* アカウントは自動で作る。ほかの端末から連携を切られた端末では作り直さない */
+const AOFF="gutara-accoff";
+const accOffed=()=>{try{return localStorage.getItem(AOFF)==="1"}catch(e){return true}};
+const accOffSet=()=>{try{localStorage.setItem(AOFF,"1")}catch(e){}};
+let accWait=0;
+async function accAuto(){
+  if(!accOn()||accGet()||accOffed()||accBusy||accLocked||$("#title")||Date.now()<accWait)return;
+  accBusy=true;
+  try{
+    const rnd=()=>String(1000+Math.floor(Math.random()*9000));
+    let base=S.name==="ななし団長"?"":S.name.replace(/[^ぁ-ゖァ-ヺー一-龠々A-Za-z0-9_]/g,"");
+    if(base.length<2)base="団長"+(base||rnd());
+    let n=base;
+    for(let i=2;i<=8;i++){
+      save();const d=JSON.stringify(S),at=S.last,r=await accCall({act:"register",name:n,data:d,session:SID});
+      if(r.ok){accSet({n,c:r.code,at,show:1});accMine=true;accShow("");return}
+      if(r.error!=="taken"&&r.error!=="name")break;
+      if(r.error==="name")base="団長";
+      const s=i<5&&r.error==="taken"?String(i):rnd();n=base.slice(0,12-s.length)+s;
+    }
+    accWait=Date.now()+60000;
+  }finally{accBusy=false}
+}
+/* 作れたら、ほかの画面が出ていないときに一度だけパスコードを見せる */
+function accTell(){
+  const a=accGet();if(!a||!a.show||allOut||$(".summon")||$("#raid")||$("#title")||$("#modal").style.display==="flex")return;
+  accSet({...a,show:0});
+  modal(`<h2>引き継ぎ用のパスコード</h2><p class="line">名前：<b>${esc(a.n)}</b><br>パスコード：<b class="gold" style="user-select:all;letter-spacing:2px">${esc(a.c)}</b></p><p class="sub">ほかの端末で続きを遊ぶときに使います。人に教えないでね。設定からいつでも見られます。</p><div class="wide"><button class="main" data-a="close">OK</button></div>`);
+}
+setTimeout(accAuto,1500);setInterval(()=>{accAuto();accTell()},3000);
 let accPending=null;
 A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(accBusy)return;accInName=n;accBusy=true;accShow("確認しています…");
   const r=await accCall({act:"load",name:n,code:c});accBusy=false;
@@ -1540,13 +1584,24 @@ A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.va
   modal(`<h2>このデータに引き継ぐ？</h2><p class="line">${esc(o.name||n)}　ステージ${+o.best||1}　団員${Object.keys(o.own).length}人</p><p class="line">この端末の今のデータは消えて、上のデータになります。</p><div class="wide"><button class="main" data-a="accYes">引き継ぐ</button><button data-a="close">やめる</button></div>`)};
 A.accYes=()=>{if(accPending)accApply(accPending.data,accPending.a)};
 A.accSync=()=>{accShow("保存しています…");accSync(true)};
-A.accOff=()=>{modal('<h2>連携をやめる？</h2><p class="line">この端末のデータはそのまま残ります。もう一度つなぐにはパスコードが必要なので、メモしてからにしてね。</p><div class="wide"><button class="main" data-a="accOffYes">やめる</button><button data-a="close">もどる</button></div>')};
-A.accOffYes=()=>{accSet(null);accMine=false;accMsg="";settings()};
-A.accDel=()=>{const a=accGet();if(!a)return;modal(`<h2>アカウントを削除する？</h2><p class="line">「${esc(a.n)}」の引き継ぎ用データをサーバーから消します。元には戻せません。</p><p class="line">この端末で遊んでいるデータはそのまま残ります。</p><div class="wide"><button class="main" data-a="accDelYes">削除する</button><button data-a="accDelNo">もどる</button></div>`)};
+A.accOff=()=>{modal('<h2>ほかの端末の連携を切る？</h2><p class="line">この端末は連携したままで、パスコードが新しくなります。ほかの端末は連携が切れます。</p><div class="wide"><button class="main" data-a="accOffYes">切る</button><button data-a="accDelNo">もどる</button></div>')};
+/* サーバーの引き継ぎデータを消して、同じ名前・新しいパスコードで作り直す */
+async function accRenew(done){
+  const a=accGet();settings();if(!a)return;
+  if(accBusy||!(accMine||accOld))return accShow("通信中です。少し待ってからもう一度押してください");
+  accBusy=true;accShow("新しくしています…");
+  try{
+    const r=await accCall({act:"delete",name:a.n,code:a.c});
+    if(!r.ok)return accShow(ACC_ERR[r.error]||"できませんでした。時間をおいてもう一度試してください");
+    accSet(null);accMine=false;accOpen=false;
+    save();const d=JSON.stringify(S),at=S.last,w=await accCall({act:"register",name:a.n,data:d,session:SID});
+    if(w.ok){accSet({n:a.n,c:w.code,at});accMine=true;accShow(done)}else accShow("新しいパスコードは、このあと自動で作ります");
+  }finally{accBusy=false}
+}
+A.accOffYes=()=>accRenew("ほかの端末の連携を切りました。パスコードが新しくなっています");
+A.accDel=()=>{const a=accGet();if(!a)return;modal(`<h2>アカウントを削除する？</h2><p class="line">「${esc(a.n)}」の引き継ぎ用データをサーバーから消して、新しいパスコードで作り直します。前のパスコードは使えなくなります。</p><p class="line">この端末で遊んでいるデータはそのまま残ります。</p><div class="wide"><button class="main" data-a="accDelYes">削除する</button><button data-a="accDelNo">もどる</button></div>`)};
 A.accDelNo=()=>settings();
-A.accDelYes=async()=>{const a=accGet();if(!a)return settings();settings();if(accBusy)return accShow("通信中です。少し待ってからもう一度押してください");accBusy=true;accShow("削除しています…");
-  const r=await accCall({act:"delete",name:a.n,code:a.c});accBusy=false;
-  if(r.ok){accSet(null);accMine=false;accOpen=false;accShow("アカウントを削除しました")}else accShow(ACC_ERR[r.error]||"削除できませんでした。時間をおいてもう一度試してください")};
+A.accDelYes=()=>accRenew("削除して、新しいパスコードで作り直しました");
 setTimeout(()=>accSync(false),800);setInterval(()=>accSync(false),15000);
 /* 操作した少し後にも保存する(ガチャや強化がすぐ反映されるように) */
 addEventListener("click",()=>{if(!accMine)return;clearTimeout(accTimer);accTimer=setTimeout(()=>accSync(false),2500)},true);
