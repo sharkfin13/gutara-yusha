@@ -276,6 +276,7 @@ nav button.on{background:#c99a3e33}
 .dotc{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:11px;font-weight:900;line-height:20px;border:1px solid #fff}.dotc.c0{background:#d8462a}.dotc.c1{background:#2a7ad8}.dotc.c2{background:#2f9a44}
 .ccard .upb{position:absolute;left:0;top:21px;font-size:11px;font-weight:900;line-height:1.5;color:#fff;background:#d6332f;padding:0 5px;border-radius:0 8px 8px 0}
 .ccard u{position:absolute;left:0;right:0;top:122px;text-decoration:none;font-size:11px;font-weight:900;background:#ffcf4acc;color:#4a1a08}
+.ccard u.lent{background:#6fe08ae6;color:#08301a}
 .ccard.lock{opacity:.6;border-style:dashed}.ccard.lock .pic{filter:brightness(0)}
 .detail{position:fixed;inset:0;z-index:15;overflow:auto;background:linear-gradient(#59668a,#15112a 70%);text-align:center}
 .detail.SR{background:linear-gradient(#8a4ac0,#15112a 70%)}.detail.SSR{background:linear-gradient(#c8841a,#4a1420 45%,#15112a 75%)}
@@ -579,15 +580,15 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="4b0a5a49036e"</script>
-<script src="data1.js?v=4b0a5a49036e"></script>
-<script src="data2.js?v=4b0a5a49036e"></script>
-<script src="data3.js?v=4b0a5a49036e"></script>
-<script src="data4.js?v=4b0a5a49036e"></script>
-<script src="data5.js?v=4b0a5a49036e"></script>
-<script src="data6.js?v=4b0a5a49036e"></script>
-<script src="data7.js?v=4b0a5a49036e"></script>
-<script src="data8.js?v=4b0a5a49036e"></script>
+<script>window.BUILD="9b83d9871cff"</script>
+<script src="data1.js?v=9b83d9871cff"></script>
+<script src="data2.js?v=9b83d9871cff"></script>
+<script src="data3.js?v=9b83d9871cff"></script>
+<script src="data4.js?v=9b83d9871cff"></script>
+<script src="data5.js?v=9b83d9871cff"></script>
+<script src="data6.js?v=9b83d9871cff"></script>
+<script src="data7.js?v=9b83d9871cff"></script>
+<script src="data8.js?v=9b83d9871cff"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -747,7 +748,7 @@ const rnd=a=>a[Math.random()*a.length|0];
 const day=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const week=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4+3*864e5)/6048e5); // 月曜区切り
 const KEY="gutara-yusha-v1";
-const fresh=()=>({gold:0,gem:1500,stage:1,best:1,kill:0,auto:true,own:{nebo:{lv:1,star:1},pan:{lv:1,star:1},okan:{lv:1,star:1}},party:["nebo","pan","okan"],read:[],login:{last:"",n:0},ev:{week:week(),tries:{},best:0,got:[]},name:"ななし団長",lend:"nebo",guild:[],helper:null,pity:0,last:Date.now(),missions:{day:day(),kills:0,pulls:0,got:[]}});
+const fresh=()=>({gold:0,gem:1500,stage:1,best:1,kill:0,auto:true,own:{nebo:{lv:1,star:1},pan:{lv:1,star:1},okan:{lv:1,star:1}},party:["nebo","pan","okan"],read:[],login:{last:"",n:0},ev:{week:week(),tries:{},best:0,got:[]},name:"ななし団長",lend:"",guild:[],helper:null,pity:0,last:Date.now(),missions:{day:day(),kills:0,pulls:0,got:[]}});
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}
 /* 以前の形で進化した団員は、神寝の団員に移し替える */
@@ -757,7 +758,9 @@ for(const g of S.guild)if(g.e&&CH[g.c+"2"]){g.c+="2";delete g.e}
 for(const id in S.own)if(!CH[id])delete S.own[id];
 S.party=S.party.filter(id=>S.own[id]);
 if(!S.party.length)S.party=Object.keys(S.own).slice(0,4);
-if(!CH[S.lend])S.lend="nebo";
+/* 貸し出した団員は使えない。前の版で最初から入っていた貸し出しは一度外す */
+if(!S.lendV2){S.lend="";S.lendV2=1}
+if(!S.own[S.lend]||S.party.includes(S.lend))S.lend="";
 S.guild=S.guild.filter(g=>CH[g.c]);if(!S.guild[S.helper])S.helper=null;
 const localStorage_has=()=>{try{return !!localStorage.getItem(KEY)}catch(e){return true}};
 let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -872,7 +875,7 @@ chars(){
   const chip=(a,v,cur,n)=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?"sel":""}">${n}</button>`;
   /* 期間中の衣装を持っている(着ている)団員 */
   const ev=eventNow(),upNow=id=>!!ev&&(SKINS[id]||[]).some(x=>x.ev===ev[0]&&(x.free||(S.skinOwn||[]).includes(x.id)));
-  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
+  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}${S.lend===u.id?'<u class="lent">貸し出し中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
   return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
@@ -905,12 +908,13 @@ event(){
   const e=EVENTS[S.ev.week%EVENTS.length],left=3-(S.ev.tries[day()]||0),ny=eventNow()?.[0]==="年末年始";
   const nyCards=!ny?"":Object.entries(NYB).map(([k,b])=>`<div class="box nybox" style="text-align:center"><h2>年末年始限定ボス：${b.name}</h2><div class="nyrow">${nyIds(k).map(id=>art(id+"_ny")).join("")}</div><p>${tag(b.col)} 晴れ着の${nyIds(k).length}人が次々に交代で出てくる(1/7まで)</p>
   <button class="main" data-a="raid" data-v="${k}" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button></div>`).join("");
-  return nyCards+`<div class="box" style="text-align:center"><h2>今週のイベント：${e[1]}</h2><div class="standee">${mon(e[0],e[1])}</div><p>${tag(e[2])} 20秒の討伐戦でダメージを競う(月曜に交代)</p><p class="line">今週の自己ベスト <b class="gold">${fmt(S.ev.best)}</b></p>
+  if(Date.now()-tAt>20000)setTimeout(()=>tFetch(),0);
+  return tHTML()+nyCards+`<div class="box" style="text-align:center"><h2>今週のイベント：${e[1]}</h2><div class="standee">${mon(e[0],e[1])}</div><p>${tag(e[2])} 20秒の討伐戦でダメージを競う(月曜に交代)</p><p class="line">今週の自己ベスト <b class="gold">${fmt(S.ev.best)}</b></p>
   <button class="main" data-a="raid" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button><p class="sub">挑戦ごとに💎50。ベストは「ギルド」のランキングに載ります。</p></div>`+rankingHtml();
 },
 guild(){
-  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><label class="sub">貸し出す団員（タップで選ぶ）</label>${lendHTML()}
-  <textarea id="mycode" readonly rows="4" onclick="this.select()">${myCode()}</textarea><button data-a="copy">コードをコピー</button><p class="sub">このコードを友達に送ると、友達があなたの団員を借りられます。強化やスコア更新のあとは送り直してください。</p></div>
+  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><label class="sub">貸し出す団員（タップで選ぶ）</label><p class="sub">貸し出している間、その団員は編成できません。編成中の子を貸すと編成から外れます。</p>${S.lend?`<p class="line">貸し出し中：<b class="gold">${CH[S.lend].name}</b></p><button data-a="unlend">貸し出しをやめる</button>`:""}${lendHTML()}
+  ${S.lend?`<textarea id="mycode" readonly rows="4" onclick="this.select()">${myCode()}</textarea><button data-a="copy">コードをコピー</button><p class="sub">このコードを友達に送ると、友達があなたの団員を借りられます。強化やスコア更新のあとは送り直してください。</p>`:'<p class="sub">団員を貸し出すと、友達に送るコードが出ます。</p>'}</div>
   <div class="box"><h2>友達を登録</h2><textarea id="fcode" rows="3" placeholder="友達のコードをはりつけ"></textarea><button class="main" data-a="add">登録・更新</button></div>
   <div class="box"><h2>ギルドメンバー</h2>${S.guild.length?S.guild.map((g,i)=>`<div class="row">${face({...CH[g.c],evo:g.e})}<div class="grow"><b>${esc(g.n)}</b> <span class="gst ${S.helper===i?"on":""}">${S.helper===i?"借りている":"借りていない"}</span> <span class="gst ${g.w===week()?"ok":""}">${g.w===week()?"今週の記録あり":"記録が古い"}</span><div class="sub">${g.e&&EVO[g.c]?EVO[g.c].name:CH[g.c].name} Lv${g.l} ★${g.s}</div></div><button data-a="borrow" data-v="${i}" class="${S.helper===i?"main":""}">${S.helper===i?"貸出中":"借りる"}</button><button data-a="del" data-v="${i}">✕</button></div>`).join(""):'<p class="sub">まだだれもいません。コードを交換すると増えます。</p>'}<p class="sub">借りた団員のLvは、自分の団の最高Lv+10まで。</p></div>`+rankingHtml();
 },
@@ -962,8 +966,8 @@ const loginGem=()=>[150,150,200,200,250,300,600][S.login.n%7];
 /* 貸し出す団員はシリーズごとに分けて、レア度の高い順に並べる */
 const lendOpen={};
 const lendHTML=()=>{const rk={R:0,SR:1,SSR:2,GR:3},ids=Object.keys(S.own).sort((a,b)=>rk[CH[b].rare]-rk[CH[a].rare]||S.own[b].lv-S.own[a].lv);
-  return [["神寝",c=>c.base],["ぐうたら",c=>!c.base&&!c.g],["ガールズ",c=>c.g==="girl"],["ボーイズ",c=>c.g==="boy"]].map(([t,f])=>{const l=ids.filter(i=>f(CH[i]));return l.length?`<details class="lendfold" ${(lendOpen[t]??l.includes(S.lend))?"open":""} ontoggle="lendOpen['${t}']=this.open"><summary class="lendh">${t}（${l.length}人）${l.includes(S.lend)?`<small>✔ ${CH[S.lend].name}</small>`:""}</summary><div class="lendgrid">${l.map(id=>`<button data-a="lend" data-v="${id}" class="${CH[id].rare}${S.lend===id?" sel":""}"><span>${art(id)}</span><b>${CH[id].name}</b><small><i class="rb ${CH[id].rare}">${RL(CH[id].rare)}</i> Lv${S.own[id].lv}</small></button>`).join("")}</div></details>`:""}).join("")};
-const myCode=()=>{const o=S.own[S.lend];return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:0,sc:Math.floor(S.ev.best),w:week()}))))};
+  return [["神寝",c=>c.base],["ぐうたら",c=>!c.base&&!c.g],["ガールズ",c=>c.g==="girl"],["ボーイズ",c=>c.g==="boy"]].map(([t,f])=>{const l=ids.filter(i=>f(CH[i]));return l.length?`<details class="lendfold" ${(lendOpen[t]??(S.lend?l.includes(S.lend):t==="ぐうたら"))?"open":""} ontoggle="lendOpen['${t}']=this.open"><summary class="lendh">${t}（${l.length}人）${l.includes(S.lend)?`<small>✔ ${CH[S.lend].name}</small>`:""}</summary><div class="lendgrid">${l.map(id=>`<button data-a="lend" data-v="${id}" class="${CH[id].rare}${S.lend===id?" sel":""}"><span>${art(id)}</span><b>${CH[id].name}</b><small><i class="rb ${CH[id].rare}">${RL(CH[id].rare)}</i> Lv${S.own[id].lv}</small></button>`).join("")}</div></details>`:""}).join("")};
+const myCode=()=>{const o=S.own[S.lend];if(!o)return"";return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:0,sc:Math.floor(S.ev.best),w:week()}))))};
 function readCode(t){
   try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.trim().replace(/^GUTA-/,"")),c=>c.charCodeAt(0))));
     if(j.e&&Object.hasOwn(CH,j.c+"2")){j.c+="2";j.e=0}if(!Object.hasOwn(CH,j.c))return null;const int=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||a));
@@ -1003,19 +1007,22 @@ const A={
     MISSIONS.forEach((m,i)=>{if(!S.missions.got.includes(i)&&S.missions[m[0]]>=m[1]){g+=m[3];A.mission(i)}});
     if(g)modal(`<h2>受け取りました</h2><p class="line gem">💎 ${g}</p><button class="main" data-a="close">OK</button>`)},
   help:v=>help(+v||0),
-  party:v=>{const i=S.party.indexOf(v);if(i>=0){if(S.party.length>1)S.party.splice(i,1)}else if(S.party.length<4)S.party.push(v);else return modal(swapHTML(v));newBattle()},
-  slotadd:()=>{const l=Object.keys(S.own).filter(x=>!S.party.includes(x)&&CH[x]).map(x=>{const o=S.own[x];return unit(x,o.lv,o.star,o.evo)}).sort((a,b)=>b.atk-a.atk);
+  party:v=>{if(v===S.lend)return;const i=S.party.indexOf(v);if(i>=0){if(S.party.length>1)S.party.splice(i,1)}else if(S.party.length<4)S.party.push(v);else return modal(swapHTML(v));newBattle()},
+  slotadd:()=>{const l=Object.keys(S.own).filter(x=>x!==S.lend&&!S.party.includes(x)&&CH[x]).map(x=>{const o=S.own[x];return unit(x,o.lv,o.star,o.evo)}).sort((a,b)=>b.atk-a.atk);
     modal(`<h2>だれを編成する？</h2>${l.length?`<div class="swgrid">${l.map(u=>`<button class="sw ${u.rare}" data-a="slotpick" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${RL(u.rare)}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></button>`).join("")}</div>`:'<p class="line">編成できる団員がいません。ガチャで仲間を増やせます。</p>'}<button data-a="close">やめる</button>`)},
-  slotpick:v=>{if(S.own[v]&&!S.party.includes(v)&&S.party.length<4){S.party.push(v);newBattle()}A.close()},
-  swap:v=>{const[inId,outId]=v.split(":"),i=S.party.indexOf(outId);if(i>=0&&S.own[inId]&&!S.party.includes(inId)){S.party[i]=inId;newBattle()}A.close()},
-  best:()=>{const p=id=>{const u=unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo);return u.atk+u.heal*1.5+u.hp*.05};S.party=Object.keys(S.own).sort((a,b)=>p(b)-p(a)).slice(0,4);newBattle()},
+  slotpick:v=>{if(v!==S.lend&&S.own[v]&&!S.party.includes(v)&&S.party.length<4){S.party.push(v);newBattle()}A.close()},
+  swap:v=>{const[inId,outId]=v.split(":"),i=S.party.indexOf(outId);if(i>=0&&inId!==S.lend&&S.own[inId]&&!S.party.includes(inId)){S.party[i]=inId;newBattle()}A.close()},
+  best:()=>{const p=id=>{const u=unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo);return u.atk+u.heal*1.5+u.hp*.05};S.party=Object.keys(S.own).filter(x=>x!==S.lend).sort((a,b)=>p(b)-p(a)).slice(0,4);newBattle()},
   pull:v=>{const n=+v,cost=150*n;if(S.gem<cost)return;S.gem-=cost;S.missions.pulls+=n;
     const res=[];for(let i=0;i<n;i++)res.push(pullOne(n===10&&i===9&&res.every(r=>r.c.rare==="R")));
     refresh();modal(`<h2>召喚結果</h2><div class="pulls">${res.map((r,i)=>`<div class="burst" style="animation-delay:${i*.12}s">${face(r.c)}${r.c.name}<br><b class="rb ${r.c.rare}">${r.c.rare}</b> ${r.note==="NEW"?'<em class="newb">NEW!</em>':r.note}</div>`).join("")}</div><button class="main" data-a="close">OK</button>`)},
   read:v=>{const s=STORY[v];if(S.best<s.at)return;if(!S.read.includes(+v)){S.read.push(+v);S.gem+=100}
     modal(`<h2>${s.t}</h2>${s.l.map(l=>{const c=CHARS.find(c=>c.name===l[0]);return `<div class="row">${c?face(c):""}<p class="grow line"><b>${l[0]}</b>${l[1]}</p></div>`}).join("")}<button class="main" data-a="close">とじる</button>`)},
   raid:k=>raid(k),
-  lend:v=>{S.lend=v},
+  lend:v=>{if(!S.own[v])return;const i=S.party.indexOf(v);
+    if(i>=0){if(S.party.length<2){setTimeout(()=>modal('<h2>貸し出せません</h2><p class="line">編成がこの団員だけです。ほかの団員を編成してから貸し出してね。</p><button class="main" data-a="close">OK</button>'),0);return}S.party.splice(i,1);newBattle()}
+    S.lend=v},
+  unlend:()=>{S.lend=""},
   copy:()=>{const t=$("#mycode");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand("copy"));shoutCopy=true;setTimeout(()=>toast("コードを全部コピーしました"),0)},
   add:()=>{const g=readCode($("#fcode").value);if(!g)return modal('<p class="line">コードが読み取れません。全部コピーできているか確認してください。</p><button data-a="close">OK</button>');
     pendingG=g;const lv=Math.min(g.l,Math.max(...Object.values(S.own).map(o=>o.lv))+10),u=unit(g.c,lv,g.s,g.e,true);
@@ -1029,11 +1036,11 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;
   rollover();const a=b.dataset.a;A[a](b.dataset.v);save();
   if(a==="copy"){b.textContent="コピーしました";return}
-  if(["ult","mute","se","opt","pick"].includes(a)||a.startsWith("acc"))return;
+  if(["ult","mute","se","opt","pick"].includes(a)||a.startsWith("acc")||a==="tjoin")return;
   render();
 });
 const setName=v=>{S.name=String(v).trim().slice(0,10)||"ななし団長"};
-document.addEventListener("change",ev=>{const id=ev.target.id;if(id!=="gname"&&id!=="setname")return;setName(ev.target.value);save();if(id==="gname")$("#mycode").value=myCode()});
+document.addEventListener("change",ev=>{const id=ev.target.id;if(id!=="gname"&&id!=="setname")return;setName(ev.target.value);save();if(id==="gname"&&$("#mycode"))$("#mycode").value=myCode()});
 function help(n=0){const P=[["⚔️","放置で強くなる",'戦いは自動。たまったコインで<b class="gold">まとめて強化</b>。<br>5ステージごとのボスは30秒以内に倒そう。'],["👆","タップと総攻撃",'戦闘画面を<b class="gold">タップで追撃</b>。<br>ゲージがたまったら<b class="gold">総攻撃</b>！'],["🎁","ガチャと相性",'💎がたまったらガチャ。<br>色の相性は <b class="gold">赤→緑→青→赤</b>。']],c=P[n];
   modal(`<div class="hcard"><i>${c[0]}</i><h2>${c[1]}</h2><p class="line">${c[2]}</p><div class="hdots">${P.map((_,k)=>`<u class="${k===n?"on":""}"></u>`).join("")}</div></div>${n<2?`<div class="wide"><button class="main" data-a="help" data-v="${n+1}">次へ</button><button data-a="close">とばす</button></div>`:'<button class="main big" data-a="close">はじめる！</button>'}<p class="sub">音の大きさや種類は、右上の⚙️で変えられます。</p>`)}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")A.close()});
@@ -1403,7 +1410,7 @@ A.pull=v=>{const[c,ban=""]=String(v).split(":"),n=+c,cost=150*n;gb=ban;if(S.gem<
 /* --- 進化 --- */
 A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x||o.star<x.star||(had&&had.star>=MAXS))return;
   if(had){had.star++;had.lv=Math.max(had.lv,o.lv)}else S.own[id2]={lv:o.lv,star:5};
-  delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=id2;dt=id2;refresh();save();
+  delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=S.party.includes(id2)?"":id2;dt=id2;refresh();save();
   const note=had?`★が1つ増えた！（★${had.star}）`:"攻撃と体力が2倍・レア度が神寝に！";
   const s=add(document.body,"summon evo",`<div class="rays"></div><div class="stagebox"><div class="hero glow">${art(v)}</div></div>`);
   SE.charge();await wait(700);shake(s,2);burst(innerWidth/2,innerHeight*.42,["#fff3b0","#8be38b"],60,8);await wait(600);add(s,"flash","",600);SE.boom();shake(s,3);
@@ -1423,12 +1430,12 @@ function drawDetail(){let d=$("#detail");if(!dt||!S.own[dt]){d?.remove();return}
   d.className="detail "+u.rare;
   d.innerHTML=`<div class="dhead"><button data-a="shut">← もどる</button><span class="gold">🪙 ${fmt(S.gold)}</span></div>
   <div class="dart"><button class="nav" data-a="step" data-v="-1">‹</button><div class="big">${hd(akey(u))}</div><button class="nav" data-a="step" data-v="1">›</button></div>
-  <div class="dbody"><h2><span class="rb ${u.rare}">${RL(u.rare)}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":"控え"}</span></h2><p class="stars">${starTx(o.star)}<span>${"★".repeat(Math.max(0,5-o.star))}</span></p><p class="sub">${u.desc}</p>${u.base?`<p class="gold">🛌 神寝の加護：編成すると、手に入るゴールドが15%アップ</p><p class="sub">進化前の${CH[u.base].name}をまた★5にして進化させると、★が1つ増えます（最大★${MAXS}）</p>`:""}${u.bonus?'<p class="gold">👘 衣装ボーナス中：全ステータス10%アップ</p>':""}
+  <div class="dbody"><h2><span class="rb ${u.rare}">${RL(u.rare)}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":S.lend===id?"貸し出し中":"控え"}</span></h2><p class="stars">${starTx(o.star)}<span>${"★".repeat(Math.max(0,5-o.star))}</span></p><p class="sub">${u.desc}</p>${u.base?`<p class="gold">🛌 神寝の加護：編成すると、手に入るゴールドが15%アップ</p><p class="sub">進化前の${CH[u.base].name}をまた★5にして進化させると、★が1つ増えます（最大★${MAXS}）</p>`:""}${u.bonus?'<p class="gold">👘 衣装ボーナス中：全ステータス10%アップ</p>':""}
   <div class="stats"><div>レベル<b>${o.lv}</b></div><div>攻撃<b>${fmt(u.atk)}</b></div><div>体力<b>${fmt(u.hp)}</b></div><div>回復<b>${u.heal?fmt(u.heal):"―"}</b></div></div>
   <div class="skill">必殺技<b>${u.skill}</b><p>${SKD[akey(u)]}</p><ul><li>敵に <em>${fmt(u.atk*3)}</em> ダメージ（攻撃の3倍。有利な色には ${fmt(u.atk*4.5)}）</li>${u.heal?`<li>団の体力を <em>${fmt(u.heal*8)}</em> 回復</li>`:""}<li>戦闘中、4秒ごとに編成の団員が順番に使う</li></ul></div>
   <div class="wide"><button class="main" data-a="up" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>強化 🪙${fmt(cost)}</button><button data-a="up10" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>10回強化</button></div>
   <div class="wide"><button data-a="skin" data-v="${id}">👕 着せ替え</button></div>
-  <div class="wide"><button data-a="party" data-v="${id}">${inP?"編成から外す":"編成する"}</button>${x?(S.own[id+"2"]?.star>=MAXS?'<button disabled>神寝は★10で最大</button>':`<button data-a="evo" data-v="${id}" class="${o.star>=x.star?"main":""}" ${o.star>=x.star?"":"disabled"}>✨${o.star>=x.star?(S.own[id+"2"]?"進化して神寝の★+1":"進化する"):"★5で進化"}</button>`):""}</div></div>`;
+  <div class="wide">${S.lend===id?'<button disabled>貸し出し中は編成できません</button>':`<button data-a="party" data-v="${id}">${inP?"編成から外す":"編成する"}</button>`}${x?(S.own[id+"2"]?.star>=MAXS?'<button disabled>神寝は★10で最大</button>':`<button data-a="evo" data-v="${id}" class="${o.star>=x.star?"main":""}" ${o.star>=x.star?"":"disabled"}>✨${o.star>=x.star?(S.own[id+"2"]?"進化して神寝の★+1":"進化する"):"★5で進化"}</button>`):""}</div></div>`;
   d.scrollTop=top}
 const render0=render;render=function(){document.documentElement.style.setProperty("--t",(performance.now()/1000%3600).toFixed(2)+"s");render0();drawDetail()};
 A.open=v=>{dt=v};A.shut=()=>{dt=null};A.cf=v=>{cf=+v};A.cs=v=>{cs=v};
@@ -1540,7 +1547,7 @@ async function accSync(manual){
       if(!accOld)accMine=true;
     }
     save();const d=JSON.stringify(S),at=S.last;
-    const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID});
+    const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID,team:tTeam()});
     if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
@@ -1603,6 +1610,41 @@ A.accOffYes=()=>accRenew("ほかの端末の連携を切りました。パスコ
 A.accDel=()=>{const a=accGet();if(!a)return;modal(`<h2>アカウントを削除する？</h2><p class="line">「${esc(a.n)}」の引き継ぎ用データをサーバーから消して、新しいパスコードで作り直します。前のパスコードは使えなくなります。</p><p class="line">この端末で遊んでいるデータはそのまま残ります。</p><div class="wide"><button class="main" data-a="accDelYes">削除する</button><button data-a="accDelNo">もどる</button></div>`)};
 A.accDelNo=()=>settings();
 A.accDelYes=()=>accRenew("削除して、新しいパスコードで作り直しました");
+/* ===== 月間総当たりトーナメント ===== */
+let tInfo=null,tAt=0,tBusy=false,tMsg="";
+const tTeam=()=>S.party.map(id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo);return{atk:u.atk,hp:u.hp,heal:u.heal,col:u.col}});
+const tMD=m=>{const[y,n]=m.split("-");return `${y}年${+n}月`};
+const tDraw=()=>{const el=$("#tourney");if(el)el.outerHTML=tHTML()};
+async function tFetch(act){
+  const a=accGet();if(!accOn()||!a||tBusy||accLocked)return;
+  tBusy=true;
+  try{
+    const r=await accCall({act:act||"tstatus",name:a.n,code:a.c,team:act?tTeam():undefined});
+    tAt=Date.now();
+    if(r.ok&&r.month){tInfo=r;tMsg=""}else if(act)tMsg=ACC_ERR[r.error]||"参加できませんでした。少し待ってからもう一度押してください";
+  }finally{tBusy=false;tDraw()}
+  tPay();
+}
+/* 優勝した月の分を一度だけ受け取る(受け取った月はセーブに残る) */
+function tPay(){
+  if(!tInfo||!tInfo.wins||!(accMine||accOld)||allOut||$(".summon")||$("#raid")||$("#title")||$("#modal").style.display==="flex")return;
+  const got=S.tpaid||[],m=tInfo.wins.filter(x=>!got.includes(x));if(!m.length)return;
+  S.tpaid=got.concat(m);S.gem+=500*m.length;save();render();
+  modal(`<h2>🏆 優勝！</h2><p class="line">${m.map(tMD).join("・")}の総当たりトーナメントで勝ち点1位になりました。</p><p class="line gold">💎 ${500*m.length} を受け取りました</p><button class="main" data-a="close">OK</button>`);
+}
+function tHTML(){
+  const head='<div class="box" id="tourney"><h2>🏆 月間総当たりトーナメント</h2><p class="sub">参加した人の編成どうしが、全員と1回ずつ戦います。勝ち3点・引き分け1点。月が替わった時点で結果が決まり、勝ち点1位(同点は全員)に<b class="gold">💎500</b>。参加は2人以上で成立します。</p>';
+  if(!accOn())return head+'<p class="sub">公開版のページで参加できます。</p></div>';
+  if(!accGet())return head+'<p class="sub">アカウント(設定のパスコード)ができると参加できます。</p></div>';
+  if(!tInfo)return head+'<p class="sub">読み込み中…</p></div>';
+  const t=tInfo,l=t.last;
+  return head+`<p class="line">${tMD(t.month)}の参加者 <b class="gold">${t.count}人</b></p>`
+    +(t.joined?'<p class="line gold">✔ 参加中</p><p class="sub">月末まで、最後に保存された編成で戦います。負けても何も失いません。</p>':`<button class="main" data-a="tjoin">${+t.month.split("-")[1]}月の大会に参加する</button><p class="sub">参加すると、ユーザー名が結果の順位表に載ります。</p>`)
+    +(tMsg?`<p class="line">${esc(tMsg)}</p>`:"")
+    +(l?`<p class="sub lendh">${tMD(l.month)}の結果（${l.count}人）</p>${l.winners.length?"":'<p class="sub">参加が2人に満たなかったので、優勝はありません。</p>'}${l.ranking.map((x,i)=>`<p class="line">${l.winners.includes(x.name)?"👑":(i+1)+"位"}　${esc(x.name)}　<b class="gold">${x.points}点</b> <small>${x.win}勝${x.lose}敗${x.draw}分</small></p>`).join("")}`:"")+'</div>';
+}
+A.tjoin=()=>{tMsg="参加しています…";tDraw();tFetch("tjoin")};
+setTimeout(()=>tFetch(),5000);setInterval(()=>{if(Date.now()-tAt>300000||(curTab==="event"&&!tInfo))tFetch();else tPay()},5000);
 setTimeout(()=>accSync(false),800);setInterval(()=>accSync(false),15000);
 /* 操作した少し後にも保存する(ガチャや強化がすぐ反映されるように) */
 addEventListener("click",()=>{if(!accMine)return;clearTimeout(accTimer);accTimer=setTimeout(()=>accSync(false),2500)},true);
