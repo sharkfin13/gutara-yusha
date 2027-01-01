@@ -551,10 +551,11 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="16dce2a0c251"</script>
-<script src="data1.js?v=16dce2a0c251"></script>
-<script src="data2.js?v=16dce2a0c251"></script>
-<script src="data3.js?v=16dce2a0c251"></script>
+<script>window.BUILD="d5b396c80569"</script>
+<script src="data1.js?v=d5b396c80569"></script>
+<script src="data2.js?v=d5b396c80569"></script>
+<script src="data3.js?v=d5b396c80569"></script>
+<script src="data4.js?v=d5b396c80569"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -592,13 +593,16 @@ const CHARS=[
 ["yukyu","有給の騎士","🏖️","SSR",0,44,330,0,"有給消化斬り","残り40日。使いきるまで帰らない"],
 ].map(a=>({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9]}));
 for(const a of [["hiru", "ヒルネ", "🛡️", "SR", 2, 17, 260, 0, "盾まくら大作戦", "盾の陰は昼寝の特等席", "girl"], ["momo", "モモ", "🍑", "R", 0, 11, 100, 6, "にっこり応援", "笑っていればだいたい何とかなる", "girl"], ["yoru", "ヨル", "🌙", "SSR", 1, 42, 310, 0, "夜ふかし流星群", "朝が来るまで本気を出さない", "girl"], ["musubi", "むすび", "🍙", "SR", 0, 23, 200, 0, "おにぎり一刀斬り", "腹が減っては戦ができぬ、満腹でも眠い", "girl"], ["mofu", "モフ", "🛌", "SSR", 2, 30, 380, 24, "ふわもこ大祝福", "毛布を手放したことがない", "girl"], ["mayo", "マヨ", "🏹", "R", 2, 12, 100, 0, "迷子の一矢", "地図はいつも逆さま", "girl"], ["nyako", "ニャコ", "🐾", "R", 1, 13, 90, 0, "つまみ食い強奪", "盗むのはおやつだけ", "girl"], ["shiori", "シオリ", "📚", "SR", 1, 20, 170, 0, "積ん読くずし", "読む前に次を買う", "girl"], ["riki", "リキ", "👊", "R", 0, 13, 130, 0, "元気百連打", "とりあえず体を動かす", "girl"], ["bonko", "ボン子", "🔧", "SR", 1, 21, 160, 0, "だいたい爆発", "成功の定義を毎回変える", "girl"], ["teru", "テル", "⚔️", "SSR", 0, 40, 400, 0, "逆かぶと突撃", "兜の前後は気にしない", "boy"], ["nabe", "ナベ", "🍳", "R", 2, 9, 140, 6, "まかない大盛り", "味見で半分なくなる", "boy"], ["suya", "スヤ", "💤", "SR", 1, 24, 150, 0, "ねむけ大魔法", "呪文の途中でよく寝る", "boy"], ["muki", "ムキ丸", "💪", "R", 0, 13, 140, 0, "ダンベル落とし", "筋肉は裏切らないが朝は起きない", "boy"], ["sam", "サム", "🧣", "R", 1, 12, 90, 0, "こごえ手裏剣", "冬も夏も寒い", "boy"], ["tsuri", "ツリ吉", "🎣", "SR", 2, 19, 210, 0, "大物一本釣り", "戦闘中も釣りのことを考えている", "boy"], ["negu", "ネグセ", "🎵", "SSR", 1, 32, 300, 20, "寝ぐせの子守歌", "歌うと自分も寝る", "boy"], ["tateno", "タテノ", "🐢", "SR", 2, 16, 270, 0, "こわごわ体当たり", "盾の裏がいちばん落ち着く", "boy"], ["kota", "コタロウ", "🐶", "R", 0, 11, 110, 0, "わんこ突撃", "指示を出すのは犬のほう", "boy"], ["zeni", "ゼニ助", "💰", "SR", 0, 22, 180, 0, "そろばん大放出", "値切られると弱い", "boy"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9],g:a[10]});
+for(const a of [["futon", "フトン丸", "🛏️", "R", 2, 8, 140, 0, "ぐるぐる巻き", "布団から顔だけ出して参戦"], ["tofu", "とうふ親方", "🧊", "R", 1, 11, 130, 0, "絹ごしアタック", "豆腐の角で本気で戦う"], ["yubin", "ユウビン", "📮", "R", 0, 12, 100, 0, "速達ぶつけ", "配達先はだいたい間違える"], ["hachi", "はちまる", "🐝", "R", 2, 13, 85, 0, "ちくっと連打", "働きバチだが働きたくない"], ["moyashi", "もやし剣士", "🌱", "R", 1, 14, 75, 0, "ひょろひょろ斬り", "日光を浴びると弱る"], ["sentaku", "センタク", "🧺", "R", 0, 9, 125, 5, "まるごと洗濯", "靴下の片方をいつも探している"], ["kame", "カメ爺", "🐢", "R", 2, 7, 190, 0, "甲羅すべり", "話し終わる前に戦いが終わる"], ["ame", "あめ玉", "🍬", "R", 0, 10, 105, 5, "おやつの時間", "ポケットの中は全部あめ"], ["kaisha", "社畜ウルフ", "🐺", "R", 1, 15, 95, 0, "定時ダッシュ", "満月の日も出勤"], ["onsen", "湯けむり番頭", "♨️", "SR", 0, 17, 260, 9, "源泉かけ流し", "風呂上がりの牛乳が本体"], ["denki", "デンキねずみ博士", "🔌", "SR", 1, 23, 140, 0, "静電気パチパチ", "冬に一番強くなる"], ["hanko", "はんこ姫", "🔴", "SR", 2, 21, 170, 0, "承認の一撃", "書類を見ずに押す"], ["bus", "寝過ごしの旅人", "🚌", "SR", 0, 20, 200, 0, "終点まで爆走", "降りる駅に着いたためしがない"], ["sushi", "回転ずし童子", "🍣", "SR", 1, 19, 190, 8, "一周まわって特盛", "皿の数は覚えていない"], ["yuki", "雪かき魔人", "⛏️", "SR", 2, 18, 280, 0, "どか雪落とし", "腰を大事にしている"], ["game", "徹夜ゲーマー", "🎮", "SR", 0, 27, 130, 0, "無限コンボ", "あと1回だけが12回目"], ["koyomi", "祝日の女神", "🎌", "SSR", 2, 34, 340, 22, "三連休の光", "カレンダーを赤くする力を持つ"], ["oyaji", "定年の剣聖", "🍵", "SSR", 1, 46, 300, 0, "茶柱一閃", "本気は茶を飲んでから"], ["tanuki", "ぽんぽこ大明神", "🦝", "SSR", 0, 36, 420, 12, "葉っぱの大化け", "化けるのが面倒でいつも本人"], ["cosmo", "宇宙ニート", "🪐", "SSR", 1, 43, 330, 0, "惑星ごろ寝", "地球の重力が合わない"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9]});
 const CH=Object.fromEntries(CHARS.map(c=>[c.id,c]));
 const GFX={"hiru": ["drop", "🛡️", "おやすみガード！"], "momo": ["throw", "🌸", "がんばって〜！"], "yoru": ["rain", "⭐", "まだ寝ない…！"], "musubi": ["slash", "🍙", "いただきます！"], "mofu": ["drop", "☁️", "ふわっふわ〜"], "mayo": ["rain", "🏹", "こっちで合ってる？"], "nyako": ["slash", "🐟", "いただきっ！"], "shiori": ["drop", "📚", "崩れます！"], "riki": ["rain", "👊", "おりゃりゃりゃ！"], "bonko": ["throw", "💣", "たぶん成功！"], "teru": ["throw", "🪖", "前が見えん！"], "nabe": ["throw", "🥄", "おかわりある！"], "suya": ["rain", "💤", "むにゃむにゃ…"], "muki": ["drop", "🏋️", "ふんぬっ！"], "sam": ["rain", "❄️", "さむいでござる"], "tsuri": ["drop", "🐟", "かかった！"], "negu": ["rain", "🎵", "ら〜ら〜♪"], "tateno": ["throw", "🛡️", "こないでー！"], "kota": ["throw", "🐕", "行け、たのむ！"], "zeni": ["rain", "🪙", "まいどあり！"]};
+Object.assign(GFX,{"futon": ["throw", "🛏️", "出たくない！"], "tofu": ["drop", "🧊", "角だぞ！"], "yubin": ["rain", "📮", "お届けです！"], "hachi": ["slash", "🐝", "残業はしない！"], "moyashi": ["slash", "🌱", "ひょろり！"], "sentaku": ["rain", "🧺", "すすぎは1回！"], "kame": ["throw", "🐢", "どっこいしょ"], "ame": ["rain", "🍬", "ひとつあげる！"], "kaisha": ["throw", "🐺", "帰ります！"], "onsen": ["rain", "♨️", "いい湯だな！"], "denki": ["rain", "🔌", "バチッといくぞ"], "hanko": ["drop", "🔴", "承認します！"], "bus": ["throw", "🚌", "ここどこ？"], "sushi": ["throw", "🍣", "へい、お待ち！"], "yuki": ["drop", "⛏️", "腰にくる！"], "game": ["slash", "🎮", "あと1回！"], "koyomi": ["drop", "🎌", "お休みです！"], "oyaji": ["slash", "🍵", "ふぅ……参る"], "tanuki": ["drop", "🦝", "ぽんぽこ！"], "cosmo": ["rain", "🪐", "重力だるい"]});
 const SKD={makura:"大きな枕を投げつけて、敵の寝かたをひっくり返す",taisho:"熱々の麺をお見舞いして、団にはスープで元気を配る",yukyu:"たまりにたまった有給を、剣に込めて一気に振り下ろす",nebo:"寝ぼけたまま転がって、敵に体当たりする",pan:"焼きたての熱々フランスパンを、盾ごと敵に叩きつける",mame:"節分の残りの豆を、全力でばらまいてぶつける",
 okan:"ほうきで敵を追い回し、味方には布団をかけて回る",ika:"刀3本とイカの足の勢いで、十刀流っぽく斬りまくる",robo:"出るはずのないビームが、なぜか敵の方に飛んでいく",
 majo:"呪文はうろ覚えだが、隕石はちゃんと落ちてくる",neko:"肉球で敵をぺしっと叩き、味方はぷにっと癒やす",kabu:"畑仕込みの腕力で、敵を根っこから引っこ抜きにかかる",
 maou:"時給千円ぶんの恨みがこもった闇を放つ",ten:"「あと5分」の光で敵を打ち、味方を夢見心地で回復する",dora:"こたつに入ったまま、面倒そうに火を吐く",dora2:"こたつを背負ったまま立ち上がり、特大の炎を噴き上げる"};
 Object.assign(SKD,{"hiru": "大きな盾を敵の上から落とす", "momo": "花を飛ばして敵を打ち、団を元気づける", "yoru": "星をたくさん降らせる", "musubi": "剣で敵を何度も斬る", "mofu": "大きな毛布を敵にかぶせて、団を回復する", "mayo": "矢を何本も飛ばす", "nyako": "素早く何度も引っかく", "shiori": "分厚い本の山を落とす", "riki": "こぶしを連続で叩き込む", "bonko": "謎の機械を投げて爆発させる", "teru": "兜を大砲のように撃ち出す", "nabe": "おたまで敵を打ち、団に料理を配る", "suya": "眠気のかたまりを降らせる", "muki": "ダンベルを敵の上に落とす", "sam": "手裏剣を何枚も飛ばす", "tsuri": "槍でついて、魚を叩きつける", "negu": "音符の波で敵を打ち、団を回復する", "tateno": "盾ごと敵にぶつかる", "kota": "子犬が敵に飛びかかる", "zeni": "小判をばらまいてぶつける"});
+Object.assign(SKD,{"futon": "布団を投げつけて敵をぐるぐる巻きにする", "tofu": "大きな豆腐を敵の上に落とす", "yubin": "手紙の束を何通も飛ばす", "hachi": "針で敵を何度も突く", "moyashi": "細い剣で敵を何度も斬る", "sentaku": "泡をぶつけて敵を打ち、団をさっぱりさせる", "kame": "甲羅ごと滑って体当たりする", "ame": "あめをばらまいて敵を打ち、団に配る", "kaisha": "書類かばんを振り回して突っ込む", "onsen": "湯の柱を敵にぶつけて、団を温める", "denki": "電気の玉を降らせる", "hanko": "巨大なはんこを敵の上に落とす", "bus": "大きな旅行かばんを投げつける", "sushi": "寿司を飛ばして敵を打ち、団に振る舞う", "yuki": "大きな雪のかたまりを落とす", "game": "コントローラーで敵に連撃を入れる", "koyomi": "光る暦を掲げて敵を打ち、団を休ませる", "oyaji": "一太刀を何度も浴びせる", "tanuki": "大きな葉を敵にかぶせて、団を化かして元気にする", "cosmo": "小惑星をたくさん降らせる"});
 const ENEMIES=[["🐌","せっかちカタツムリ"],["🍄","反抗期キノコ"],["🧦","片方だけの靴下"],["🦆","圧の強いアヒル"],["📦","空き箱ミミック"],["🌵","かまってサボテン"],["👻","人見知りおばけ"],["🐸","演説ガエル"],["⏰","目覚まし兵"],["🪨","やる気のない岩"],["🧥","脱ぎっぱなしパーカー"],["☕","冷めたコーヒーおばけ"],["🎧","絡まりイヤホン"],["🍡","二日目の固い餅"],["📺","逃げ足リモコン"],["🔴","ふて寝ダルマ"],["🎁","ハズレ福袋"],["🖌️","サボり筆"],["🎮","積みゲーの塔"],["📱","充電1%スマホ"],["🛍️","増殖レジ袋"],["🐧","湯冷めペンギン"],["🦦","寝落ちラッコ"],["🍜","伸びきりカップ麺"],["🌫️","綿ぼこり大将"],["🗄️","閉まらない引き出し"],["🦜","返事だけオウム"],["🦥","先延ばしナマケモノ"]];
 const BOSSES=[["🛌","万年床ゴーレム"],["📚","宿題の山"],["🍮","プリン独占大臣"],["🗑️","ゴミ出し忘れの怨霊"],["⏰","超目覚まし大帝"],["🐍","布団オロチ"],["📔","三日坊主入道"],["🍊","鏡餅将軍"],["🐦","通知999怪鳥"],["👑","明日やる大王"]];
 const EVENTS=[["🍉","暴れスイカ大王",2],["🎃","残業カボチャ",0],["🐙","締め切りダコ",1],["⛄","解けたくない雪だるま",1]];
@@ -805,7 +809,7 @@ chars(){
   const list=Object.keys(S.own).map(own).filter(u=>cf<0||u.col===cf).sort((a,b)=>cs==="lv"?b.lv-a.lv||rank[b.rare]-rank[a.rare]:cs==="atk"?b.atk-a.atk:rank[b.rare]-rank[a.rare]||b.lv-a.lv);
   const chip=(a,v,cur,n)=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?"sel":""}">${n}</button>`;
   const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${u.rare}</em><i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${"★".repeat(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
-  return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<div class="slot empty">＋</div>'}).join("")}</div>
+  return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
   <div class="cgrid">${list.map(card).join("")}</div>
@@ -937,6 +941,9 @@ const A={
     if(g)modal(`<h2>受け取りました</h2><p class="line gem">💎 ${g}</p><button class="main" data-a="close">OK</button>`)},
   help:v=>help(+v||0),
   party:v=>{const i=S.party.indexOf(v);if(i>=0){if(S.party.length>1)S.party.splice(i,1)}else if(S.party.length<4)S.party.push(v);else return modal(swapHTML(v));newBattle()},
+  slotadd:()=>{const l=Object.keys(S.own).filter(x=>!S.party.includes(x)&&CH[x]).map(x=>{const o=S.own[x];return unit(x,o.lv,o.star,o.evo)}).sort((a,b)=>b.atk-a.atk);
+    modal(`<h2>だれを編成する？</h2>${l.length?`<div class="swgrid">${l.map(u=>`<button class="sw ${u.rare}" data-a="slotpick" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${u.rare}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></button>`).join("")}</div>`:'<p class="line">編成できる団員がいません。ガチャで仲間を増やせます。</p>'}<button data-a="close">やめる</button>`)},
+  slotpick:v=>{if(S.own[v]&&!S.party.includes(v)&&S.party.length<4){S.party.push(v);newBattle()}A.close()},
   swap:v=>{const[inId,outId]=v.split(":"),i=S.party.indexOf(outId);if(i>=0&&S.own[inId]&&!S.party.includes(inId)){S.party[i]=inId;newBattle()}A.close()},
   best:()=>{const p=id=>{const u=unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo);return u.atk+u.heal*1.5+u.hp*.05};S.party=Object.keys(S.own).sort((a,b)=>p(b)-p(a)).slice(0,4);newBattle()},
   pull:v=>{const n=+v,cost=150*n;if(S.gem<cost)return;S.gem-=cost;S.missions.pulls+=n;
@@ -1095,13 +1102,11 @@ async function ult(){if(gauge<100||allOut||!live())return;allOut=true;gauge=0;ga
   }finally{o.classList.add("out");setTimeout(()=>o.remove(),250);B.ehp-=total;holdT=0;allOut=false}}
 A.ult=ult;
 A.se=k=>play(k);
+delete OPT.tap;delete OPT.kill;delete OPT.combo;
 const saveOpt=()=>{try{localStorage.setItem("gutara-fx",JSON.stringify(OPT))}catch(e){}};
 function settings(){const sl=(k,n)=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(volOf(k)*100)}"><b>${Math.round(volOf(k)*100)}</b></label>`;
   const ch=(k,d,list)=>`<div class="choice">${list.map(([v,n])=>`<button data-a="pick" data-v="${k}:${v}" class="${(OPT[k]||d)===v?"sel":""}">${n}</button>`).join("")}</div>`;
   modal(`<h2>⚙️ 設定</h2><label class="vol"><span>あなたの名前</span><input id="setname" maxlength="10" value="${esc(S.name)}"></label>${sl("all","全体")}${sl("tap","タップ攻撃")}${sl("auto","自動攻撃")}${sl("fx","撃破・必殺技・ガチャ")}${sl("ui","ボタン")}
-  <p class="sub">タップ攻撃の音</p>${ch("tap","A",[["A","2番目の音"],["B","素材の音"],["C","前回の音"]])}
-  <p class="sub">敵を倒した音</p>${ch("kill","A",[["A","チャリーン"],["B","ポンッ"],["C","ドカン"]])}
-  <p class="sub">コンボで音が高くなる効果</p>${ch("combo","",[["","なし"],["1","あり"]])}
   <p class="sub">画面の演出</p>${ch("soft","",[["","はで"],["1","ひかえめ"]])}
   <p class="sub">必殺技の大きな文字</p>${ch("cutf","",[["","ふつう"],["1","少なめ"]])}
   <button data-a="mute">${OPT.mute?"🔇 消音中（押すと音を出す）":"🔊 すべて消音する"}</button> <button class="main" data-a="close">とじる</button>`)}
