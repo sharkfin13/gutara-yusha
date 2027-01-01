@@ -542,6 +542,28 @@ body.has-side{padding-right:264px}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}
 .skins button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px}
 .skins .sthumb{display:block;width:100%;height:120px}.skins .sthumb img,.skins .sthumb svg{width:100%;height:100%;object-fit:contain}
+
+.face.GR{border-color:var(--gold)}
+.face.GR{background:linear-gradient(#ffd867,#b4471f);border-color:#fff0a8;box-shadow:0 0 10px #ffcf4a}
+.orb.GR{background:radial-gradient(circle,#fff,#ffd040 45%,#e04a10);box-shadow:0 0 70px 35px #ffd040}
+.hero.GR{filter:drop-shadow(0 0 18px #fff3b0)}
+.label b.GR{color:#ffe45c;text-shadow:0 0 18px #fff,3px 3px 0 #a0340a}
+.pulls .flip.GR{box-shadow:0 0 16px 3px #ffcf4a}
+.lu.GR{border-color:#ffc830}
+.slot.GR{border-color:var(--gold)}
+.ccard.GR{border-color:#ffe08a;background:linear-gradient(#d89a2a,#4a1420);box-shadow:0 0 10px #ffcf4a88}
+.detail.GR{background:linear-gradient(#c8841a,#4a1420 45%,#15112a 75%)}
+.ccard.GR::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff7 50%,transparent 60%);background-size:300% 100%;animation:shine 3.5s linear infinite;animation-delay:calc(var(--t,0s)*-1);pointer-events:none}
+.sw.GR{border-color:#ffe08a;background:linear-gradient(#d89a2a,#4a1420)}
+.rb.GR,.ccard.GR>em,.face.GR em,.summon .label b.GR{background:#d07a00!important}
+.summon .label b.GR{display:inline-block;padding:2px 22px;border-radius:12px;color:#fff!important;-webkit-text-fill-color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 4px #000a}
+.sure.GR{background:linear-gradient(90deg,#0000,#e08a00ee 20% 80%,#0000);text-shadow:0 0 12px #fff,2px 2px 0 #7a1010}
+.pulls .flip.GR{box-shadow:0 0 18px 5px #ffcf4a}
+.face.GR,.rb.GR,.ccard.GR>em,.face.GR em{background:linear-gradient(100deg,#7a2be0,#e0409a,#d07a00)!important;color:#fff}
+.ccard.GR,.sw.GR{border-color:#ffe6ff;background:linear-gradient(#8a2bd0,#c0407a 55%,#3a1048);box-shadow:0 0 12px #e070ffaa}
+.detail.GR{background:linear-gradient(#a03ac8,#4a1458 45%,#15112a 75%)}
+.slot.GR,.lu.GR{border-color:#ff8ae8}
+.ccard.GR::after{animation:none;content:none}
 </style>
 </head>
 <body>
@@ -551,15 +573,15 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="74e4423670b8"</script>
-<script src="data1.js?v=74e4423670b8"></script>
-<script src="data2.js?v=74e4423670b8"></script>
-<script src="data3.js?v=74e4423670b8"></script>
-<script src="data4.js?v=74e4423670b8"></script>
-<script src="data5.js?v=74e4423670b8"></script>
-<script src="data6.js?v=74e4423670b8"></script>
-<script src="data7.js?v=74e4423670b8"></script>
-<script src="data8.js?v=74e4423670b8"></script>
+<script>window.BUILD="d23ae2663dc5"</script>
+<script src="data1.js?v=d23ae2663dc5"></script>
+<script src="data2.js?v=d23ae2663dc5"></script>
+<script src="data3.js?v=d23ae2663dc5"></script>
+<script src="data4.js?v=d23ae2663dc5"></script>
+<script src="data5.js?v=d23ae2663dc5"></script>
+<script src="data6.js?v=d23ae2663dc5"></script>
+<script src="data7.js?v=d23ae2663dc5"></script>
+<script src="data8.js?v=d23ae2663dc5"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -604,6 +626,8 @@ for(let i=CHARS.length-1;i>=0;i--)if(['hibiki', 'ren', 'tobi', 'goro', 'onsen', 
 for(const a of [["kaede", "カエデ", "🍁", "SR", 0, 22, 180, 0, "落ち葉手裏剣", "掃除当番から忍んでいる", "girl"], ["chiyo", "チヨ", "🍡", "SR", 1, 19, 250, 8, "団子三兄弟突き", "串は武器ではない", "girl"], ["amane", "アマネ", "🌟", "SSR", 1, 41, 320, 0, "星座の大号令", "星の名前は全部てきとう", "girl"], ["kiriko", "キリコ", "🗡️", "SSR", 0, 45, 290, 0, "定時退勤斬り", "5時になった瞬間に消える", "girl"], ["himeka", "ヒメカ", "👑", "SSR", 2, 28, 420, 26, "こたつ姫のお慈悲", "こたつの中から国を治める", "girl"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9],g:a[10]});
 CHARS.push({id:"neguse",name:"ネグセ",face:"🌀",rare:"R",col:1,atk:11,hp:110,heal:5,skill:"寝ぐせアンテナ",desc:"髪のはねた向きで天気がわかる"});
 const CH=Object.fromEntries(CHARS.map(c=>[c.id,c]));
+const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"}};
+for(const id in EVO){EVO[id].star=5;EVO[id].mul=2;CH[id+"2"]={...CH[id],id:id+"2",base:id,name:EVO[id].name,skill:EVO[id].skill,rare:"GR"}}
 const GFX={"hiru": ["drop", "🛡️", "おやすみガード！"], "momo": ["throw", "🌸", "がんばって〜！"], "yoru": ["rain", "⭐", "まだ寝ない…！"], "musubi": ["slash", "🍙", "いただきます！"], "mofu": ["drop", "☁️", "ふわっふわ〜"], "mayo": ["rain", "🏹", "こっちで合ってる？"], "nyako": ["slash", "🐟", "いただきっ！"], "shiori": ["drop", "📚", "崩れます！"], "riki": ["rain", "👊", "おりゃりゃりゃ！"], "bonko": ["throw", "💣", "たぶん成功！"], "teru": ["throw", "🪖", "前が見えん！"], "nabe": ["throw", "🥄", "おかわりある！"], "suya": ["rain", "💤", "むにゃむにゃ…"], "muki": ["drop", "🏋️", "ふんぬっ！"], "sam": ["rain", "❄️", "さむいでござる"], "tsuri": ["drop", "🐟", "かかった！"], "negu": ["rain", "🎵", "ら〜ら〜♪"], "tateno": ["throw", "🛡️", "こないでー！"], "kota": ["throw", "🐕", "行け、たのむ！"], "zeni": ["rain", "🪙", "まいどあり！"]};
 Object.assign(GFX,{"kaede": ["rain", "🍁", "にんっ！"], "chiyo": ["slash", "🍡", "もちもち！"], "amane": ["rain", "🌟", "落ちてこい！"], "kiriko": ["slash", "🗡️", "お先です"], "himeka": ["drop", "👑", "よきにはからえ"], "neguse": ["rain", "🌀", "ぴょこん！"]});
 Object.assign(GFX,{"yuu": ["slash", "🧹", "ほこり！"], "nao": ["rain", "✉️", "あとで返す！"], "hibiki": ["drop", "🥁", "どどん！"], "luna": ["throw", "🔮", "大吉です！"], "ren": ["throw", "🎣", "釣れた！"], "tobi": ["throw", "🪁", "上がれ！"], "yakumo": ["rain", "☕", "眠気覚まし！"], "goro": ["throw", "🍙", "ごろごろ〜"], "issei": ["rain", "🖌️", "はねる！"], "rai": ["rain", "⚡", "まだ1％！"], "kurou": ["rain", "🦅", "舞え！"], "teppei": ["throw", "🚒", "放水！"], "sei": ["drop", "💊", "飲んでね"], "gantetsu": ["drop", "🪨", "ふんっ！"], "kazuha": ["slash", "🪭", "ひらり！"], "ryuga": ["slash", "🐉", "ふあぁ…斬！"], "shiden": ["rain", "🌙", "一度だけだ"], "hotaru": ["drop", "🔥", "おはよう！"]});
@@ -614,6 +638,7 @@ okan:"ほうきで敵を追い回し、味方には布団をかけて回る",ika
 majo:"呪文はうろ覚えだが、隕石はちゃんと落ちてくる",neko:"肉球で敵をぺしっと叩き、味方はぷにっと癒やす",kabu:"畑仕込みの腕力で、敵を根っこから引っこ抜きにかかる",
 maou:"時給千円ぶんの恨みがこもった闇を放つ",ten:"「あと5分」の光で敵を打ち、味方を夢見心地で回復する",dora:"こたつに入ったまま、面倒そうに火を吐く",dora2:"こたつを背負ったまま立ち上がり、特大の炎を噴き上げる"};
 Object.assign(SKD,{"hiru": "大きな盾を敵の上から落とす", "momo": "花を飛ばして敵を打ち、団を元気づける", "yoru": "星をたくさん降らせる", "musubi": "剣で敵を何度も斬る", "mofu": "大きな毛布を敵にかぶせて、団を回復する", "mayo": "矢を何本も飛ばす", "nyako": "素早く何度も引っかく", "shiori": "分厚い本の山を落とす", "riki": "こぶしを連続で叩き込む", "bonko": "謎の機械を投げて爆発させる", "teru": "兜を大砲のように撃ち出す", "nabe": "おたまで敵を打ち、団に料理を配る", "suya": "眠気のかたまりを降らせる", "muki": "ダンベルを敵の上に落とす", "sam": "手裏剣を何枚も飛ばす", "tsuri": "槍でついて、魚を叩きつける", "negu": "音符の波で敵を打ち、団を回復する", "tateno": "盾ごと敵にぶつかる", "kota": "子犬が敵に飛びかかる", "zeni": "小判をばらまいてぶつける"});
+Object.assign(SKD,{neko2:"天まで届くほどの大きな肉球で敵を打ち、味方を癒やす",denki2:"メカの巨大な拳に電気をためて殴る",tanuki2:"山の大明神になって葉の舞で敵を化かし、団を元気にする"});
 Object.assign(SKD,{"futon": "布団を投げつけて敵をぐるぐる巻きにする", "tofu": "大きな豆腐を敵の上に落とす", "yubin": "手紙の束を何通も飛ばす", "hachi": "針で敵を何度も突く", "moyashi": "細い剣で敵を何度も斬る", "sentaku": "泡をぶつけて敵を打ち、団をさっぱりさせる", "kame": "甲羅ごと滑って体当たりする", "ame": "あめをばらまいて敵を打ち、団に配る", "kaisha": "書類かばんを振り回して突っ込む", "onsen": "湯の柱を敵にぶつけて、団を温める", "denki": "電気の玉を降らせる", "hanko": "巨大なはんこを敵の上に落とす", "bus": "大きな旅行かばんを投げつける", "sushi": "寿司を飛ばして敵を打ち、団に振る舞う", "yuki": "大きな雪のかたまりを落とす", "game": "コントローラーで敵に連撃を入れる", "koyomi": "光る暦を掲げて敵を打ち、団を休ませる", "oyaji": "一太刀を何度も浴びせる", "tanuki": "大きな葉を敵にかぶせて、団を化かして元気にする", "cosmo": "小惑星をたくさん降らせる"});
 Object.assign(SKD,{"asa": "大きな目覚まし時計を敵に投げつける", "purin": "プリンを飛ばして敵を打ち、団に配る", "kasa": "傘を回しながら何度も叩く", "hana": "じょうろの水をかけて敵を打ち、団をうるおす", "rin": "ローラースケートで何度も突っ込む", "pote": "ポテトを何本も飛ばす", "mimi": "音の波をぶつける", "sora": "風船にくくった重りを落とす", "koko": "チョコを飛ばして敵を打ち、団を元気にする", "shizuku": "大きなお湯の玉で敵を打ち、団を温める", "mako": "絵の具を飛び散らせる", "hayate": "全力で何度も突っ込む", "daizu": "豆を何粒もぶつける", "koro": "大きなサイコロを落とす", "gen": "大きな木づちで叩く", "shun": "ボールを蹴り込む", "moku": "丸太を落とす"});
 Object.assign(SKD,{"yuu": "はたきを振り回して何度も叩く", "nao": "たまった手紙を一気にぶつける", "hibiki": "太鼓の衝撃を敵に落とす", "luna": "水晶玉をぶつけて敵を打ち、団の運を上げて回復する", "ren": "長靴を投げつけて敵を打ち、団に魚を配る", "tobi": "凧をぶつける", "yakumo": "コーヒーを浴びせて敵を打ち、団の目を覚ます", "goro": "ごろごろ転がって体当たりする", "issei": "墨をはね飛ばす", "rai": "雷を何本も落とす", "kurou": "黒い羽根を何枚も飛ばす", "teppei": "水を噴き付けて敵を打ち、団をうるおす", "sei": "大きな薬の粒を落とし、団を治療する", "gantetsu": "大きな岩を落とす", "kazuha": "扇の風で何度も切り裂く", "ryuga": "龍をまとった剣で何度も斬る", "shiden": "光る矢の雨を降らせる", "hotaru": "大きな朝日で敵を焼き、団をたっぷり回復する"});
@@ -719,6 +744,9 @@ const KEY="gutara-yusha-v1";
 const fresh=()=>({gold:0,gem:1500,stage:1,best:1,kill:0,auto:true,own:{nebo:{lv:1,star:1},pan:{lv:1,star:1},okan:{lv:1,star:1}},party:["nebo","pan","okan"],read:[],login:{last:"",n:0},ev:{week:week(),tries:{},best:0,got:[]},name:"ななし団長",lend:"nebo",guild:[],helper:null,pity:0,last:Date.now(),missions:{day:day(),kills:0,pulls:0,got:[]}});
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}
+/* 以前の形で進化した団員は、神寝の団員に移し替える */
+for(const id in EVO){const o=S.own[id];if(!o||!o.evo)continue;const e=id+"2";S.own[e]={lv:o.lv,star:Math.max(5,o.star)};delete S.own[id];S.party=S.party.map(x=>x===id?e:x);if(S.lend===id)S.lend=e}
+for(const g of S.guild)if(g.e&&CH[g.c+"2"]){g.c+="2";delete g.e}
 /* 外した団員が古いセーブに残っていても壊れないようにする */
 for(const id in S.own)if(!CH[id])delete S.own[id];
 S.party=S.party.filter(id=>S.own[id]);
@@ -732,14 +760,16 @@ function rollover(){
   if(S.missions.day!==day())S.missions={day:day(),kills:0,pulls:0,got:[]};
 }
 /* ===== 強さ ===== */
-const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"}};
-const akey=u=>u.evo?u.id+"2":u.id;
+const akey=u=>u.id;
+const RL=r=>r==="GR"?"神寝":r,MAXS=10;
+const starTx=n=>n>5?"★★★★★<b class=\"gold\">+"+(n-5)+"</b>":"★".repeat(n);
 const EVG=[["年末年始",1228,107],["バレンタイン",201,214],["夏",720,831],["ハロウィン",1015,1031],["クリスマス",1215,1225]];
 const mmdd=(d=new Date())=>(d.getMonth()+1)*100+d.getDate();
 const eventNow=()=>{const n=mmdd();return EVG.find(e=>e[1]<=e[2]?n>=e[1]&&n<=e[2]:n>=e[1]||n<=e[2])};
 /* 衣装のイベント期間中に着ると、そのキャラの全ステータス10%アップ */
 const skinBonus=key=>{const k=skinned(key);if(k===key)return false;const x=(SKINS[key]||[]).find(x=>x.id===k),e=eventNow();return !!(x&&e&&x.ev===e[0])};
-const unit=(id,lv,star,evo,guest)=>{const bonus=!guest&&skinBonus(evo&&EVO[id]?id+"2":id);const c={...CH[id]},v=evo&&EVO[id];if(v){c.name=v.name;c.skill=v.skill}const m=Math.pow(1.10,lv-1)*(1+.35*(star-1))*(v?v.mul:1)*(bonus?1.1:1);return{...c,evo:!!v,bonus,lv,star,atk:c.atk*m,hp:c.hp*m,heal:c.heal*m}};
+const unit=(id,lv,star,evo,guest)=>{const bonus=!guest&&skinBonus(id);const c={...CH[id]},v=c.base&&EVO[c.base];const m=Math.pow(1.10,lv-1)*(1+.35*(star-1))*(v?v.mul:1)*(bonus?1.1:1);return{...c,evo:!!v,bonus,lv,star,atk:c.atk*m,hp:c.hp*m,heal:c.heal*m}};
+const kamiGold=()=>1+.15*S.party.filter(id=>CH[id].base).length;
 function team(){
   const t=S.party.map(id=>unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo));
   const g=S.guild[S.helper];
@@ -750,7 +780,7 @@ const adv=(a,b)=>(a+2)%3===b?1.5:(b+2)%3===a?.75:1;
 const dpsOf=(t,col)=>t.reduce((s,u)=>s+u.atk*adv(u.col,col),0);
 const enemyAt=s=>{const boss=s%5===0,col=(s*7+Math.floor(s/3))%3,e=boss?BOSSES[(s/5-1)%BOSSES.length]:ENEMIES[(s-1)%ENEMIES.length];
   return{boss,col,face:e[0],name:e[1],hp:55*Math.pow(1.16,s-1)*(boss?5:1),atk:4*Math.pow(1.14,s-1)*(boss?1.6:1),gold:12*Math.pow(1.15,s-1)*(boss?5:1)}};
-const lvCost=id=>Math.ceil(15*Math.pow(1.14,S.own[id].lv-1)*({R:1,SR:1.5,SSR:2.2})[CH[id].rare]);
+const lvCost=id=>Math.ceil(15*Math.pow(1.14,S.own[id].lv-1)*({R:1,SR:1.5,SSR:2.2,GR:2.5})[CH[id].rare]);
 /* ===== 戦闘 ===== */
 let B=null,shoutT=0;
 function newBattle(){const t=team(),e=enemyAt(S.stage),mhp=t.reduce((s,u)=>s+u.hp,0);B={t,e,ehp:e.hp,mhp,php:mhp,time:0,sk:0,who:0}}
@@ -777,7 +807,7 @@ function tick(dt){
     {const d=u.atk*3*adv(u.col,B.e.col),b=B;if(curTab==="home"&&!document.hidden)setTimeout(()=>{if(B===b)b.ehp-=d},500);else b.ehp-=d}
     if(u.heal){B.php=Math.min(B.mhp,B.php+u.heal*8);allyNum("+"+fmt(u.heal*8),"heal")}
     shout(u.name+"「"+u.skill+"！」");attack(idx);
-    if(curTab==="home"&&!document.hidden){popup(u.atk*3*adv(u.col,B.e.col),true,u.col);if((OPT.cutf?u.rare==="SSR":u.rare!=="R")&&performance.now()-cutT>(OPT.cutf?25000:7000)){cutT=performance.now();cutin(u)}else{skillName(u);homeFx(u)}}
+    if(curTab==="home"&&!document.hidden){popup(u.atk*3*adv(u.col,B.e.col),true,u.col);if((OPT.cutf?u.rare==="SSR"||u.rare==="GR":u.rare!=="R")&&performance.now()-cutT>(OPT.cutf?25000:7000)){cutT=performance.now();cutin(u)}else{skillName(u);homeFx(u)}}
     const f=$("#enemy span");if(f){f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}
   }
   const seen=curTab==="home"&&!document.hidden;
@@ -786,7 +816,7 @@ function tick(dt){
   hitT+=dt;if(hitT>=.45){hitT-=.45;const i=hitN++%B.t.length,u=B.t[i],d=dpsOf(B.t,B.e.col)*.45;B.ehp-=d;if(seen){attack(i);popup(d,false,u.col);const f=$("#enemy span");if(f){f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}}}
   if(B.php>0)B.php=Math.min(B.mhp,B.php+B.t.reduce((s,u)=>s+u.heal,0)*dt);
   if(B.ehp<=0){
-    S.gold+=B.e.gold;S.missions.kills++;S.kill++;
+    S.gold+=B.e.gold*kamiGold();S.missions.kills++;S.kill++;
     if(S.stage===S.best){S.best++;S.gem+=B.e.boss?100:10}
     if(S.lost&&S.stage>=S.lost.stage)S.lost=null;
     if(S.auto)S.stage++;
@@ -803,13 +833,13 @@ function offline(){
   const sec=Math.min(8*3600,(Date.now()-S.last)/1000);
   if(sec<60)return;
   const s=Math.max(1,S.auto?S.stage-1:S.stage),e=enemyAt(s),per=Math.max(1,e.hp/dpsOf(team(),e.col));
-  const g=sec/per*e.gold*.5;S.gold+=g;save();
+  const g=sec/per*e.gold*.5*kamiGold();S.gold+=g;save();
   modal(`<h2>おかえりなさい、${esc(S.name)}</h2><p>${Math.floor(sec/60)}分のあいだ、団はだらだら戦っていました。</p><p class="line gold">🪙 ${fmt(g)} を拾いました</p><button class="main" data-a="close">受け取る</button>`);
 }
 /* ===== 画面 ===== */
 let curTab="home";
 const TABS=[["home","⚔️","冒険"],["chars","🧑‍🤝‍🧑","団員"],["gacha","🎁","ガチャ"],["story","📖","物語"],["event","🏆","イベント"],["guild","🏠","ギルド"]];
-const face=(u,extra="")=>`<div class="face ${u.rare}">${art(akey(u))}<em>${u.rare}</em>${extra}</div>`;
+const face=(u,extra="")=>`<div class="face ${u.rare}">${art(akey(u))}<em>${RL(u.rare)}</em>${extra}</div>`;
 const tag=c=>`<span class="tag c${c}">${COL[c]}</span>`;
 const unread=()=>STORY.some((s,i)=>S.best>=s.at&&!S.read.includes(i));
 function header(){$("#hp").style.visibility=curTab==="home"&&S.stage>1?"visible":"hidden";$("#hg").textContent=fmt(S.gold);$("#hd").textContent=fmt(S.gem);$("#hs").textContent=(training()?"修行中 ":"ステージ ")+S.stage}
@@ -820,7 +850,7 @@ const MISSIONS=[["kills",30,"敵を30体たおす",100],["kills",150,"敵を150�
 const boardHTML=()=>`<div id="board"><h2>ログインボーナス</h2>${S.login.last===day()?`<p class="sub">今日の分は受け取りました(通算${S.login.n}日)</p>`:`<button class="main" data-a="login">💎 ${loginGem()} を受け取る(${S.login.n%7+1}日目)</button>`}
   <h2>今日のミッション</h2>${MISSIONS.map((m,i)=>{const done=S.missions.got.includes(i),n=Math.min(S.missions[m[0]],m[1]);return `<div class="row"><div class="grow">${m[2]}<div class="sub">${n}/${m[1]}</div></div><button data-a="mission" data-v="${i}" ${done||n<m[1]?"disabled":""}>${done?"受取済":"💎"+m[3]}</button></div>`}).join("")}
   <div class="wide"><button class="main" data-a="claim" ${canClaim()?"":"disabled"}>全部受け取る</button><button data-a="close">とじる</button></div></div>`;
-const swapHTML=id=>{const card=(x,tagName,attr)=>{const o=S.own[x],u=unit(x,o.lv,o.star,o.evo);return `<${tagName} class="sw ${u.rare}" ${attr}><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${u.rare}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></${tagName}>`};
+const swapHTML=id=>{const card=(x,tagName,attr)=>{const o=S.own[x],u=unit(x,o.lv,o.star,o.evo);return `<${tagName} class="sw ${u.rare}" ${attr}><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${RL(u.rare)}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></${tagName}>`};
   return `<h2>だれと交代する？</h2><div class="swin">${card(id,"div","")}<span>が入る</span></div><p class="sub" style="text-align:center">外す団員をタップしてください</p><div class="swgrid">${S.party.map(x=>card(x,"button",`data-a="swap" data-v="${id}:${x}"`)).join("")}</div><button data-a="close">やめる</button>`};
 const V={
 home(){
@@ -831,15 +861,15 @@ home(){
   <div class="wide"><button data-a="allup" id="au">⬆ まとめて強化</button><button data-a="next" id="nb"></button><button class="speed" data-a="speed" id="spd">▶▶ ×${S.speed===2?2:1}</button></div></div>`;
 },
 chars(){
-  const rank={R:0,SR:1,SSR:2},own=id=>{const o=S.own[id];return unit(id,o.lv,o.star,o.evo)};
+  const rank={R:0,SR:1,SSR:2,GR:3},own=id=>{const o=S.own[id];return unit(id,o.lv,o.star,o.evo)};
   const list=Object.keys(S.own).map(own).filter(u=>cf<0||u.col===cf).sort((a,b)=>cs==="lv"?b.lv-a.lv||rank[b.rare]-rank[a.rare]:cs==="atk"?b.atk-a.atk:rank[b.rare]-rank[a.rare]||b.lv-a.lv);
   const chip=(a,v,cur,n)=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?"sel":""}">${n}</button>`;
-  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${u.rare}</em><i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${"★".repeat(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
+  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em><i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
   return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
   <div class="cgrid">${list.map(card).join("")}</div>
-  <p class="sub" style="text-align:center">集めた団員 ${Object.keys(S.own).length}/${CHARS.length}　色の相性：赤→緑→青→赤（有利1.5倍）</p>`;
+  <p class="sub" style="text-align:center">集めた団員 ${Object.keys(S.own).filter(i=>!CH[i].base).length}/${CHARS.length}　神寝 ${Object.keys(S.own).filter(i=>CH[i].base).length}/${Object.keys(EVO).length}　色の相性：赤→緑→青→赤（有利1.5倍）</p>`;
 },
 gacha(){
   const ev=eventNow(),nx=eventNext();
@@ -921,11 +951,11 @@ function paint(){
 function modal(h){$("#mbox").innerHTML=h;$("#modal").style.display="flex"}
 const loginGem=()=>[150,150,200,200,250,300,600][S.login.n%7];
 /* ===== コード ===== */
-const myCode=()=>{const o=S.own[S.lend];return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:o.evo?1:0,sc:Math.floor(S.ev.best),w:week()}))))};
+const myCode=()=>{const o=S.own[S.lend];return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:0,sc:Math.floor(S.ev.best),w:week()}))))};
 function readCode(t){
   try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.trim().replace(/^GUTA-/,"")),c=>c.charCodeAt(0))));
-    if(!Object.hasOwn(CH,j.c))return null;const int=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||a));
-    return{n:String(j.n).slice(0,10)||"ななし",c:j.c,l:int(j.l,1,300),s:int(j.s,1,5),e:j.e?1:0,sc:int(j.sc,0,1e18),w:int(j.w,0,1e6)};
+    if(j.e&&Object.hasOwn(CH,j.c+"2")){j.c+="2";j.e=0}if(!Object.hasOwn(CH,j.c))return null;const int=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||a));
+    return{n:String(j.n).slice(0,10)||"ななし",c:j.c,l:int(j.l,1,300),s:int(j.s,1,CH[j.c].base?MAXS:5),e:j.e?1:0,sc:int(j.sc,0,1e18),w:int(j.w,0,1e6)};
   }catch(e){return null}
 }
 /* ===== ガチャ ===== */
@@ -957,15 +987,13 @@ const A={
   up:v=>{const c=lvCost(v);if(S.gold>=c){S.gold-=c;S.own[v].lv++;refresh()}},
   allup:()=>{for(let i=0;i<500;i++){const id=[...S.party].sort((a,b)=>lvCost(a)-lvCost(b))[0];if(S.gold<lvCost(id))break;S.gold-=lvCost(id);S.own[id].lv++}refresh()},
   up10:v=>{for(let i=0;i<10&&S.gold>=lvCost(v);i++){S.gold-=lvCost(v);S.own[v].lv++}refresh()},
-  evo:v=>{const o=S.own[v],x=EVO[v];if(!o||o.evo||o.lv<x.lv)return;o.evo=true;refresh();
-    modal(`<h2>進化！</h2><div class="standee burst">${art(v+"2")}</div><p class="line" style="text-align:center"><b class="gold">${x.name}</b>に進化した！<br>攻撃と体力が${x.mul}倍</p><button class="main" data-a="close">OK</button>`)},
   claim:()=>{let g=0;if(S.login.last!==day()){g+=loginGem();A.login()}
     MISSIONS.forEach((m,i)=>{if(!S.missions.got.includes(i)&&S.missions[m[0]]>=m[1]){g+=m[3];A.mission(i)}});
     if(g)modal(`<h2>受け取りました</h2><p class="line gem">💎 ${g}</p><button class="main" data-a="close">OK</button>`)},
   help:v=>help(+v||0),
   party:v=>{const i=S.party.indexOf(v);if(i>=0){if(S.party.length>1)S.party.splice(i,1)}else if(S.party.length<4)S.party.push(v);else return modal(swapHTML(v));newBattle()},
   slotadd:()=>{const l=Object.keys(S.own).filter(x=>!S.party.includes(x)&&CH[x]).map(x=>{const o=S.own[x];return unit(x,o.lv,o.star,o.evo)}).sort((a,b)=>b.atk-a.atk);
-    modal(`<h2>だれを編成する？</h2>${l.length?`<div class="swgrid">${l.map(u=>`<button class="sw ${u.rare}" data-a="slotpick" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${u.rare}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></button>`).join("")}</div>`:'<p class="line">編成できる団員がいません。ガチャで仲間を増やせます。</p>'}<button data-a="close">やめる</button>`)},
+    modal(`<h2>だれを編成する？</h2>${l.length?`<div class="swgrid">${l.map(u=>`<button class="sw ${u.rare}" data-a="slotpick" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${RL(u.rare)}</span> ${COL[u.col]}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></button>`).join("")}</div>`:'<p class="line">編成できる団員がいません。ガチャで仲間を増やせます。</p>'}<button data-a="close">やめる</button>`)},
   slotpick:v=>{if(S.own[v]&&!S.party.includes(v)&&S.party.length<4){S.party.push(v);newBattle()}A.close()},
   swap:v=>{const[inId,outId]=v.split(":"),i=S.party.indexOf(outId);if(i>=0&&S.own[inId]&&!S.party.includes(inId)){S.party[i]=inId;newBattle()}A.close()},
   best:()=>{const p=id=>{const u=unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo);return u.atk+u.heal*1.5+u.hp*.05};S.party=Object.keys(S.own).sort((a,b)=>p(b)-p(a)).slice(0,4);newBattle()},
@@ -1188,7 +1216,7 @@ function raid(kind){
   const num=(v,cls,x,y)=>{if(arena.querySelectorAll(".dmg").length>14)return;const d=add(arena,"dmg "+cls,fmt(v),800);d.style.left=(x??30+Math.random()*40)+"%";d.style.top=(y??14+Math.random()*34)+"%";d.style.zIndex=9};
   const plus=v=>{dmg+=v;total.textContent=fmt(dmg);total.animate([{transform:"scale(1.25)"},{transform:"none"}],{duration:150})};
   const skill=(u,a,show)=>{const v=u.atk*3*adv(u.col,e[2]);plus(v);per[t.indexOf(u)]+=v;if(!show)return;
-    arena.querySelector(".rsk")?.remove();if(!OPT.cutf||u.rare==="SSR")add(arena,"rsk c"+u.col,`<small>${u.name}</small>${u.skill}！`,1500);play("skill",{vol:.5,gap:900});skillFx(u,a,boss,arena);
+    arena.querySelector(".rsk")?.remove();if(!OPT.cutf||u.rare==="SSR"||u.rare==="GR")add(arena,"rsk c"+u.col,`<small>${u.name}</small>${u.skill}！`,1500);play("skill",{vol:.5,gap:900});skillFx(u,a,boss,arena);
     setTimeout(()=>{if(o.isConnected)num(v,"big"+(adv(u.col,e[2])>1?" adv":""))},800)};
   const attackOne=()=>{const k=hi++%t.length,u=t[k],a=allies[k];dash(a,boss,420);
     setTimeout(()=>{if(!o.isConnected||done)return;const[x,y]=center(boss);bossHit();cut(x+(Math.random()-.5)*60,y+(Math.random()-.5)*60,u.col,-35+Math.random()*70,170);burst(x,y,PAL[u.col],14,7);SE.hit();num(u.atk*adv(u.col,e[2])*.4*t.length,adv(u.col,e[2])>1?"adv":"")},170)};
@@ -1210,7 +1238,7 @@ function raid(kind){
   setTimeout(()=>{if(!o.isConnected||done)return;timer=setInterval(()=>{step(.1,true);if(el>=LIMIT-1e-9)finish()},100)},1100);
 }
 /* --- 団員ごとの必殺技の演出 --- */
-function skillFx(u,a,e,box){
+function skillFx(u,a,e,box){const bid=u.base||u.id;
   if(!a||!e||!box||soft||document.hidden)return;
   const r=e.getBoundingClientRect(),W=Math.max(120,Math.min(r.width,r.height)),ex=r.left+r.width/2,ey=r.top+r.height/2,[ax,ay]=center(a),id=akey(u),col=u.col;
   const br=box.getBoundingClientRect(),bar=box.querySelector(".foebar"),top=bar?bar.getBoundingClientRect().bottom-6:br.top;
@@ -1226,11 +1254,11 @@ function skillFx(u,a,e,box){
     e.animate([{filter:"brightness(1.2)",translate:"-10px 0",scale:".94 1.04"},{filter:"none",translate:"7px 0",scale:"1.02 .98"},{translate:"0 0",scale:"1"}],{duration:260})});
   const healAll=(ms,mark)=>later(ms,()=>{box.querySelectorAll(".ally,.rally").forEach((al,i)=>{const[x,y]=center(al);
     for(let k=0;k<4;k++)q(mark,x+(k-1.5)*16,y+20,"font:900 26px sans-serif;color:#7affb0;text-shadow:0 0 8px #0a8a40,0 0 2px #000",[{transform:T(0,0,.4),opacity:0},{opacity:1,offset:.25},{transform:T(0,-70,1.2),opacity:0}],800,i*60+k*90)});SE.up()});
-  const pic=(w,k=u.id)=>!IMG["fx_"+k]?`<div style="width:${w}px;height:${w}px;font-size:${w*.7}px;line-height:${w}px;text-align:center">${(GFX[k]||[])[1]||"⭐"}</div>`:`<img src="${IMG["fx_"+k]}" alt="" style="display:block;width:${w}px;height:${w}px;object-fit:contain;filter:drop-shadow(0 6px 8px #0009)">`;
+  const pic=(w,k=bid)=>!IMG["fx_"+k]?`<div style="width:${w}px;height:${w}px;font-size:${w*.7}px;line-height:${w}px;text-align:center">${(GFX[k]||[])[1]||"⭐"}</div>`:`<img src="${IMG["fx_"+k]}" alt="" style="display:block;width:${w}px;height:${w}px;object-fit:contain;filter:drop-shadow(0 6px 8px #0009)">`;
   /* 向きのある絵は、敵のほうを向けて飛ばす(値は絵がもともと向いている角度) */
   const HEAD={yoru:-55,robo:-35,majo:40,riki:35,mayo:52,yukyu:-48,momo:-45,nyako:50,kota:-10};
-  const aim=(x,y,tx,ty,k=u.id)=>k in HEAD?Math.atan2(ty-y,tx-x)*180/Math.PI-HEAD[k]:0;
-  const fly=(x,y,tx,ty,w,dur=600,dl=0,k=u.id,spin=0)=>{const a=aim(x,y,tx,ty,k);return q(pic(w,k),x,y,"",[{transform:T(0,0,.5,a),opacity:0},{opacity:1,offset:.12},{transform:T(tx-x,ty-y,1.2,a+spin),opacity:1,offset:.85},{transform:T(tx-x,ty-y,1.35,a+spin),opacity:0}],dur,dl,"ease-in")};
+  const aim=(x,y,tx,ty,k=bid)=>k in HEAD?Math.atan2(ty-y,tx-x)*180/Math.PI-HEAD[k]:0;
+  const fly=(x,y,tx,ty,w,dur=600,dl=0,k=bid,spin=0)=>{const a=aim(x,y,tx,ty,k);return q(pic(w,k),x,y,"",[{transform:T(0,0,.5,a),opacity:0},{opacity:1,offset:.12},{transform:T(tx-x,ty-y,1.2,a+spin),opacity:1,offset:.85},{transform:T(tx-x,ty-y,1.35,a+spin),opacity:0}],dur,dl,"ease-in")};
   const FXS={
     makura(){q(pic(W*.85),ax,ay,"",[{transform:T(0,0,.6,0),opacity:1},{transform:T((ex-ax)*.5,(ey-ay)*.5-W*.5,1.2,360),offset:.5},{transform:T(ex-ax,ey-ay,1.5,720),opacity:1,offset:.85},{transform:T(ex-ax,ey-ay+30,1.5,740),opacity:0}],700,0,"ease-in");
       for(let i=0;i<18;i++)q("🪶",ex,ey,`font-size:${16+Math.random()*18}px`,[{transform:T(),opacity:0},{opacity:1,offset:.1},{transform:T((Math.random()-.5)*W*1.4,Math.random()*W*.8-W*.3,1,Math.random()*360),opacity:0}],900,600+i*12);
@@ -1296,17 +1324,17 @@ function skillFx(u,a,e,box){
         q("",sx,sy,`width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ff9a1a 40%,#e0300a 65%,#0000 72%);mix-blend-mode:screen`,[{transform:T(0,0,.3),opacity:0},{opacity:1,offset:.15},{transform:T(tx-sx,ty-sy,1.6,0),opacity:1,offset:.75},{transform:T(tx-sx,ty-sy-40,2,0),opacity:0}],520,i*(big?11:13),"linear")}
       later(360,()=>SE.boom());later(650,()=>shake(box,big?3:1.6));hit(800,big?4:2.4,["#fff6b0","#ff9a1a","#e0300a"]);if(big){hit(1150,4,["#fff6b0","#ff9a1a","#e0300a"]);later(500,()=>add(box,"flash t0","",500))}},
     dora2(){this.dora(true)}};
-  const gf=GFX[u.id];
+  const gf=GFX[bid];
   if(gf){const[mode,,say]=gf,em=(x,y,sz,fr,dur,dl,ease)=>q(pic(sz*1.15),x,y,"",fr,dur,dl,ease);
     word(say,ax,ay-W*.5,0,"#fff6c0");
-    if(mode==="throw"&&u.id in HEAD)fly(ax,ay,ex,ey,W*.95,720);
+    if(mode==="throw"&&bid in HEAD)fly(ax,ay,ex,ey,W*.95,720);
     else if(mode==="throw")em(ax,ay,W*.6,[{transform:T(0,0,.5,0),opacity:1},{transform:T((ex-ax)*.5,(ey-ay)*.5-W*.55,1.2,360),offset:.5},{transform:T(ex-ax,ey-ay,1.5,720),opacity:1,offset:.85},{transform:T(ex-ax,ey-ay+30,1.6,740),opacity:0}],720,0,"ease-in");
     else if(mode==="drop")em(ex,ey,W*1.05,[{transform:T(0,-W*1.3,.4,-20),opacity:0},{opacity:1,offset:.3},{transform:T(0,0,1.15,8),opacity:1,offset:.78},{transform:T(0,18,1.15,8),opacity:0}],820,0,"ease-in");
     else if(mode==="rain")for(let i=0;i<16;i++){const dx=(Math.random()-.5)*W;em(ax,ay,W*.22,[{transform:T(0,0,.5),opacity:0},{opacity:1,offset:.12},{transform:T(ex-ax+dx,ey-ay+(Math.random()-.5)*W,1.2,Math.random()*360),opacity:1,offset:.8},{transform:T(ex-ax+dx,ey-ay+50,1,400),opacity:0}],600,i*35,"ease-in")}
     else{for(let i=0;i<7;i++)later(150+i*90,()=>{cut(ex+(Math.random()-.5)*W*.5,ey+(Math.random()-.5)*W*.5,col,(i*67)%180-90,W*1.3,260);SE.tap()});
       em(ax,ay,W*.45,[{transform:T(),opacity:1},{transform:T(ex-ax,ey-ay,1.4,540),opacity:1,offset:.8},{transform:T(ex-ax,ey-ay+30,1,600),opacity:0}],600)}
     hit(650,2.8);word(u.skill+"！",ex,ey-W*.55,680);if(u.heal)healAll(900,"✚")}
-  else (FXS[id]||FXS[u.id])?.call(FXS);
+  else (FXS[id]||FXS[bid])?.call(FXS);
 }
 /* --- ガチャ --- */
 let skip=false;
@@ -1322,7 +1350,7 @@ function shards(o,color){const x=innerWidth/2,y=innerHeight*.42;for(let i=0;i<34
   m.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(${Math.random()*900-450}deg) scale(${.4+Math.random()})`,opacity:0}],{duration:600+Math.random()*300,easing:"cubic-bezier(.1,.7,.4,1)",fill:"both"})}}
 function qkLabel(){return OPT.quick?"✔ SR以上だけ1枚ずつ見る":"□ SR以上だけ1枚ずつ見る"}
 async function summon(res){skip=false;
-  const rank={R:0,SR:1,SSR:2},best=res.reduce((a,r)=>rank[r.c.rare]>rank[a]?r.c.rare:a,"R"),cx=()=>innerWidth/2,cy=()=>innerHeight*.42;
+  const rank={R:0,SR:1,SSR:2,GR:3},best=res.reduce((a,r)=>rank[r.c.rare]>rank[a]?r.c.rare:a,"R"),cx=()=>innerWidth/2,cy=()=>innerHeight*.42;
   const o=add(document.body,"summon",`<div class="rays"></div>${MAGIC()}<div class="crystal"><i></i><svg viewBox="0 0 100 140"></svg></div><div class="stagebox"></div><div class="hint2"></div><button class="skip">スキップ ▶▶</button><button class="qk"></button>`);
   const qk=o.querySelector(".qk");qk.textContent=qkLabel();
   let next=()=>{};o.addEventListener("click",e=>{if(e.target.closest(".qk")){OPT.quick=!OPT.quick;saveOpt();qk.textContent=qkLabel();return}if(e.target.closest(".skip"))skip=true;next()});
@@ -1361,10 +1389,13 @@ async function summon(res){skip=false;
 A.pull=v=>{const[c,ban=""]=String(v).split(":"),n=+c,cost=150*n;gb=ban;if(S.gem<cost||$(".summon")||(gb&&!eventNow()))return;S.gem-=cost;S.missions.pulls+=n;
   const res=[];for(let i=0;i<n;i++)res.push(pullOne(n===10&&i===9&&res.every(r=>r.c.rare==="R"),gb));save();refresh();summon(res)};
 /* --- 進化 --- */
-A.evo=async v=>{const o=S.own[v],x=EVO[v];if(!o||o.evo||o.lv<x.lv)return;o.evo=true;refresh();save();
+A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x||o.star<x.star||(had&&had.star>=MAXS))return;
+  if(had){had.star++;had.lv=Math.max(had.lv,o.lv)}else S.own[id2]={lv:o.lv,star:5};
+  delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=id2;dt=id2;refresh();save();
+  const note=had?`★が1つ増えた！（★${had.star}）`:"攻撃と体力が2倍・レア度が神寝に！";
   const s=add(document.body,"summon evo",`<div class="rays"></div><div class="stagebox"><div class="hero glow">${art(v)}</div></div>`);
   SE.charge();await wait(700);shake(s,2);burst(innerWidth/2,innerHeight*.42,["#fff3b0","#8be38b"],60,8);await wait(600);add(s,"flash","",600);SE.boom();shake(s,3);
-  s.dataset.r="SSR";s.querySelector(".stagebox").innerHTML=`<div class="hero SSR">${art(v+"2")}</div><div class="label"><b class="SSR">進化</b>${x.name}<small>攻撃と体力が${x.mul}倍</small></div><button class="main">OK</button>`;
+  s.dataset.r="SSR";s.querySelector(".stagebox").innerHTML=`<div class="hero SSR">${art(v+"2")}</div><div class="label"><b class="SSR">神寝</b>${x.name}<small>${note}</small></div><button class="main">OK</button>`;
   burst(innerWidth/2,innerHeight*.42,["#ffcf4a","#4fe06a","#fff3b0","#ff5a36"],180,15);SE.win();const iv=setInterval(()=>{if(!s.isConnected)return clearInterval(iv);burst(Math.random()*innerWidth,innerHeight*(.1+Math.random()*.6),["#ffcf4a","#4fe06a","#fff3b0"],24,6)},500);s.querySelector("button").onclick=()=>s.remove()};
 $("#snd").textContent=OPT.mute?"🔇":"⚙️";
 /* ===== 開始 ===== */
@@ -1380,12 +1411,12 @@ function drawDetail(){let d=$("#detail");if(!dt||!S.own[dt]){d?.remove();return}
   d.className="detail "+u.rare;
   d.innerHTML=`<div class="dhead"><button data-a="shut">← もどる</button><span class="gold">🪙 ${fmt(S.gold)}</span></div>
   <div class="dart"><button class="nav" data-a="step" data-v="-1">‹</button><div class="big">${hd(akey(u))}</div><button class="nav" data-a="step" data-v="1">›</button></div>
-  <div class="dbody"><h2><span class="rb ${u.rare}">${u.rare}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":"控え"}</span></h2><p class="stars">${"★".repeat(o.star)}<span>${"★".repeat(5-o.star)}</span></p><p class="sub">${u.desc}</p>${u.bonus?'<p class="gold">👘 衣装ボーナス中：全ステータス10%アップ</p>':""}
+  <div class="dbody"><h2><span class="rb ${u.rare}">${RL(u.rare)}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":"控え"}</span></h2><p class="stars">${starTx(o.star)}<span>${"★".repeat(Math.max(0,5-o.star))}</span></p><p class="sub">${u.desc}</p>${u.base?`<p class="gold">🛌 神寝の加護：編成すると、手に入るゴールドが15%アップ</p><p class="sub">進化前の${CH[u.base].name}をまた★5にして進化させると、★が1つ増えます（最大★${MAXS}）</p>`:""}${u.bonus?'<p class="gold">👘 衣装ボーナス中：全ステータス10%アップ</p>':""}
   <div class="stats"><div>レベル<b>${o.lv}</b></div><div>攻撃<b>${fmt(u.atk)}</b></div><div>体力<b>${fmt(u.hp)}</b></div><div>回復<b>${u.heal?fmt(u.heal):"―"}</b></div></div>
   <div class="skill">必殺技<b>${u.skill}</b><p>${SKD[akey(u)]}</p><ul><li>敵に <em>${fmt(u.atk*3)}</em> ダメージ（攻撃の3倍。有利な色には ${fmt(u.atk*4.5)}）</li>${u.heal?`<li>団の体力を <em>${fmt(u.heal*8)}</em> 回復</li>`:""}<li>戦闘中、4秒ごとに編成の団員が順番に使う</li></ul></div>
   <div class="wide"><button class="main" data-a="up" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>強化 🪙${fmt(cost)}</button><button data-a="up10" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>10回強化</button></div>
   <div class="wide"><button data-a="skin" data-v="${id}">👕 着せ替え</button></div>
-  <div class="wide"><button data-a="party" data-v="${id}">${inP?"編成から外す":"編成する"}</button>${x?(o.evo?'<button disabled>✨進化済み</button>':`<button data-a="evo" data-v="${id}" class="${o.lv>=x.lv?"main":""}" ${o.lv>=x.lv?"":"disabled"}>✨${o.lv>=x.lv?"進化する":`Lv${x.lv}で進化`}</button>`):""}</div></div>`;
+  <div class="wide"><button data-a="party" data-v="${id}">${inP?"編成から外す":"編成する"}</button>${x?(S.own[id+"2"]?.star>=MAXS?'<button disabled>神寝は★10で最大</button>':`<button data-a="evo" data-v="${id}" class="${o.star>=x.star?"main":""}" ${o.star>=x.star?"":"disabled"}>✨${o.star>=x.star?(S.own[id+"2"]?"進化して神寝の★+1":"進化する"):"★5で進化"}</button>`):""}</div></div>`;
   d.scrollTop=top}
 const render0=render;render=function(){document.documentElement.style.setProperty("--t",(performance.now()/1000%3600).toFixed(2)+"s");render0();drawDetail()};
 A.open=v=>{dt=v};A.shut=()=>{dt=null};A.cf=v=>{cf=+v};A.cs=v=>{cs=v};
@@ -1402,7 +1433,7 @@ const best0=A.best;A.best=v=>{best0(v);const g=(B.e.col+1)%3;toast(`強い順に
 /* --- 強化の結果を見せる --- */
 var lvUp;lvUp=lvUp||{};
 for(const k of["allup","up","up10"]){const f=A[k];A[k]=v=>{const lv=Object.fromEntries(Object.entries(S.own).map(([i,o])=>[i,o.lv])),p=team().reduce((s,u)=>s+u.atk,0);f(v);
-  const up={};let n=0;for(const i in S.own){const d=S.own[i].lv-(lv[i]||1);if(d>0){up[i]=d;n+=d}}if(!n)return;lvUp=up;clearTimeout(A.lvt);A.lvt=setTimeout(()=>{lvUp={};document.querySelectorAll(".lvb").forEach(e=>e.remove())},4000);
+  const up={};let n=0;for(const i in S.own){const d=S.own[i].lv-(lv[i]||S.own[i].lv);if(d>0){up[i]=d;n+=d}}if(!n)return;lvUp=up;clearTimeout(A.lvt);A.lvt=setTimeout(()=>{lvUp={};document.querySelectorAll(".lvb").forEach(e=>e.remove())},4000);
   const q=team().reduce((s,u)=>s+u.atk,0),names=Object.keys(up).map(i=>`${CH[i].name} +${up[i]}`).join("、");toast(`団の火力 +${fmt(q-p)}<small>Lv：${names}</small>`)}}
 const skinModal=id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo),key=akey(u),now=skinned(key),list=[{id:key,name:"いつもの",free:true},...(SKINS[key]||[])];
   const thumb=k=>IMG[k]?`<img class="art-img" src="${IMG[k]}" alt="">`:art(k);
@@ -1413,7 +1444,7 @@ A.skin=skinModal;
 A.buyskin=v=>{const[id,k]=v.split(":"),x=(SKINS[id]||[]).find(x=>x.id===k);if(!x||(S.coin||0)<x.cost||(S.skinOwn||[]).includes(k))return;S.coin-=x.cost;(S.skinOwn=S.skinOwn||[]).push(k);SE.up();A.wear(v)};
 A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();refresh();render();skinModal(id)};
 A.lineup=v=>{const ban=gb=v||"",pool=CHARS.filter(c=>(c.g||"")===ban),rate={SSR:3,SR:17,R:80};
-  modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
+  modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":S.own[c.id+"2"]?"神寝に進化":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
 A.quick=()=>{OPT.quick=!OPT.quick;saveOpt()};
 /* --- PC：右側の編成一覧 --- */
 const side=add(document.body,"","");side.id="side";
