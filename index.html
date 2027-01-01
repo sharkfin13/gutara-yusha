@@ -551,15 +551,15 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="5dde1085801d"</script>
-<script src="data1.js?v=5dde1085801d"></script>
-<script src="data2.js?v=5dde1085801d"></script>
-<script src="data3.js?v=5dde1085801d"></script>
-<script src="data4.js?v=5dde1085801d"></script>
-<script src="data5.js?v=5dde1085801d"></script>
-<script src="data6.js?v=5dde1085801d"></script>
-<script src="data7.js?v=5dde1085801d"></script>
-<script src="data8.js?v=5dde1085801d"></script>
+<script>window.BUILD="74e4423670b8"</script>
+<script src="data1.js?v=74e4423670b8"></script>
+<script src="data2.js?v=74e4423670b8"></script>
+<script src="data3.js?v=74e4423670b8"></script>
+<script src="data4.js?v=74e4423670b8"></script>
+<script src="data5.js?v=74e4423670b8"></script>
+<script src="data6.js?v=74e4423670b8"></script>
+<script src="data7.js?v=74e4423670b8"></script>
+<script src="data8.js?v=74e4423670b8"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -704,7 +704,7 @@ const MON={
    例) maou:[{id:"maou_winter",name:"冬の装い",free:true}]
    free がない衣装は S.skinOwn に id が入ると着られる（限定ガチャの景品用） */
 const SKINS={};
-for(const c of CHARS)if(c.g)SKINS[c.id]=[{id:c.id+"_ny",name:"年末年始の晴れ着",cost:20}];
+for(const c of CHARS)if(c.g)SKINS[c.id]=[{id:c.id+"_ny",name:"年末年始の晴れ着",cost:20,ev:"年末年始"}];
 const skinned=id=>{const k=S&&S.skin&&S.skin[id];return k&&IMG[k]?k:id};
 const art=(id,cls="")=>{const k=skinned(id);return IMG[k]?`<img class="art-img ${cls}" src="${IMG[k]}" alt="">`:`<svg class="art ${cls}" viewBox="-4 -4 108 134" aria-hidden="true">${ART[id]()}</svg>`};
 const mon=(k,n)=>IMG[n]?`<img class="art-img foe" src="${IMG[n]}" alt="">`:`<svg class="art" viewBox="-6 -6 112 136" aria-hidden="true">${MON[k]()}</svg>`;
@@ -732,13 +732,18 @@ function rollover(){
   if(S.missions.day!==day())S.missions={day:day(),kills:0,pulls:0,got:[]};
 }
 /* ===== 強さ ===== */
-const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"}};
+const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"}};
 const akey=u=>u.evo?u.id+"2":u.id;
-const unit=(id,lv,star,evo)=>{const c={...CH[id]},v=evo&&EVO[id];if(v){c.name=v.name;c.skill=v.skill}const m=Math.pow(1.10,lv-1)*(1+.35*(star-1))*(v?v.mul:1);return{...c,evo:!!v,lv,star,atk:c.atk*m,hp:c.hp*m,heal:c.heal*m}};
+const EVG=[["年末年始",1228,107],["バレンタイン",201,214],["夏",720,831],["ハロウィン",1015,1031],["クリスマス",1215,1225]];
+const mmdd=(d=new Date())=>(d.getMonth()+1)*100+d.getDate();
+const eventNow=()=>{const n=mmdd();return EVG.find(e=>e[1]<=e[2]?n>=e[1]&&n<=e[2]:n>=e[1]||n<=e[2])};
+/* 衣装のイベント期間中に着ると、そのキャラの全ステータス10%アップ */
+const skinBonus=key=>{const k=skinned(key);if(k===key)return false;const x=(SKINS[key]||[]).find(x=>x.id===k),e=eventNow();return !!(x&&e&&x.ev===e[0])};
+const unit=(id,lv,star,evo,guest)=>{const bonus=!guest&&skinBonus(evo&&EVO[id]?id+"2":id);const c={...CH[id]},v=evo&&EVO[id];if(v){c.name=v.name;c.skill=v.skill}const m=Math.pow(1.10,lv-1)*(1+.35*(star-1))*(v?v.mul:1)*(bonus?1.1:1);return{...c,evo:!!v,bonus,lv,star,atk:c.atk*m,hp:c.hp*m,heal:c.heal*m}};
 function team(){
   const t=S.party.map(id=>unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo));
   const g=S.guild[S.helper];
-  if(g&&CH[g.c]){const cap=Math.max(...Object.values(S.own).map(o=>o.lv))+10;t.push({...unit(g.c,Math.min(g.l,cap),g.s,g.e),guest:g.n})}
+  if(g&&CH[g.c]){const cap=Math.max(...Object.values(S.own).map(o=>o.lv))+10;t.push({...unit(g.c,Math.min(g.l,cap),g.s,g.e,true),guest:g.n})}
   return t;
 }
 const adv=(a,b)=>(a+2)%3===b?1.5:(b+2)%3===a?.75:1;
@@ -924,9 +929,6 @@ function readCode(t){
   }catch(e){return null}
 }
 /* ===== ガチャ ===== */
-const EVG=[["年末年始",1228,107],["バレンタイン",201,214],["夏",720,831],["ハロウィン",1015,1031],["クリスマス",1215,1225]];
-const mmdd=(d=new Date())=>(d.getMonth()+1)*100+d.getDate();
-const eventNow=()=>{const n=mmdd();return EVG.find(e=>e[1]<=e[2]?n>=e[1]&&n<=e[2]:n>=e[1]||n<=e[2])};
 const eventNext=()=>{const n=mmdd();return EVG.slice().sort((a,b)=>((a[1]-n+1300)%1300)-((b[1]-n+1300)%1300))[0]};
 const md=v=>Math.floor(v/100)+"/"+v%100;
 let gb="";
@@ -976,7 +978,7 @@ const A={
   lend:v=>{S.lend=v},
   copy:()=>{const t=$("#mycode");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand("copy"));shoutCopy=true;setTimeout(()=>toast("コードを全部コピーしました"),0)},
   add:()=>{const g=readCode($("#fcode").value);if(!g)return modal('<p class="line">コードが読み取れません。全部コピーできているか確認してください。</p><button data-a="close">OK</button>');
-    pendingG=g;const lv=Math.min(g.l,Math.max(...Object.values(S.own).map(o=>o.lv))+10),u=unit(g.c,lv,g.s,g.e);
+    pendingG=g;const lv=Math.min(g.l,Math.max(...Object.values(S.own).map(o=>o.lv))+10),u=unit(g.c,lv,g.s,g.e,true);
     modal(`<h2>この友達を登録する？</h2><div class="row">${face({...CH[g.c],evo:g.e})}<div class="grow"><b>${esc(g.n)}</b><div class="sub">${u.name} Lv${lv} ★${g.s}</div></div></div><p class="line">借りると編成に助っ人が1人増えます<br>攻撃 <b class="gold">+${fmt(u.atk)}</b>　体力 <b class="gold">+${fmt(u.hp)}</b></p><div class="wide"><button class="main" data-a="addok">登録する</button><button data-a="close">やめる</button></div>`)},
   addok:()=>{const g=pendingG;if(!g)return;const i=S.guild.findIndex(x=>x.n===g.n);if(i>=0)S.guild[i]=g;else if(S.guild.length<20)S.guild.push(g);pendingG=null;$("#modal").style.display="none";refresh()},
   borrow:v=>{S.helper=S.helper===+v?null:+v;newBattle()},
@@ -1378,7 +1380,7 @@ function drawDetail(){let d=$("#detail");if(!dt||!S.own[dt]){d?.remove();return}
   d.className="detail "+u.rare;
   d.innerHTML=`<div class="dhead"><button data-a="shut">← もどる</button><span class="gold">🪙 ${fmt(S.gold)}</span></div>
   <div class="dart"><button class="nav" data-a="step" data-v="-1">‹</button><div class="big">${hd(akey(u))}</div><button class="nav" data-a="step" data-v="1">›</button></div>
-  <div class="dbody"><h2><span class="rb ${u.rare}">${u.rare}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":"控え"}</span></h2><p class="stars">${"★".repeat(o.star)}<span>${"★".repeat(5-o.star)}</span></p><p class="sub">${u.desc}</p>
+  <div class="dbody"><h2><span class="rb ${u.rare}">${u.rare}</span> ${u.name} ${tag(u.col)} <span class="inp ${inP?"on":""}">${inP?"✔ 編成中":"控え"}</span></h2><p class="stars">${"★".repeat(o.star)}<span>${"★".repeat(5-o.star)}</span></p><p class="sub">${u.desc}</p>${u.bonus?'<p class="gold">👘 衣装ボーナス中：全ステータス10%アップ</p>':""}
   <div class="stats"><div>レベル<b>${o.lv}</b></div><div>攻撃<b>${fmt(u.atk)}</b></div><div>体力<b>${fmt(u.hp)}</b></div><div>回復<b>${u.heal?fmt(u.heal):"―"}</b></div></div>
   <div class="skill">必殺技<b>${u.skill}</b><p>${SKD[akey(u)]}</p><ul><li>敵に <em>${fmt(u.atk*3)}</em> ダメージ（攻撃の3倍。有利な色には ${fmt(u.atk*4.5)}）</li>${u.heal?`<li>団の体力を <em>${fmt(u.heal*8)}</em> 回復</li>`:""}<li>戦闘中、4秒ごとに編成の団員が順番に使う</li></ul></div>
   <div class="wide"><button class="main" data-a="up" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>強化 🪙${fmt(cost)}</button><button data-a="up10" data-v="${id}" data-cost="${cost}" ${S.gold<cost?"disabled":""}>10回強化</button></div>
@@ -1405,10 +1407,11 @@ for(const k of["allup","up","up10"]){const f=A[k];A[k]=v=>{const lv=Object.fromE
 const skinModal=id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo),key=akey(u),now=skinned(key),list=[{id:key,name:"いつもの",free:true},...(SKINS[key]||[])];
   const thumb=k=>IMG[k]?`<img class="art-img" src="${IMG[k]}" alt="">`:art(k);
   modal(`<h2>👕 ${u.name}の着せ替え</h2><div class="skins">${list.map(x=>{const has=x.free||(S.skinOwn||[]).includes(x.id),on=now===x.id;return `<button data-a="${has?"wear":"buyskin"}" data-v="${id}:${x.id}" class="${on?"main":""}" ${has||(x.cost&&(S.coin||0)>=x.cost)?"":"disabled"}><span class="sthumb">${x.id===key?(IMG[key]?`<img class="art-img" src="${IMG[key]}" alt="">`:""):thumb(x.id)}</span>${x.name}<small>${on?"着ています":has?"着る":x.cost?"🎟️"+x.cost+"で開放":"未入手"}</small></button>`}).join("")}</div>
+  ${list.some(x=>x.ev)?`<p class="sub">衣装は、そのイベントの期間中に着ると<b class="gold">全ステータス10%アップ</b>${list.some(x=>x.ev&&x.ev===eventNow()?.[0])?"（いま期間中！）":""}</p>`:""}
   ${list.some(x=>x.cost)?`<p class="sub">いま 🎟️${S.coin||0}（ガールズ・ボーイズ召喚を引くと増えます）</p>`:""}${list.length<2?'<p class="sub">新しい見た目は準備中です。増えるとここで選べます。</p>':""}<button data-a="close">とじる</button>`)};
 A.skin=skinModal;
 A.buyskin=v=>{const[id,k]=v.split(":"),x=(SKINS[id]||[]).find(x=>x.id===k);if(!x||(S.coin||0)<x.cost||(S.skinOwn||[]).includes(k))return;S.coin-=x.cost;(S.skinOwn=S.skinOwn||[]).push(k);SE.up();A.wear(v)};
-A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();skinModal(id)};
+A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();refresh();render();skinModal(id)};
 A.lineup=v=>{const ban=gb=v||"",pool=CHARS.filter(c=>(c.g||"")===ban),rate={SSR:3,SR:17,R:80};
   modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
 A.quick=()=>{OPT.quick=!OPT.quick;saveOpt()};
