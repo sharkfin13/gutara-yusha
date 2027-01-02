@@ -591,12 +591,12 @@ body.has-side{padding-right:264px}
 </head>
 <body>
 <div id="app">
-<header><span class="gold">🪙 <span id="hg"></span></span><span class="gem">💎 <span id="hd"></span></span><button class="hprev" id="hp" data-a="prev" aria-label="1つ前のステージに戻る">◀</button><span id="hs"></span><a data-a="opt" id="snd" style="cursor:pointer">🔊</a><a data-a="help" style="cursor:pointer">❓</a></header>
+<header><span class="gold">🪙 <span id="hg"></span></span><span class="gem">💎 <span id="hd"></span></span><button class="hprev" id="hp" data-a="prev" aria-label="1つ前のステージに戻る">◀</button><span id="hs"></span><a data-a="opt" id="snd" style="cursor:pointer">⚙️</a><a data-a="help" style="cursor:pointer">❓</a></header>
 <main id="view"></main>
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="4517e0bf5a5b"</script>
+<script>window.BUILD="2aafc9ca9220"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -1298,7 +1298,7 @@ addEventListener("change",e=>{const k=e.target.dataset?.vol;if(k)k==="tap"?SE.ta
 addEventListener("click",e=>{const b=e.target.closest?.("button");if(!b)return;const a=b.dataset.a;
   if(["ult","pick","se","up","up10","allup","pull","evo"].includes(a)||b.classList.contains("skip"))return;
   play(a==="tab"?"tab":a==="close"?"back":"ui")},true);
-A.mute=()=>{OPT.mute=!OPT.mute;try{localStorage.setItem("gutara-fx",JSON.stringify(OPT))}catch(e){}$("#snd").textContent=OPT.mute?"🔇":"⚙️";settings()};
+A.mute=()=>{OPT.mute=!OPT.mute;try{localStorage.setItem("gutara-fx",JSON.stringify(OPT))}catch(e){}$("#snd").textContent="⚙️";settings()};
 /* --- 強化 --- */
 for(const k of["up","up10","allup"]){const f=A[k];A[k]=v=>{const before=S.gold,el=event&&event.target.closest("button"),p=el&&center(el);f(v);
   if(S.gold<before){if(p){burst(...p,["#fff3b0","#ffcf4a","#8be38b"],34,7,{up:3});add(document.body,"lvup","LEVEL UP!",900).style.cssText=`left:${p[0]}px;top:${p[1]}px`}SE.up()}}}
@@ -1519,7 +1519,7 @@ A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x|
   SE.charge();await wait(700);shake(s,2);burst(innerWidth/2,innerHeight*.42,["#fff3b0","#8be38b"],60,8);await wait(600);add(s,"flash","",600);SE.boom();shake(s,3);
   s.dataset.r="SSR";s.querySelector(".stagebox").innerHTML=`<div class="hero SSR">${art(v+"2")}</div><div class="label"><b class="${x.rare}">${RL(x.rare)}</b>${x.name}<small>${note}</small></div><button class="main">OK</button>`;
   burst(innerWidth/2,innerHeight*.42,["#ffcf4a","#4fe06a","#fff3b0","#ff5a36"],180,15);SE.win();const iv=setInterval(()=>{if(!s.isConnected)return clearInterval(iv);burst(Math.random()*innerWidth,innerHeight*(.1+Math.random()*.6),["#ffcf4a","#4fe06a","#fff3b0"],24,6)},500);s.querySelector("button").onclick=()=>s.remove()};
-$("#snd").textContent=OPT.mute?"🔇":"⚙️";
+$("#snd").textContent="⚙️";
 /* ===== 開始 ===== */
 if(!FRAMED){const b=document.createElement("button");b.id="vsw";b.textContent="🖥 PC表示 ⇄ 📱";b.title="スマホ画面にする";b.onclick=()=>{save();setView("phone")};document.querySelector("header").appendChild(b)}
 rollover();newBattle();offline();render();
