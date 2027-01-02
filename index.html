@@ -581,16 +581,16 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="10de948ad5a3"</script>
-<script src="data1.js?v=10de948ad5a3"></script>
-<script src="data2.js?v=10de948ad5a3"></script>
-<script src="data3.js?v=10de948ad5a3"></script>
-<script src="data4.js?v=10de948ad5a3"></script>
-<script src="data5.js?v=10de948ad5a3"></script>
-<script src="data6.js?v=10de948ad5a3"></script>
-<script src="data7.js?v=10de948ad5a3"></script>
-<script src="data8.js?v=10de948ad5a3"></script>
-<script src="data9.js?v=10de948ad5a3"></script>
+<script>window.BUILD="c3ffe7b24bb5"</script>
+<script src="data1.js?v=c3ffe7b24bb5"></script>
+<script src="data2.js?v=c3ffe7b24bb5"></script>
+<script src="data3.js?v=c3ffe7b24bb5"></script>
+<script src="data4.js?v=c3ffe7b24bb5"></script>
+<script src="data5.js?v=c3ffe7b24bb5"></script>
+<script src="data6.js?v=c3ffe7b24bb5"></script>
+<script src="data7.js?v=c3ffe7b24bb5"></script>
+<script src="data8.js?v=c3ffe7b24bb5"></script>
+<script src="data9.js?v=c3ffe7b24bb5"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -881,7 +881,7 @@ chars(){
   /* 期間中の衣装を持っている(着ている)団員 */
   const ev=eventNow(),upNow=id=>!!ev&&(SKINS[id]||[]).some(x=>x.ev===ev[0]&&(x.free||(S.skinOwn||[]).includes(x.id)));
   const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}${S.lend===u.id?'<u class="lent">貸し出し中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
-  return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく見る）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
+  return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく・長押しドラッグで入れ替え）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
   <div class="cgrid">${list.map(card).join("")}</div>
@@ -1044,6 +1044,44 @@ document.addEventListener("click",ev=>{
   if(["ult","mute","se","opt","pick"].includes(a)||a.startsWith("acc")||a==="tjoin")return;
   render();
 });
+/* --- 編成のドラッグ＆ドロップ --- */
+{let d=null,block=0;
+const css=document.createElement("style");
+css.textContent=".slot,.cgrid .ccard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.slot img,.cgrid .ccard img{-webkit-user-drag:none}.dndghost{position:fixed!important;z-index:9999;pointer-events:none;margin:0!important;opacity:.9;transform:scale(1.06);box-shadow:0 10px 24px #000c!important;animation:none!important}.dndghost *{animation:none!important}.dndover{outline:4px solid #ffe45c;outline-offset:-2px}.dndsrc{opacity:.35}";
+document.head.appendChild(css);
+const over=(x,y)=>{const e=document.elementFromPoint(x,y);return{slot:e?.closest(".slot"),box:e?.closest(".slots"),view:e?.closest("#view")}};
+const clear=()=>document.querySelectorAll(".dndover").forEach(e=>e.classList.remove("dndover"));
+const end=()=>{if(!d)return;clearTimeout(d.timer);d.ghost?.remove();d.el.classList.remove("dndsrc");clear();d=null};
+const place=()=>{d.ghost.style.left=d.x-d.dx+"px";d.ghost.style.top=d.y-d.dy+"px"};
+const start=()=>{if(!d||d.ghost)return;const r=d.el.getBoundingClientRect();d.dx=d.x-r.left;d.dy=d.y-r.top;
+  const g=d.el.cloneNode(true);g.classList.add("dndghost");g.removeAttribute("data-a");g.style.width=r.width+"px";g.style.height=r.height+"px";
+  document.body.appendChild(g);d.ghost=g;d.el.classList.add("dndsrc");place();navigator.vibrate?.(30)};
+addEventListener("pointerdown",ev=>{end();if(ev.button>0||!ev.isPrimary)return;
+  const el=ev.target.closest?.("#view .slot:not(.empty),#view .cgrid button.ccard[data-v]");if(!el||el.classList.contains("lock"))return;
+  const id=el.dataset.v;if(!S.own[id]||id===S.lend)return;
+  d={el,id,fromSlot:el.classList.contains("slot"),x:ev.clientX,y:ev.clientY,sx:ev.clientX,sy:ev.clientY,touch:ev.pointerType!=="mouse"};
+  if(d.touch)d.timer=setTimeout(start,300)});
+addEventListener("pointermove",ev=>{if(!d)return;d.x=ev.clientX;d.y=ev.clientY;
+  if(!d.ghost){if(Math.hypot(d.x-d.sx,d.y-d.sy)<8)return;if(d.touch)return end();start()}
+  place();mark()});
+const mark=()=>{clear();over(d.x,d.y).slot?.classList.add("dndover")};
+/* つかんだまま画面の上下の端に持っていくと自動でスクロール */
+setInterval(()=>{if(!d?.ghost)return;const v=d.y<110?-12:d.y>innerHeight-110?12:0;if(v){scrollBy({top:v,behavior:"instant"});mark()}},30);
+addEventListener("touchmove",ev=>{if(d?.ghost)ev.preventDefault()},{passive:false});
+addEventListener("contextmenu",ev=>{if(d)ev.preventDefault()});
+addEventListener("pointercancel",end);
+addEventListener("pointerup",ev=>{if(!d)return;if(!d.ghost)return end();
+  const{id,fromSlot}=d,o=over(ev.clientX,ev.clientY);end();block=Date.now()+350;
+  const p=S.party,i=p.indexOf(id);
+  if(o.slot){const j=[...o.slot.parentNode.children].indexOf(o.slot),other=p[j];
+    if(other===id)return;
+    if(i>=0){if(other){p[j]=id;p[i]=other}else{p.splice(i,1);p.push(id)}refresh()}
+    else{if(other)p[j]=id;else if(p.length<4)p.push(id);else return;newBattle()}}
+  else if(fromSlot&&!o.box&&o.view&&i>=0&&p.length>1){p.splice(i,1);newBattle()}
+  else return;
+  save();render()});
+addEventListener("click",ev=>{if(Date.now()<block){block=0;ev.preventDefault();ev.stopImmediatePropagation()}},true);
+}
 const setName=v=>{S.name=String(v).trim().slice(0,10)||"ななし団長"};
 document.addEventListener("change",ev=>{const id=ev.target.id;if(id!=="gname"&&id!=="setname")return;setName(ev.target.value);save();if(id==="gname"&&$("#mycode"))$("#mycode").value=myCode()});
 function help(n=0){const P=[["⚔️","放置で強くなる",'戦いは自動。たまったコインで<b class="gold">まとめて強化</b>。<br>5ステージごとのボスは30秒以内に倒そう。'],["👆","タップと総攻撃",'戦闘画面を<b class="gold">タップで追撃</b>。<br>ゲージがたまったら<b class="gold">総攻撃</b>！'],["🎁","ガチャと相性",'💎がたまったらガチャ。<br>色の相性は <b class="gold">赤→緑→青→赤</b>。']],c=P[n];
