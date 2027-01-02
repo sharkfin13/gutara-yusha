@@ -595,17 +595,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="7424f1068f69"</script>
-<script src="data1.js?v=7424f1068f69"></script>
-<script src="data2.js?v=7424f1068f69"></script>
-<script src="data3.js?v=7424f1068f69"></script>
-<script src="data4.js?v=7424f1068f69"></script>
-<script src="data5.js?v=7424f1068f69"></script>
-<script src="data6.js?v=7424f1068f69"></script>
-<script src="data7.js?v=7424f1068f69"></script>
-<script src="data8.js?v=7424f1068f69"></script>
-<script src="data9.js?v=7424f1068f69"></script>
-<script src="data10.js?v=7424f1068f69"></script>
+<script>window.BUILD="f5efa529543c"</script>
+<script src="data1.js?v=f5efa529543c"></script>
+<script src="data2.js?v=f5efa529543c"></script>
+<script src="data3.js?v=f5efa529543c"></script>
+<script src="data4.js?v=f5efa529543c"></script>
+<script src="data5.js?v=f5efa529543c"></script>
+<script src="data6.js?v=f5efa529543c"></script>
+<script src="data7.js?v=f5efa529543c"></script>
+<script src="data8.js?v=f5efa529543c"></script>
+<script src="data9.js?v=f5efa529543c"></script>
+<script src="data10.js?v=f5efa529543c"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -917,7 +917,7 @@ gacha(){
     const title=ban?(ban==="girl"?"ガールズ":"ボーイズ")+"召喚"+(ev?`（${ev[0]}）`:""):"ぐうたら召喚";
     return `<div class="box gcard" data-ban="${ban}" style="text-align:center"><div class="bust">${bust.map((k,i)=>`<div${i===1?' style="height:135px;width:105px"':""}>${art(k)}</div>`).join("")}</div>
     <h2>${title}</h2>
-    ${ban?`<p class="sub">${ev?`${md(ev[1])}〜${md(ev[2])}の期間限定`:`次の開催は ${nx[0]}（${md(nx[1])}〜${md(nx[2])}）`}</p>`:""}
+    ${ban?`<p class="sub">${ev?`${md(ev[1])}〜${md(ev[2])}の期間限定<br><b class="gold" style="font-size:17px">${evLeft(ev)?`⏳ 残り${evLeft(ev)}日`:"⏳ 今日で終了！"}</b>`:`次の開催は ${nx[0]}（${md(nx[1])}〜${md(nx[2])}）`}</p>`:""}
     <p class="sub">あと${60-pity}回以内にSSR確定${ban?"（ガールズ・ボーイズ共通）":""}</p>
     <p class="line"><button class="main" data-a="pull" data-v="1:${ban}" ${lock||S.gem<150?"disabled":""}>1回 💎150</button> <button class="main" data-a="pull" data-v="10:${ban}" ${lock||S.gem<1500?"disabled":""}>10回 💎1500</button></p>
     <p><button data-a="lineup" data-v="${ban}">📋 ラインナップを見る</button></p></div>`};
@@ -1027,6 +1027,8 @@ const lendHTML=()=>{const rk={R:0,SR:1,SSR:2,GR:3,GG:4},ids=Object.keys(S.own).s
 /* ===== ガチャ ===== */
 const eventNext=()=>{const n=mmdd();return EVG.slice().sort((a,b)=>((a[1]-n+1300)%1300)-((b[1]-n+1300)%1300))[0]};
 const md=v=>Math.floor(v/100)+"/"+v%100;
+/* 期間限定の残り日数(最終日は0) */
+const evLeft=(e,d=new Date())=>{const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()),end=new Date(d.getFullYear(),Math.floor(e[2]/100)-1,e[2]%100);if(end<t)end.setFullYear(end.getFullYear()+1);return Math.round((end-t)/864e5)};
 let gb="";
 function pullOne(min,ban=""){
   const pk=ban?"pity2":"pity";S[pk]=(S[pk]||0)+1;const r=Math.random();
