@@ -276,6 +276,8 @@ nav button.on{background:#c99a3e33}
 .ccard em{position:absolute;left:0;top:0;font-style:italic;font-weight:900;font-size:13px;color:#ffe08a;background:#000a;padding:0 6px;border-radius:0 0 8px 0}
 .dotc{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:11px;font-weight:900;line-height:20px;border:1px solid #fff}.dotc.c0{background:#d8462a}.dotc.c1{background:#2a7ad8}.dotc.c2{background:#2f9a44}
 .ccard .upb{position:absolute;left:0;top:21px;font-size:11px;font-weight:900;line-height:1.5;color:#fff;background:#d6332f;padding:0 5px;border-radius:0 8px 8px 0}
+.ccard .evb{position:absolute;left:0;top:21px;font-size:11px;font-weight:900;line-height:1.5;color:#fff;background:#1f8f4e;padding:0 5px;border-radius:0 8px 8px 0}
+.ccard .upb+.evb{top:41px}
 .ccard u{position:absolute;left:0;right:0;top:122px;text-decoration:none;font-size:11px;font-weight:900;background:#ffcf4acc;color:#4a1a08}
 .ccard u.lent{background:#6fe08ae6;color:#08301a}
 .ccard.lock{opacity:.6;border-style:dashed}.ccard.lock .pic{filter:brightness(0)}
@@ -593,17 +595,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="f3c8e543a45f"</script>
-<script src="data1.js?v=f3c8e543a45f"></script>
-<script src="data2.js?v=f3c8e543a45f"></script>
-<script src="data3.js?v=f3c8e543a45f"></script>
-<script src="data4.js?v=f3c8e543a45f"></script>
-<script src="data5.js?v=f3c8e543a45f"></script>
-<script src="data6.js?v=f3c8e543a45f"></script>
-<script src="data7.js?v=f3c8e543a45f"></script>
-<script src="data8.js?v=f3c8e543a45f"></script>
-<script src="data9.js?v=f3c8e543a45f"></script>
-<script src="data10.js?v=f3c8e543a45f"></script>
+<script>window.BUILD="7c66d2688052"</script>
+<script src="data1.js?v=7c66d2688052"></script>
+<script src="data2.js?v=7c66d2688052"></script>
+<script src="data3.js?v=7c66d2688052"></script>
+<script src="data4.js?v=7c66d2688052"></script>
+<script src="data5.js?v=7c66d2688052"></script>
+<script src="data6.js?v=7c66d2688052"></script>
+<script src="data7.js?v=7c66d2688052"></script>
+<script src="data8.js?v=7c66d2688052"></script>
+<script src="data9.js?v=7c66d2688052"></script>
+<script src="data10.js?v=7c66d2688052"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -901,7 +903,7 @@ chars(){
   const chip=(a,v,cur,n)=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?"sel":""}">${n}</button>`;
   /* 期間中の衣装を持っている(着ている)団員 */
   const ev=eventNow(),upNow=id=>!!ev&&(SKINS[id]||[]).some(x=>x.ev===ev[0]&&(x.free||hasSkin(x.id)));
-  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}${S.lend===u.id?'<u class="lent">貸し出し中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
+  const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}${canEvo(u.id)?'<span class="evb">✨進化可能</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}${S.lend===u.id?'<u class="lent">貸し出し中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
   return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく・長押しドラッグで入れ替え）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
   <div class="chips">${chip("cf",-1,cf,"全部")}${COL.map((c,i)=>chip("cf",i,cf,c)).join("")}<span></span>${chip("cs","rare",cs,"レア順")}${chip("cs","lv",cs,"Lv順")}${chip("cs","atk",cs,"攻撃順")}</div>
@@ -1491,6 +1493,7 @@ async function summon(res){skip=false;
 A.pull=v=>{const[c,ban=""]=String(v).split(":"),n=+c,cost=150*n;gb=ban;if(S.gem<cost||$(".summon")||(gb&&!eventNow()))return;S.gem-=cost;S.missions.pulls+=n;
   const res=[];for(let i=0;i<n;i++)res.push(pullOne(n===10&&i===9&&res.every(r=>r.c.rare==="R"),gb));save();refresh();summon(res)};
 /* --- 進化 --- */
+const canEvo=id=>{const o=S.own[id],x=EVO[id];return !!(o&&x&&o.star>=x.star&&!(S.own[id+"2"]?.star>=MAXS))};
 A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x||o.star<x.star||(had&&had.star>=MAXS))return;
   if(had){had.star++;had.lv=Math.max(had.lv,o.lv)}else S.own[id2]={lv:o.lv,star:5};
   delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=S.party.includes(id2)?"":id2;if(S.skin&&S.skin[v]&&SKINS[id2])S.skin[id2]=skinTwin(S.skin[v]);dt=id2;refresh();save();
