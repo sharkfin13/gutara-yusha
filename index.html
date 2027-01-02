@@ -596,7 +596,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="052be06dbf27"</script>
+<script>window.BUILD="2ab59f78a9fe"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -1092,8 +1092,9 @@ const A={
   raid:()=>raid(),
   lend:v=>{if(!S.own[v])return;const i=S.party.indexOf(v);
     if(i>=0){if(S.party.length<2){setTimeout(()=>modal('<h2>貸し出せません</h2><p class="line">編成がこの団員だけです。ほかの団員を編成してから貸し出してね。</p><button class="main" data-a="close">OK</button>'),0);return}S.party.splice(i,1);newBattle()}
-    S.lend=v},
-  unlend:()=>{S.lend=""},
+    if(S.lend&&S.lend!==v)S.lendReset=1;
+    S.lend=v;setTimeout(lendSync,0)},
+  unlend:()=>{if(S.lend)S.lendReset=1;S.lend="";setTimeout(lendSync,0)},
   borrow:v=>{bMsg="";bFetch("borrow",v)},
   giveback:()=>{bMsg="";bFetch("giveback")},
   breload:()=>{bMsg="";bFetch()},
@@ -1751,6 +1752,25 @@ function tHTML(){
 }
 A.tjoin=()=>{tMsg="参加しています…";tDraw();tFetch("tjoin")};
 setTimeout(()=>tFetch(),5000);setInterval(()=>{if(Date.now()-tAt>300000||(curTab==="event"&&!tInfo))tFetch();else tPay()},5000);
+/* 貸し出しをやめた・団員を変えた時は、一度「貸し出しなし」をサーバーに伝えて、前の貸し借りを消してから保存し直す。
+   サーバーは「貸し出しなし」の人の貸し借りを、一覧を作る時に消すので、相手の「借りている」も消える */
+let lendBusy=false;
+async function lendSync(){
+  const a=accGet();if(lendBusy||!a||!accOn()||!accMine&&!accOld||accBusy||accLocked)return;
+  lendBusy=accBusy=true;
+  try{
+    if(S.lendReset){
+      save();const at=S.last,w=await accCall({act:"save",name:a.n,code:a.c,data:JSON.stringify({...S,lend:""}),session:SID,team:tTeam()});
+      if(w.error==="other"){accLock();return}if(!w.ok)return;
+      accSet({...a,at});
+      const b=await accCall({act:"board",name:a.n,code:a.c});if(!b.ok)return;
+      delete S.lendReset;save();
+    }
+  }finally{lendBusy=accBusy=false}
+  await accSync(false);await bFetch();
+}
+/* 通信中だったり失敗したりした時は、後でやり直す */
+setInterval(()=>{if(S.lendReset)lendSync()},3000);
 setTimeout(()=>accSync(false),800);setInterval(()=>accSync(false),15000);
 /* 操作した少し後にも保存する(ガチャや強化がすぐ反映されるように) */
 addEventListener("click",()=>{if(!accMine)return;clearTimeout(accTimer);accTimer=setTimeout(()=>accSync(false),2500)},true);
