@@ -228,6 +228,7 @@ nav button.on{background:#c99a3e33}
 .eyeband b{position:absolute;right:14vw;bottom:6px;font-size:24px;font-style:italic;font-weight:900;color:#fff;text-shadow:0 0 8px #000,2px 2px 0 #000;animation:slidetxt .3s .25s backwards}
 
 .ally{z-index:3}
+.battle .ally.big>.art-img{scale:.85;transform-origin:50% 100%}
 .cutline,.trail,.mark{position:fixed;pointer-events:none;z-index:19}
 .cutline{height:8px;margin-top:-4px;background:linear-gradient(90deg,#0000,var(--c) 25%,#fff 50%,var(--c) 75%,#0000);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);filter:drop-shadow(0 0 7px var(--c)) drop-shadow(0 0 2px #fff);animation:cutline .28s ease-out both}
 @keyframes cutline{from{transform:rotate(var(--a)) scale(.1,2.4)}35%{transform:rotate(var(--a)) scale(1.1,1.6)}to{transform:rotate(var(--a)) scale(1.35,.05);opacity:0}}
@@ -580,15 +581,15 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="9b83d9871cff"</script>
-<script src="data1.js?v=9b83d9871cff"></script>
-<script src="data2.js?v=9b83d9871cff"></script>
-<script src="data3.js?v=9b83d9871cff"></script>
-<script src="data4.js?v=9b83d9871cff"></script>
-<script src="data5.js?v=9b83d9871cff"></script>
-<script src="data6.js?v=9b83d9871cff"></script>
-<script src="data7.js?v=9b83d9871cff"></script>
-<script src="data8.js?v=9b83d9871cff"></script>
+<script>window.BUILD="6f3885fbda31"</script>
+<script src="data1.js?v=6f3885fbda31"></script>
+<script src="data2.js?v=6f3885fbda31"></script>
+<script src="data3.js?v=6f3885fbda31"></script>
+<script src="data4.js?v=6f3885fbda31"></script>
+<script src="data5.js?v=6f3885fbda31"></script>
+<script src="data6.js?v=6f3885fbda31"></script>
+<script src="data7.js?v=6f3885fbda31"></script>
+<script src="data8.js?v=6f3885fbda31"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -863,7 +864,7 @@ const swapHTML=id=>{const card=(x,tagName,attr)=>{const o=S.own[x],u=unit(x,o.lv
   return `<h2>だれと交代する？</h2><div class="swin">${card(id,"div","")}<span>が入る</span></div><p class="sub" style="text-align:center">外す団員をタップしてください</p><div class="swgrid">${S.party.map(x=>card(x,"button",`data-a="swap" data-v="${id}:${x}"`)).join("")}</div><button data-a="close">やめる</button>`};
 const V={
 home(){
-  return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
+  return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
   <button class="chipbtn board" data-a="board" id="bd" aria-label="ミッションとログインボーナス">🎁</button></div>
   <div id="shout"></div><div class="bar"><i id="pb"></i><span id="pt"></span></div>
   <button id="ult" data-a="ult"></button><p class="hint" id="hint"></p>
