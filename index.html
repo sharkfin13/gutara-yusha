@@ -587,6 +587,22 @@ body.has-side{padding-right:264px}
 #enemy2>span{display:block;width:100%;height:100%;animation:idle 2.6s ease-in-out -1s infinite}
 #enemy2 img,#enemy2 svg{width:100%;height:100%;object-fit:contain}
 .duon{font-size:.7em;font-weight:900;background:#c0262a;color:#ffe45c;border-radius:8px;padding:1px 7px}
+
+/* ガチャの絵(Gemini)。画像が読み込めた時だけ使う */
+body.gc .summon:not(.evo)::before{content:"";position:absolute;inset:0;z-index:-1;background:url(gc_bg.webp) center/cover;mix-blend-mode:screen;opacity:.95;pointer-events:none}
+body.gc .summon[data-r=SSR]::before{opacity:.55}
+body.gc .summon[data-r=dark]::before{opacity:0}
+body.gc .summon .magic{background:url(gc_magic.webp) center/contain no-repeat;mix-blend-mode:screen;stroke:none;filter:hue-rotate(170deg) saturate(1.4);transform:none;margin:calc(min(92vw,360px)/-2) 0 0 calc(min(92vw,360px)/-2);animation:gcin .9s cubic-bezier(.2,1.3,.4,1),gcspin 14s linear infinite}
+body.gc .summon .magic.burst{transform:scale(2.6)}
+@keyframes gcin{from{transform:scale(.2);opacity:0}}
+body.gc .summon[data-c=SR] .magic{filter:hue-rotate(235deg) saturate(1.3)}
+body.gc .summon[data-c=SSR] .magic{filter:brightness(1.15)}
+body.gc .summon .magic g{display:none}
+@keyframes gcspin{to{rotate:360deg}}
+body.gc .summon .crystal{width:200px;height:230px;margin:-115px 0 0 -100px}
+body.gc .summon .crystal i{clip-path:none;background:url(gc_r.webp) center/contain no-repeat}
+body.gc .summon[data-c=SR] .crystal i{background-image:url(gc_sr.webp)}
+body.gc .summon[data-c=SSR] .crystal i{background-image:url(gc_ssr.webp)}
 </style>
 </head>
 <body>
@@ -596,7 +612,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="b2d9545a928d"</script>
+<script>window.BUILD="da4e400b29a8"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -1159,10 +1175,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;
 addEventListener("pointerdown",()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){AC=new C();loadSnd()}}else if(AC.state==="suspended")AC.resume()},true);
 const BUF={},played={},SOFT={boom:.62,rush:.75,charge:.8,kill:.85,killA:.85,killC:.7,ult:.75,warn:.8};let OUT=null,loading=false;
-function loadSnd(){if(!AC||loading)return;loading=true;const c=AC.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=6;const m=AC.createGain();m.gain.value=.76;c.connect(m).connect(AC.destination);OUT=c;
+function loadSnd(){if(!AC||loading)return;loading=true;loadGc();const c=AC.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=6;const m=AC.createGain();m.gain.value=.76;c.connect(m).connect(AC.destination);OUT=c;
   for(const k in SND)AC.decodeAudioData(Uint8Array.from(atob(SND[k]),ch=>ch.charCodeAt(0)).buffer).then(b=>BUF[k]=b)}
 const CAT={tap:"tap",combo:"tap",rush:"tap",hit:"auto",ui:"ui",tab:"ui",back:"ui"};
 const volOf=c=>(OPT.vol?.[c]??(c==="auto"?60:100))/100;
+/* ガチャの音(Gemini)。読み込めない時は元の音を使う */
+const GC_SND={gcharge:"charge",gcrack:"crack",gboom:"boom",gR:"r",gSR:"sr",gSSR:"ssr"};
+function loadGc(){for(const k in GC_SND)fetch("gc_"+GC_SND[k]+".mp3").then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&AC.decodeAudioData(b)).then(b=>{if(b)BUF[k]=b}).catch(()=>{})}
 function play(k,{vol=1,vary=0,gap=0,rate=1}={}){const id=k,v=vol*(SOFT[k]??1)*volOf("all")*volOf(CAT[k]||"fx");if(!BUF[k]&&BUF[k+"0"])k+=Math.random()*3|0;
   if(!AC||OPT.mute||document.hidden||!BUF[k]||!v)return;const now=performance.now();if(gap&&now-(played[id]||0)<gap)return;played[id]=now;
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];s.playbackRate.value=rate*(1+(Math.random()-.5)*vary);g.gain.value=v;s.connect(g).connect(OUT);s.start()}
@@ -1177,7 +1196,7 @@ const SE={
   kill:()=>play("kill"+(OPT.kill||"A"),{vary:.05,gap:150}),
   up:()=>play("up",{gap:200}),
   warn:()=>play("warn"),win:()=>play("win"),charge:()=>play("charge"),boom:()=>play("boom"),
-  reveal:r=>play("r"+r,r==="R"?{rate:[1,1.12,.92,1.19,1.06][rN++%5],vary:.04}:{}),
+  reveal:r=>BUF["g"+r]?play("g"+r):play("r"+r,r==="R"?{rate:[1,1.12,.92,1.19,1.06][rN++%5],vary:.04}:{}),
 };
 /* --- 粒 --- */
 const cv=document.createElement("canvas");cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30";document.body.appendChild(cv);
@@ -1476,16 +1495,16 @@ async function summon(res){skip=false;
   const qk=o.querySelector(".qk");qk.textContent=qkLabel();
   let next=()=>{};o.addEventListener("click",e=>{if(e.target.closest(".qk")){OPT.quick=!OPT.quick;saveOpt();qk.textContent=qkLabel();return}if(e.target.closest(".skip"))skip=true;next()});
   const box=o.querySelector(".stagebox"),cr=o.querySelector(".crystal"),cracks=cr.querySelector("svg"),magic=o.querySelector(".magic"),hint=o.querySelector(".hint2");
-  const tone=k=>{o.style.setProperty("--k",RC[k][0]);o.style.setProperty("--k2",RC[k][1]);o.style.setProperty("--k3",RC[k][2])};
+  const tone=k=>{o.dataset.c=k;o.style.setProperty("--k",RC[k][0]);o.style.setProperty("--k2",RC[k][1]);o.style.setProperty("--k3",RC[k][2])};
   const waitTap=ms=>new Promise(ok=>{let done=false;const at=performance.now(),go=()=>{if(!done){done=true;ok()}};next=()=>{if(performance.now()-at>180)go()};setTimeout(go,skip?0:ms)});
-  tone("R");SE.charge();gather(o,"#8ee8ff",60);await nap(1100);
+  tone("R");BUF.gcharge?play("gcharge"):SE.charge();gather(o,"#8ee8ff",60);await nap(1100);
   cr.classList.add("on");play("fall");shake(o,1);burst(cx(),cy(),["#8ee8ff","#fff"],50,9);await nap(450);
   /* 3回タップして砕く */
   const steps=["R",best==="R"?"R":"SR",best];
   const lines=["M50 20L44 52L58 70L48 96","M44 52L20 66L26 92M58 70L82 62","M48 96L62 122M50 20L68 38L90 58M26 92L12 80M48 96L30 118"];
   for(let i=0;i<3&&!skip;i++){hint.textContent=["タップして砕け！","もう一回！","とどめ！！"][i];await waitTap(2200);if(skip)break;
     const up=steps[i]!==(steps[i-1]||"R");tone(steps[i]);cracks.innerHTML+=`<path d="${lines[i]}"/>`;cracks.style.strokeWidth=2.5+i*1.8;cr.dataset.s=i;
-    if(up)add(o,"sure "+steps[i],steps[i]==="SSR"?"SSR確定！！":"SR以上確定！",1100);shake(o,1.5+i);play("heart",{vol:.8});SE.tap();
+    if(up)add(o,"sure "+steps[i],steps[i]==="SSR"?"SSR確定！！":"SR以上確定！",1100);shake(o,1.5+i);BUF.gcrack?play("gcrack"):play("heart",{vol:.8});SE.tap();
     burst(cx(),cy(),[RC[steps[i]][0],"#fff"],30+i*25,9+i*2);shards(o,RC[steps[i]][0]);
     cr.animate([{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:200});
     if(up){SE.reveal("SR");add(o,"flash","",350);gather(o,RC[steps[i]][0],50);if(steps[i]==="SSR"){SE.warn();shake(o,3);await nap(500)}}
@@ -1493,14 +1512,14 @@ async function summon(res){skip=false;
   tone(best);hint.textContent="";magic.classList.add("burst");shards(o,RC[best][0]);shards(o,"#fff");
   for(const[clip,dx,rot]of[["polygon(-20% -20%,52% -20%,52% 0,44% 40%,58% 55%,46% 100%,46% 120%,-20% 120%)",-120,-30],["polygon(52% -20%,120% -20%,120% 120%,46% 120%,46% 100%,58% 55%,44% 40%,52% 0)",120,30]]){
     const h=cr.cloneNode(true);h.className="crystal on half";h.style.clipPath=clip;o.appendChild(h);h.animate([{translate:"0 0",rotate:"0deg",opacity:1},{translate:dx+"px 70px",rotate:rot+"deg",opacity:0}],{duration:450,easing:"ease-out",fill:"forwards"});setTimeout(()=>h.remove(),460)}
-  cr.remove();add(o,"flash","",600);SE.boom();shake(o,3);burst(cx(),cy(),[RC[best][0],"#fff"],150,17);
+  cr.remove();add(o,"flash","",600);BUF.gboom?play("gboom"):SE.boom();shake(o,3);burst(cx(),cy(),[RC[best][0],"#fff"],150,17);
   await nap(450);magic.remove();
   for(let n=0;n<res.length;n++){const r=res[n],rare=r.c.rare,ssr=rare==="SSR",sr=rare==="SR";if((skip&&!ssr)||(OPT.quick&&rare==="R"&&res.length>1))continue;
     if(ssr){skip=false;o.dataset.r="dark";box.innerHTML=`<div class="pillar"></div><div class="hero shadow">${art(r.c.id)}</div>`;play("heart");gather(o,"#ffd040",70);await nap(900);
       add(o,"flash","",300);box.innerHTML=`<div class="eyeband"><div class="eyes">${art(r.c.id)}</div><b>${r.c.skill||""}</b></div>`;play("skill",{vol:1});await nap(1100);add(o,"flash","",600);shake(o,3);confetti(90)}
     o.dataset.r=rare;tone(rare);
     box.innerHTML=`${ssr||sr?'<div class="pillar"></div>':""}${ssr?'<div class="stamp">SSR</div>':""}<div class="ringbg"></div><div class="hero ${rare}">${art(r.c.id)}</div><div class="label"><b class="${rare}">${rare}</b><div class="stars">${"★".repeat(ssr?5:sr?4:3).split("").map((s,i)=>`<i style="animation-delay:${.15+i*.09}s">${s}</i>`).join("")}</div><div class="nm">${r.c.name.split("").map((s,i)=>`<i style="animation-delay:${.25+i*.05}s">${s}</i>`).join("")}</div><small>${r.note}</small></div><div class="sub">${res.length>1?(n+1)+" / "+res.length+"　":""}タップで次へ</div>`;
-    SE.reveal(rare);if(ssr)SE.win();shake(o,ssr?2.5:sr?1.5:.6);shards(o,RC[rare][0]);
+    SE.reveal(rare);if(ssr&&!BUF.gSSR)SE.win();shake(o,ssr?2.5:sr?1.5:.6);shards(o,RC[rare][0]);
     burst(cx(),cy(),[RC[rare][0],RC[rare][1],"#fff"],ssr?200:sr?90:35,ssr?16:sr?12:8);
     if(ssr)[350,700,1050,1500].forEach(t=>setTimeout(()=>o.isConnected&&burst(Math.random()*innerWidth,innerHeight*(.1+Math.random()*.45),["#ffcf4a","#ff7ad9","#8ee8ff"],60,10),t));
     await new Promise(ok=>{let done=false;const go=()=>{if(!done){done=true;ok()}};const at=performance.now();next=()=>{if(performance.now()-at>(ssr?900:250))go()};setTimeout(go,ssr?7000:sr?2200:1200)})}
@@ -1520,6 +1539,8 @@ A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x|
   s.dataset.r="SSR";s.querySelector(".stagebox").innerHTML=`<div class="hero SSR">${art(v+"2")}</div><div class="label"><b class="${x.rare}">${RL(x.rare)}</b>${x.name}<small>${note}</small></div><button class="main">OK</button>`;
   burst(innerWidth/2,innerHeight*.42,["#ffcf4a","#4fe06a","#fff3b0","#ff5a36"],180,15);SE.win();const iv=setInterval(()=>{if(!s.isConnected)return clearInterval(iv);burst(Math.random()*innerWidth,innerHeight*(.1+Math.random()*.6),["#ffcf4a","#4fe06a","#fff3b0"],24,6)},500);s.querySelector("button").onclick=()=>s.remove()};
 $("#snd").textContent="⚙️";
+/* ガチャの絵を先に読み込む */
+Promise.all(["bg","magic","r","sr","ssr"].map(n=>new Promise((ok,ng)=>{const i=new Image();i.onload=ok;i.onerror=ng;i.src="gc_"+n+".webp"}))).then(()=>document.body.classList.add("gc")).catch(()=>{});
 /* ===== 開始 ===== */
 if(!FRAMED){const b=document.createElement("button");b.id="vsw";b.textContent="🖥 PC表示 ⇄ 📱";b.title="スマホ画面にする";b.onclick=()=>{save();setView("phone")};document.querySelector("header").appendChild(b)}
 rollover();newBattle();offline();render();

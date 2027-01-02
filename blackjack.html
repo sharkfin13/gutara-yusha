@@ -56,6 +56,7 @@ body.win .row:last-of-type .pc,body.bj .row:last-of-type .pc{animation:hop .6s e
 <canvas id="fx"></canvas><div id="veil"></div><div id="banner"></div>
 <div id="app">
   <header><h1>🃏 ブラックジャック</h1><button id="back">← 勇者団へ</button></header>
+  <label class="mid" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0"><span id="volicon">🔊</span><input id="vol" type="range" min="0" max="100" step="5" aria-label="音量" style="width:min(60%,240px)"><span id="volnum" style="min-width:3.5em;text-align:left"></span></label>
   <p class="mid">持っているゴールド <b class="gold" id="money"></b></p>
   <div id="table"></div>
   <div id="ctl"></div>
@@ -133,13 +134,20 @@ const FX=(()=>{
   const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};
   size();addEventListener("resize",size);
   const R=(a,b)=>a+Math.random()*(b-a),later=(f,t)=>timers.push(setTimeout(f,t));
+  /* 音量(この画面だけの設定) */
+  let vol=.8,master=null;try{const v=localStorage.getItem("bj-vol");if(v!==null&&v!=="")vol=Math.min(1,Math.max(0,+v/100||0))}catch(e){}
+  const out=()=>{if(!master){master=ac.createGain();master.gain.value=vol;master.connect(ac.destination)}return master};
+  const showVol=()=>{const off=!!opt().mute;$("#volicon").textContent=off||!vol?"🔇":"🔊";$("#volnum").textContent=off?"消音中":Math.round(vol*100)+"%";$("#volnum").title=off?"勇者団の設定で消音になっています":""};
+  $("#vol").value=Math.round(vol*100);showVol();addEventListener("storage",showVol);
+  $("#vol").oninput=e=>{vol=e.target.value/100;if(master)master.gain.value=vol;try{localStorage.setItem("bj-vol",e.target.value)}catch(_){}showVol()};
+  $("#vol").onchange=()=>play("card");
   /* 音はその場で作る */
   function tone(f,t,len,type="square",vol=.12,to){
     if(opt().mute)return;
     try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
       const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);
       if(to)o.frequency.exponentialRampToValueAtTime(to,s+len);
-      g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch(e){}
+      g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(out());o.start(s);o.stop(s+len)}catch(e){}
   }
   /* Geminiで作った音。読み込めない時は上の合成音を鳴らす */
   const RAW={},BUF={},live={};
@@ -148,7 +156,7 @@ const FX=(()=>{
     if(opt().mute)return true;if(!RAW[n])return false;
     try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
       const t=ac.currentTime+at,list=live[n]=live[n]||[],h={stop(){h.off=true;if(h.src)try{h.src.stop()}catch(e){}}};list.push(h);
-      (BUF[n]=BUF[n]||ac.decodeAudioData(RAW[n].slice(0))).then(b=>{if(h.off)return;const src=h.src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=vol;src.connect(g).connect(ac.destination);src.start(Math.max(t,ac.currentTime))}).catch(()=>{});
+      (BUF[n]=BUF[n]||ac.decodeAudioData(RAW[n].slice(0))).then(b=>{if(h.off)return;const src=h.src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=vol;src.connect(g).connect(out());src.start(Math.max(t,ac.currentTime))}).catch(()=>{});
       return true}catch(e){return false}
   }
   function hush(...names){(names.length?names:Object.keys(live)).forEach(n=>{(live[n]||[]).forEach(h=>h.stop());live[n]=[]})}
