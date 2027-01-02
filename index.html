@@ -69,7 +69,7 @@ nav{background:linear-gradient(#57213a,#1d0b1c);border-top:2px solid #c99a3e}
 .dmg.big{font-size:28px;color:#ff8a3a}
 
 
-.nyrow{display:flex;flex-wrap:wrap;justify-content:center}.nyrow img{width:10%!important;height:64px!important;max-width:10%;object-fit:contain;margin:0;position:static}.nybox{margin-bottom:10px}.rname small{display:block;font-size:12px}
+
 .standee{height:190px;margin:4px 0;animation:idle 2s ease-in-out infinite}
 .burst{animation:burst .6s backwards}
 .bust{display:flex;gap:6px;justify-content:center}.bust>div{width:90px;height:115px}
@@ -595,17 +595,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="7c66d2688052"</script>
-<script src="data1.js?v=7c66d2688052"></script>
-<script src="data2.js?v=7c66d2688052"></script>
-<script src="data3.js?v=7c66d2688052"></script>
-<script src="data4.js?v=7c66d2688052"></script>
-<script src="data5.js?v=7c66d2688052"></script>
-<script src="data6.js?v=7c66d2688052"></script>
-<script src="data7.js?v=7c66d2688052"></script>
-<script src="data8.js?v=7c66d2688052"></script>
-<script src="data9.js?v=7c66d2688052"></script>
-<script src="data10.js?v=7c66d2688052"></script>
+<script>window.BUILD="851e4c32e28d"</script>
+<script src="data1.js?v=851e4c32e28d"></script>
+<script src="data2.js?v=851e4c32e28d"></script>
+<script src="data3.js?v=851e4c32e28d"></script>
+<script src="data4.js?v=851e4c32e28d"></script>
+<script src="data5.js?v=851e4c32e28d"></script>
+<script src="data6.js?v=851e4c32e28d"></script>
+<script src="data7.js?v=851e4c32e28d"></script>
+<script src="data8.js?v=851e4c32e28d"></script>
+<script src="data9.js?v=851e4c32e28d"></script>
+<script src="data10.js?v=851e4c32e28d"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -933,11 +933,9 @@ story(){
   return head+STORY.map((s,i)=>{const open=S.best>=s.at;return `<div class="box row"><div class="grow">${open?s.t:`？？？<div class="tease">${TEASE[i]}</div>`}<div class="sub">${open?(S.read.includes(i)?"読了":"未読：読むと💎100"):`ステージ${s.at}到達で解放　<b class="need">あと${s.at-S.best}ステージ</b>`}</div></div><button data-a="read" data-v="${i}" ${open?"":"disabled"}>読む</button></div>`}).join("");
 },
 event(){
-  const e=EVENTS[S.ev.week%EVENTS.length],left=3-(S.ev.tries[day()]||0),ny=eventNow()?.[0]==="年末年始";
-  const nyCards=!ny?"":Object.entries(NYB).map(([k,b])=>`<div class="box nybox" style="text-align:center"><h2>年末年始限定ボス：${b.name}</h2><div class="nyrow">${nyIds(k).map(id=>art(id+"_ny")).join("")}</div><p>${tag(b.col)} 晴れ着の${nyIds(k).length}人が次々に交代で出てくる(1/7まで)</p>
-  <button class="main" data-a="raid" data-v="${k}" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button></div>`).join("");
+  const e=EVENTS[S.ev.week%EVENTS.length],left=3-(S.ev.tries[day()]||0);
   if(Date.now()-tAt>20000)setTimeout(()=>tFetch(),0);
-  return tHTML()+nyCards+`<div class="box" style="text-align:center"><h2>今週のイベント：${e[1]}</h2><div class="standee">${mon(e[0],e[1])}</div><p>${tag(e[2])} 20秒の討伐戦でダメージを競う(月曜に交代)</p><p class="line">今週の自己ベスト <b class="gold">${fmt(S.ev.best)}</b></p>
+  return tHTML()+`<div class="box" style="text-align:center"><h2>今週のイベント：${e[1]}</h2><div class="standee">${mon(e[0],e[1])}</div><p>${tag(e[2])} 20秒の討伐戦でダメージを競う(月曜に交代)</p><p class="line">今週の自己ベスト <b class="gold">${fmt(S.ev.best)}</b></p>
   <button class="main" data-a="raid" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button><p class="sub">挑戦ごとに💎50。ベストは「ギルド」のランキングに載ります。</p></div>`+rankingHtml();
 },
 guild(){
@@ -1069,7 +1067,7 @@ const A={
     refresh();modal(`<h2>召喚結果</h2><div class="pulls">${res.map((r,i)=>`<div class="burst" style="animation-delay:${i*.12}s">${face(r.c)}${r.c.name}<br><b class="rb ${r.c.rare}">${r.c.rare}</b> ${r.note==="NEW"?'<em class="newb">NEW!</em>':r.note}</div>`).join("")}</div><button class="main" data-a="close">OK</button>`)},
   read:v=>{const s=STORY[v];if(S.best<s.at)return;if(!S.read.includes(+v)){S.read.push(+v);S.gem+=100}
     modal(`<h2>${s.t}</h2>${s.l.map(l=>{const c=CHARS.find(c=>c.name===l[0]);return `<div class="row">${c?face(c):""}<p class="grow line"><b>${l[0]}</b>${l[1]}</p></div>`}).join("")}<button class="main" data-a="close">とじる</button>`)},
-  raid:k=>raid(k),
+  raid:()=>raid(),
   lend:v=>{if(!S.own[v])return;const i=S.party.indexOf(v);
     if(i>=0){if(S.party.length<2){setTimeout(()=>modal('<h2>貸し出せません</h2><p class="line">編成がこの団員だけです。ほかの団員を編成してから貸し出してね。</p><button class="main" data-a="close">OK</button>'),0);return}S.party.splice(i,1);newBattle()}
     S.lend=v},
@@ -1305,14 +1303,11 @@ function element(col){const st=$("#stage"),e=$("#enemy");if(!st||!e||!HOMEV())re
   add(st,"flash t"+col,"",300);shake(st,2);play("boom",{vol:.35,gap:900});
   setTimeout(()=>{impact(col,2);const c=$("#enemy");if(c){const[a,b]=center(c);burst(a,b,PAL[col],60,13)}},180)}
 /* --- イベントの戦闘 --- */
-const NYB={girl:{name:"晴れ着ガールズ",col:2},boy:{name:"袴ボーイズ",col:1}};
-const nyIds=k=>CHARS.filter(c=>c.g===k).map(c=>c.id);
-const nyImg=id=>HD[id+"_ny"]||IMG[id+"_ny"];
-function raid(kind){
+function raid(){
   const n=S.ev.tries[day()]||0;if(n>=3||$("#raid"))return;S.ev.tries={[day()]:n+1};save();
-  const ny=NYB[kind],ids=ny?nyIds(kind):[],e=ny?["",ny.name,ny.col]:EVENTS[S.ev.week%EVENTS.length],t=team(),LIMIT=20,dps=dpsOf(t,e[2]);let now=0;
+  const e=EVENTS[S.ev.week%EVENTS.length],t=team(),LIMIT=20,dps=dpsOf(t,e[2]);let now=0;
   const o=add(document.body,"raid",`<div class="rhead"><div class="rname">${e[1]} ${tag(e[2])}</div><div class="rtime"></div><div class="rtotal">ダメージ<b>0</b></div></div>
-  <div class="arena" style="background-image:url(${BGS[S.ev.week%4]})"><div class="rboss">${ny?`<img class="art-img foe" src="${nyImg(ids[0])}" alt="">`:mon(e[0],e[1])}</div><div class="hitring"><span>ここを叩く！</span></div><div class="rparty">${t.map(u=>`<div class="rally">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}</div></div>
+  <div class="arena" style="background-image:url(${BGS[S.ev.week%4]})"><div class="rboss">${mon(e[0],e[1])}</div><div class="hitring"><span>ここを叩く！</span></div><div class="rparty">${t.map(u=>`<div class="rally">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}</div></div>
   <div class="rfoot"><p>画面をタップすると追撃！</p><button class="rskip">結果まで飛ばす ▶▶</button></div>`);o.id="raid";
   const arena=o.querySelector(".arena"),boss=o.querySelector(".rboss"),allies=[...o.querySelectorAll(".rally")],total=o.querySelector(".rtotal b"),time=o.querySelector(".rtime");
   const per=t.map(()=>0);let dmg=0,el=0,sk=1.2,hit=0,si=0,hi=0,last=0,done=false,timer=null;
@@ -1324,9 +1319,8 @@ function raid(kind){
     setTimeout(()=>{if(o.isConnected)num(v,"big"+(adv(u.col,e[2])>1?" adv":""))},800)};
   const attackOne=()=>{const k=hi++%t.length,u=t[k],a=allies[k];dash(a,boss,420);
     setTimeout(()=>{if(!o.isConnected||done)return;const[x,y]=center(boss);bossHit();cut(x+(Math.random()-.5)*60,y+(Math.random()-.5)*60,u.col,-35+Math.random()*70,170);burst(x,y,PAL[u.col],14,7);SE.hit();num(u.atk*adv(u.col,e[2])*.4*t.length,adv(u.col,e[2])>1?"adv":"")},170)};
-  const rname=o.querySelector(".rname"),title=n=>{if(ny)rname.innerHTML=`${CH[ids[n]].name} ${tag(e[2])}<small>${n+1}/${ids.length}人目</small>`};title(0);
   const step=(dt,show)=>{el+=dt;plus(dps*dt);
-    if(ny){const n=Math.min(ids.length-1,Math.floor(el/LIMIT*ids.length));if(n!==now){now=n;title(n);const im=boss.querySelector("img");im.src=nyImg(ids[n]);im.animate([{translate:"60px 0",opacity:0},{translate:"0 0",opacity:1}],{duration:260,easing:"ease-out"})}}sk+=dt;hit+=dt;
+    sk+=dt;hit+=dt;
     if(sk>=2.4){sk=0;const k=si++%t.length;if(show)skFired(allies[k]);skill(t[k],allies[k],show)}
     if(show)t.forEach((u,i)=>skBar(allies[i],u,i,t.length,si,sk,2.4));
     if(show&&hit>=.38){hit=0;attackOne()}
