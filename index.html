@@ -33,6 +33,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#15112a;border-top:1px sol
 nav button{background:none;flex:1;max-width:96px;font-size:11px;padding:6px 0;border-radius:0;color:var(--sub);position:relative}
 nav button b{display:block;font-size:21px}
 nav button.on{color:var(--gold)}
+.sidego{display:block;flex:1;text-align:center;padding:14px;border-radius:12px;background:var(--go);color:#fff;font-weight:900;text-decoration:none}
 nav button.dot::after{content:"";position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:var(--go)}
 #modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 #modal>div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;width:100%;max-width:420px;max-height:85vh;overflow:auto}
@@ -595,17 +596,18 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="4797e3d1602a"</script>
-<script src="data1.js?v=4797e3d1602a"></script>
-<script src="data2.js?v=4797e3d1602a"></script>
-<script src="data3.js?v=4797e3d1602a"></script>
-<script src="data4.js?v=4797e3d1602a"></script>
-<script src="data5.js?v=4797e3d1602a"></script>
-<script src="data6.js?v=4797e3d1602a"></script>
-<script src="data7.js?v=4797e3d1602a"></script>
-<script src="data8.js?v=4797e3d1602a"></script>
-<script src="data9.js?v=4797e3d1602a"></script>
-<script src="data10.js?v=4797e3d1602a"></script>
+<script>window.BUILD="25c0f6977676"</script>
+<script src="data1.js?v=25c0f6977676"></script>
+<script src="data2.js?v=25c0f6977676"></script>
+<script src="data3.js?v=25c0f6977676"></script>
+<script src="data4.js?v=25c0f6977676"></script>
+<script src="data5.js?v=25c0f6977676"></script>
+<script src="data6.js?v=25c0f6977676"></script>
+<script src="data7.js?v=25c0f6977676"></script>
+<script src="data8.js?v=25c0f6977676"></script>
+<script src="data9.js?v=25c0f6977676"></script>
+<script src="data10.js?v=25c0f6977676"></script>
+<script src="data11.js?v=25c0f6977676"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -650,12 +652,14 @@ for(let i=CHARS.length-1;i>=0;i--)if(['hibiki', 'ren', 'tobi', 'goro', 'onsen', 
 for(const a of [["kaede", "カエデ", "🍁", "SR", 0, 22, 180, 0, "落ち葉手裏剣", "掃除当番から忍んでいる", "girl"], ["chiyo", "チヨ", "🍡", "SR", 1, 19, 250, 8, "団子三兄弟突き", "串は武器ではない", "girl"], ["amane", "アマネ", "🌟", "SSR", 1, 41, 320, 0, "星座の大号令", "星の名前は全部てきとう", "girl"], ["kiriko", "キリコ", "🗡️", "SSR", 0, 45, 290, 0, "定時退勤斬り", "5時になった瞬間に消える", "girl"], ["himeka", "ヒメカ", "👑", "SSR", 2, 28, 420, 26, "こたつ姫のお慈悲", "こたつの中から国を治める", "girl"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9],g:a[10]});
 CHARS.push({id:"neguse",name:"ネグセ",face:"🌀",rare:"R",col:1,atk:11,hp:110,heal:5,skill:"寝ぐせアンテナ",desc:"髪のはねた向きで天気がわかる"});
 for(const a of [["sabo", "サボテン番人", "🌵", "R", 2, 9, 150, 0, "とげとげ見張り", "水やりは月に一度でいい"], ["kutsu", "くつした片方", "🧦", "R", 0, 14, 80, 0, "相方どこだアタック", "もう片方を探して三千里"], ["kappa", "傘忘れカッパ", "☔", "R", 1, 10, 105, 4, "にわか雨", "傘はいつも駅に置いてくる"], ["slime", "風呂掃除スライム", "🫧", "R", 2, 8, 120, 3, "ぬるぬる磨き", "掃除した場所が一番ぬれる"], ["regi", "レジ打ちゴーレム", "🛒", "R", 0, 11, 180, 0, "袋はご利用ですか", "指が太くてボタンを二つ押す"], ["pen", "ペンギン駅員", "🚩", "R", 1, 12, 100, 0, "指差し確認", "次の電車はたぶん来る"], ["nabe", "鍋ぶた剣士", "🍲", "R", 0, 10, 145, 0, "ふた二刀流", "盾も武器も鍋のふた"], ["mimi2", "耳かき職人", "🥢", "R", 2, 7, 90, 6, "奥まで一掻き", "膝枕は別料金"], ["oden", "おでんの親父", "🍢", "R", 0, 12, 155, 4, "熱々だいこん", "味は染みても話は染みない"], ["hamm", "ハンモック漁師", "🎣", "R", 1, 14, 110, 0, "寝ながら一本釣り", "魚が自分で来るのを待つ"], ["kafun", "花粉症の弓使い", "🏹", "R", 2, 15, 80, 0, "くしゃみ三連射", "照準はくしゃみ次第"], ["aruma", "アイロンアルマジロ", "♨️", "R", 0, 10, 160, 0, "しわ伸ばし転がり", "自分の背中のしわは伸びない"], ["tako", "たこ焼きダコ", "🐙", "R", 0, 13, 95, 0, "八刀流ころがし", "仲間は焼かない主義"], ["fuku", "図書館フクロウ", "🦉", "R", 1, 11, 125, 3, "お静かに！", "返却期限には厳しい"], ["shiro", "冷蔵庫番のシロクマ", "🧊", "R", 1, 9, 175, 2, "キンキン冷気", "扉の開けっぱなしは許さない"], ["radio", "ラジオ体操じいちゃん", "📻", "R", 2, 8, 100, 6, "第二まで本気", "第一で息が切れる"], ["kyuu", "残業吸血鬼", "🦇", "SR", 1, 22, 210, 6, "終電ドレイン", "夜型なので残業は得意"], ["oni", "二日酔い鬼", "👹", "SR", 0, 25, 230, 0, "頭痛の金棒", "昨日のことは覚えていない"], ["nin", "長電話の人魚", "📞", "SR", 1, 14, 190, 12, "終わらない相づち", "切るタイミングを知らない"], ["tsun", "積ん読の賢者", "📚", "SR", 2, 21, 165, 0, "未読の雪崩", "買った本ほど読まない"], ["same", "歯医者ぎらいのサメ", "🦈", "SR", 1, 24, 180, 0, "がぶがぶ逃走", "虫歯は気合で治す"], ["neko2m", "こたつ猫又", "🔥", "SR", 0, 19, 170, 6, "二又ぬくぬく火", "こたつから半径一歩"], ["dyi", "日曜大工の鉄人", "🔨", "SR", 2, 26, 220, 0, "寸足らず大ハンマー", "棚は必ず傾く"], ["dj", "深夜ラジオゾンビ", "🎧", "SR", 1, 18, 200, 8, "リクエスト爆音", "寝たことがない"], ["yude", "ゆで加減番長", "⏳", "SR", 0, 23, 190, 0, "アルデンテ拳", "一秒の差も許さない"], ["shime", "締切の死神", "⌛", "SSR", 1, 46, 300, 0, "本日締切の大鎌", "期限は待ってくれない"], ["ryu", "寝落ちの龍神", "🐉", "SSR", 1, 34, 400, 14, "寝言の大津波", "起こすと天気が荒れる"], ["nenkin", "年金暮らしの大賢者", "☄️", "SSR", 2, 40, 320, 18, "悠々自適メテオ", "世界はもう若者に任せた"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9]});
+for(const a of [["taku", "タク", "🍠", "R", 0, 11, 130, 5, "ほくほく焼き芋配り", "配る前に三本食べた", "boy"], ["don", "ドン", "🎆", "R", 0, 14, 110, 0, "三尺玉どっかん", "夏以外はだいたい寝ている", "boy"], ["nagi", "ナギ", "🛟", "R", 1, 11, 140, 0, "浮き輪シュート", "泳げないことは内緒", "boy"], ["rito", "リート", "🎵", "R", 1, 9, 110, 6, "うたた寝の弾き語り", "サビの手前で必ず寝る", "boy"], ["kaito", "カイト", "🪁", "R", 2, 13, 100, 0, "大凧急降下", "糸が絡まると帰りたくなる", "boy"], ["kanade", "カナデ", "🥁", "SR", 0, 22, 190, 0, "乱れ打ち大太鼓", "目覚ましも太鼓", "girl"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9],g:a[10]});
 const CH=Object.fromEntries(CHARS.map(c=>[c.id,c]));
 const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"},robo:{lv:30,name:"超合金ピカピカ王",mul:1.6,skill:"誤作動ハイパー砲"},kabu:{lv:30,name:"大地の総番長",mul:1.6,skill:"根こそぎ大地割り"},yuki:{lv:30,name:"白銀の除雪大帝",mul:1.6,skill:"大雪原まるごと落とし"},kyuu:{lv:30,name:"定時帰りの真祖",mul:1.6,skill:"定時退社ドレイン"},oni:{lv:30,name:"迎え酒の大鬼神",mul:1.6,skill:"三日酔い大金棒"},nin:{lv:30,name:"通話無制限の海姫",mul:1.6,skill:"朝まで相づち大津波"},dj:{lv:30,name:"終夜放送の冥王DJ",mul:1.6,skill:"冥界リクエスト大音量"},same:{lv:30,name:"白い歯の海王",mul:1.6,skill:"ピカピカ大がぶり"},neko2m:{lv:30,name:"九尾のこたつ神",mul:1.6,skill:"九尾ぬくもり鬼火"},maou:{lv:30,name:"正社員大魔王",mul:1.6,skill:"固定給の暗黒剣"},ten:{lv:30,name:"三度寝の熾天使",mul:1.6,skill:"あと五時間の福音"},hotaru:{lv:30,name:"初日の出の大鳳凰",mul:1.6,skill:"初日の出の大羽ばたき"},cosmo:{lv:30,name:"銀河不労神",mul:1.6,skill:"銀河まるごと寝返り"},shime:{lv:30,name:"納期の冥府神",mul:1.6,skill:"永久締切の大鎌"},ryu:{lv:30,name:"万年熟睡の天龍王",mul:1.6,skill:"万年寝言の大海嘯"},koyomi:{lv:30,name:"大型連休の創世神",mul:1.6,skill:"十連休の大後光"}};
 for(const id in EVO){const top=CH[id].rare==="SSR";EVO[id].star=5;EVO[id].mul=top?2.5:2;EVO[id].rare=top?"GG":"GR";CH[id+"2"]={...CH[id],id:id+"2",base:id,name:EVO[id].name,skill:EVO[id].skill,rare:EVO[id].rare};if(top)CH[id+"2"].col2=(CH[id].col+1)%3}
 /* 覇眠は2属性。有利なほうで攻撃する */
 const hasCol=(u,c)=>u.col===c||u.col2===c;
 const GFX={"hiru": ["drop", "🛡️", "おやすみガード！"], "momo": ["throw", "🌸", "がんばって〜！"], "yoru": ["rain", "⭐", "まだ寝ない…！"], "musubi": ["slash", "🍙", "いただきます！"], "mofu": ["drop", "☁️", "ふわっふわ〜"], "mayo": ["rain", "🏹", "こっちで合ってる？"], "nyako": ["slash", "🐟", "いただきっ！"], "shiori": ["drop", "📚", "崩れます！"], "riki": ["rain", "👊", "おりゃりゃりゃ！"], "bonko": ["throw", "💣", "たぶん成功！"], "teru": ["throw", "🪖", "前が見えん！"], "nabe": ["throw", "🥄", "おかわりある！"], "suya": ["rain", "💤", "むにゃむにゃ…"], "muki": ["drop", "🏋️", "ふんぬっ！"], "sam": ["rain", "❄️", "さむいでござる"], "tsuri": ["drop", "🐟", "かかった！"], "negu": ["rain", "🎵", "ら〜ら〜♪"], "tateno": ["throw", "🛡️", "こないでー！"], "kota": ["throw", "🐕", "行け、たのむ！"], "zeni": ["rain", "🪙", "まいどあり！"]};
+Object.assign(GFX,{"taku": ["throw", "🍠", "熱いうちに！"], "don": ["rain", "🎆", "たーまやー！"], "nagi": ["throw", "🛟", "つかまって！"], "rito": ["rain", "🎵", "聴いてく？"], "kaito": ["drop", "🪁", "上がれ〜！"], "kanade": ["rain", "🥁", "どんどこ！"]});
 Object.assign(GFX,{"sabo": ["slash", "🌵", "通さない！"], "kutsu": ["throw", "🧦", "相方ー！"], "kappa": ["rain", "☔", "傘どこ〜！"], "slime": ["rain", "🫧", "つるっつる！"], "regi": ["drop", "🛒", "ピッ！"], "pen": ["throw", "🚩", "出発進行！"], "nabe": ["slash", "🍲", "ふたっ！"], "mimi2": ["slash", "🥢", "動かないで"], "oden": ["throw", "🍢", "熱いよ！"], "hamm": ["throw", "🎣", "zzz…釣れた"], "kafun": ["rain", "🏹", "はくしょん！"], "aruma": ["throw", "♨️", "アチチッ"], "tako": ["rain", "🐙", "焼けたで〜"], "fuku": ["drop", "🦉", "しーっ！"], "shiro": ["throw", "🧊", "閉めて！"], "radio": ["rain", "📻", "いっちにー！"], "kyuu": ["rain", "🦇", "まだ帰れん…"], "oni": ["drop", "👹", "頭ひびく〜"], "nin": ["rain", "📞", "うんうん、それで？"], "tsun": ["rain", "📚", "いつか読む！"], "same": ["slash", "🦈", "痛くない！"], "neko2m": ["throw", "🔥", "出ないにゃ"], "dyi": ["drop", "🔨", "だいたい合ってる！"], "dj": ["rain", "🎧", "眠らせないぜ！"], "yude": ["slash", "⏳", "今だ！"], "shime": ["slash", "⌛", "本日締切です"], "ryu": ["rain", "🐉", "むにゃ…大波"], "nenkin": ["rain", "☄️", "よっこらせ"]});
 Object.assign(GFX,{"kaede": ["rain", "🍁", "にんっ！"], "chiyo": ["slash", "🍡", "もちもち！"], "amane": ["rain", "🌟", "落ちてこい！"], "kiriko": ["slash", "🗡️", "お先です"], "himeka": ["drop", "👑", "よきにはからえ"], "neguse": ["rain", "🌀", "ぴょこん！"]});
 Object.assign(GFX,{"yuu": ["slash", "🧹", "ほこり！"], "nao": ["rain", "✉️", "あとで返す！"], "hibiki": ["drop", "🥁", "どどん！"], "luna": ["throw", "🔮", "大吉です！"], "ren": ["throw", "🎣", "釣れた！"], "tobi": ["throw", "🪁", "上がれ！"], "yakumo": ["rain", "☕", "眠気覚まし！"], "goro": ["throw", "🍙", "ごろごろ〜"], "issei": ["rain", "🖌️", "はねる！"], "rai": ["rain", "⚡", "まだ1％！"], "kurou": ["rain", "🦅", "舞え！"], "teppei": ["throw", "🚒", "放水！"], "sei": ["drop", "💊", "飲んでね"], "gantetsu": ["drop", "🪨", "ふんっ！"], "kazuha": ["slash", "🪭", "ひらり！"], "ryuga": ["slash", "🐉", "ふあぁ…斬！"], "shiden": ["rain", "🌙", "一度だけだ"], "hotaru": ["drop", "🔥", "おはよう！"]});
@@ -672,6 +676,7 @@ Object.assign(SKD,{"asa": "大きな目覚まし時計を敵に投げつける",
 Object.assign(SKD,{"yuu": "はたきを振り回して何度も叩く", "nao": "たまった手紙を一気にぶつける", "hibiki": "太鼓の衝撃を敵に落とす", "luna": "水晶玉をぶつけて敵を打ち、団の運を上げて回復する", "ren": "長靴を投げつけて敵を打ち、団に魚を配る", "tobi": "凧をぶつける", "yakumo": "コーヒーを浴びせて敵を打ち、団の目を覚ます", "goro": "ごろごろ転がって体当たりする", "issei": "墨をはね飛ばす", "rai": "雷を何本も落とす", "kurou": "黒い羽根を何枚も飛ばす", "teppei": "水を噴き付けて敵を打ち、団をうるおす", "sei": "大きな薬の粒を落とし、団を治療する", "gantetsu": "大きな岩を落とす", "kazuha": "扇の風で何度も切り裂く", "ryuga": "龍をまとった剣で何度も斬る", "shiden": "光る矢の雨を降らせる", "hotaru": "大きな朝日で敵を焼き、団をたっぷり回復する"});
 Object.assign(SKD,{"kaede": "もみじの葉を何枚も飛ばす", "chiyo": "団子の串で何度も突く", "amane": "流れ星の雨を降らせる", "kiriko": "目にも止まらぬ剣で何度も斬る", "himeka": "大きなみかんを落とし、団をたっぷり回復する", "neguse": "はねた寝ぐせで電波を集めて降らせ、団を少し元気にする"});
 Object.assign(SKD,{"sabo": "とげだらけの槍で敵を何度も突く", "kutsu": "勢いよく飛び込んで敵に体当たりする", "kappa": "にわか雨を降らせて敵を打ち、団をうるおす", "slime": "泡を飛ばして敵を磨き、団をさっぱりさせる", "regi": "重たい買い物袋を敵の上に落とす", "pen": "旗を投げつけて敵を打つ", "nabe": "二枚の鍋ぶたで敵を何度も叩く", "mimi2": "耳かきさばきで敵をつつき、団を癒やす", "oden": "熱々のだいこんを投げつけ、団にも配る", "hamm": "寝たまま釣り上げた大物を敵にぶつける", "kafun": "くしゃみの勢いで矢を連射する", "aruma": "丸まって転がり敵をぺしゃんこに伸ばす", "tako": "焼きたてのたこ焼きを雨のように降らせる", "fuku": "分厚い本を落として敵を黙らせる", "shiro": "冷気のかたまりを投げて敵を凍えさせる", "radio": "元気な掛け声で敵を打ち、団の体をほぐす", "kyuu": "書類とコウモリを飛ばして体力を吸い取る", "oni": "大きな金棒を敵の上に落とす", "nin": "泡と相づちで敵をまどわせ、団を癒やす", "tsun": "積み上げた未読の本が敵になだれ落ちる", "same": "逃げ回りながら敵にがぶがぶ噛みつく", "neko2m": "青い火の玉を飛ばして敵を焦がし、団を温める", "dyi": "巨大な木づちを敵に振り下ろす", "dj": "爆音の音符を浴びせ、団の目を覚ます", "yude": "一秒も狂わない拳を何発も叩き込む", "shime": "時計の大鎌で敵を刈り取る", "ryu": "寝言で大津波を呼び、団も潤す", "nenkin": "ゆったり杖を振って星を降らせ、団を癒やす"});
+Object.assign(SKD,{"taku": "焼き芋を投げて敵を打ち、団にも配る", "don": "花火玉を打ち上げて敵に降らせる", "nagi": "浮き輪を投げつけて敵を打つ", "rito": "竪琴の音色をぶつけて敵を打ち、団を癒やす", "kaito": "大きな凧を敵の上に落とす", "kanade": "太鼓を打ち鳴らして、衝撃を何度も降らせる"});
 const ENEMIES=[["🐌","せっかちカタツムリ"],["🍄","反抗期キノコ"],["🧦","片方だけの靴下"],["🦆","圧の強いアヒル"],["📦","空き箱ミミック"],["🌵","かまってサボテン"],["👻","人見知りおばけ"],["🐸","演説ガエル"],["⏰","目覚まし兵"],["🪨","やる気のない岩"],["🧥","脱ぎっぱなしパーカー"],["☕","冷めたコーヒーおばけ"],["🎧","絡まりイヤホン"],["🍡","二日目の固い餅"],["📺","逃げ足リモコン"],["🔴","ふて寝ダルマ"],["🎁","ハズレ福袋"],["🖌️","サボり筆"],["🎮","積みゲーの塔"],["📱","充電1%スマホ"],["🛍️","増殖レジ袋"],["🐧","湯冷めペンギン"],["🦦","寝落ちラッコ"],["🍜","伸びきりカップ麺"],["🌫️","綿ぼこり大将"],["🗄️","閉まらない引き出し"],["🦜","返事だけオウム"],["🦥","先延ばしナマケモノ"]];
 const BOSSES=[["🛌","万年床ゴーレム"],["📚","宿題の山"],["🍮","プリン独占大臣"],["🗑️","ゴミ出し忘れの怨霊"],["⏰","超目覚まし大帝"],["🐍","布団オロチ"],["📔","三日坊主入道"],["🍊","鏡餅将軍"],["🐦","通知999怪鳥"],["👑","明日やる大王"]];
 const EVENTS=[["🍉","暴れスイカ大王",2],["🎃","残業カボチャ",0],["🐙","締め切りダコ",1],["⛄","解けたくない雪だるま",1]];
@@ -878,7 +883,7 @@ function offline(){
 }
 /* ===== 画面 ===== */
 let curTab="home";
-const TABS=[["home","⚔️","冒険"],["chars","🧑‍🤝‍🧑","団員"],["gacha","🎁","ガチャ"],["story","📖","物語"],["event","🏆","イベント"],["guild","🏠","ギルド"]];
+const TABS=[["home","⚔️","冒険"],["chars","🧑‍🤝‍🧑","団員"],["gacha","🎁","ガチャ"],["story","📖","物語"],["event","🏆","イベント"],["guild","🏠","ギルド"],["side","🎮","サイド"]];
 const face=(u,extra="")=>`<div class="face ${u.rare}">${art(akey(u))}<em>${RL(u.rare)}</em>${extra}</div>`;
 const tag=c=>`<span class="tag c${c}">${COL[c]}</span>`;
 const tags=u=>tag(u.col)+(u.col2===undefined?"":tag(u.col2));
@@ -896,6 +901,13 @@ const boardHTML=()=>`<div id="board"><h2>ログインボーナス</h2>${S.login.
 const swapHTML=id=>{const card=(x,tagName,attr)=>{const o=S.own[x],u=unit(x,o.lv,o.star,o.evo);return `<${tagName} class="sw ${u.rare}" ${attr}><div class="pic">${art(akey(u))}</div><b>${u.name}</b><small><span class="rb ${u.rare}">${RL(u.rare)}</span> ${colTx(u)}　Lv${u.lv}</small><small>攻 ${fmt(u.atk)}　体 ${fmt(u.hp)}${u.heal?"　回 "+fmt(u.heal):""}</small></${tagName}>`};
   return `<h2>だれと交代する？</h2><div class="swin">${card(id,"div","")}<span>が入る</span></div><p class="sub" style="text-align:center">外す団員をタップしてください</p><div class="swgrid">${S.party.map(x=>card(x,"button",`data-a="swap" data-v="${id}:${x}"`)).join("")}</div><button data-a="close">やめる</button>`};
 const V={
+side(){
+  const here=location.hostname==="sharkfin13.github.io";
+  return `<div class="box"><h2>🎮 サイドゲーム</h2><p><b>けしなぐ</b></p><p class="sub">なぞって消してボスを攻撃するパズル。</p>
+  <p class="line">ボスを倒すと <b class="gem">💎100</b> がここに届きます。</p>
+  <div class="wide"><a class="sidego" href="https://sharkfin13.github.io/kesinagu/" target="_blank" rel="noopener">▶ けしなぐで遊ぶ</a></div>
+  <p class="sub">${here?"同じ端末の同じブラウザで遊んだ分が届きます。":"ジュエルが届くのは、公開版(HIReの物置)で遊んだときだけです。"}</p></div>`;
+},
 home(){
   return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy2"><span id="ef2"></span></div><div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
   <button class="chipbtn board" data-a="board" id="bd" aria-label="ミッションとログインボーナス">🎁</button></div>
@@ -1635,9 +1647,9 @@ async function accSync(manual){
       if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
       if(!accOld)accMine=true;
     }
-    save();const d=JSON.stringify(S),at=S.last;
+    const got=kesiAdd();save();const d=JSON.stringify(S),at=S.last;
     const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID,team:tTeam()});
-    if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
+    kesiDone(got,w.ok);if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
 }
@@ -1739,6 +1751,21 @@ setTimeout(()=>accSync(false),800);setInterval(()=>accSync(false),15000);
 /* 操作した少し後にも保存する(ガチャや強化がすぐ反映されるように) */
 addEventListener("click",()=>{if(!accMine)return;clearTimeout(accTimer);accTimer=setTimeout(()=>accSync(false),2500)},true);
 addEventListener("visibilitychange",()=>accSync(false));
+/* サイドゲーム(けしなぐ)の報酬を受け取る */
+const KESI="gutara-kesi";
+const kesiN=()=>{try{return Math.max(0,Math.floor(+localStorage.getItem(KESI)||0))}catch(e){return 0}};
+function kesiAdd(){if(noSave||$("#title"))return 0;const n=kesiN();S.gem+=n;return n}
+/* 保存できたら受け取り済みにする。できなければ戻して次の機会に */
+function kesiDone(n,ok){
+  if(!n)return;if(!ok){S.gem-=n;save();return}
+  try{const r=kesiN()-n;r>0?localStorage.setItem(KESI,r):localStorage.removeItem(KESI)}catch(e){}
+  header();const d=document.createElement("div");d.textContent=`けしなぐの報酬 💎${n} を受け取りました`;
+  d.style.cssText="position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:9999;background:#2b2446;border:2px solid #ffcf4a;border-radius:12px;padding:10px 16px;font-weight:900;color:#f3e9d2;white-space:nowrap;pointer-events:none";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3000);
+}
+function kesiLocal(){if((accOn()&&accGet())||document.hidden||!kesiN())return;const n=kesiAdd();if(n){save();kesiDone(n,true)}}
+setInterval(kesiLocal,2000);
+addEventListener("storage",e=>{if(e.key===KESI&&accGet()&&accOn())accSync(false)});
 let last=Date.now(),acc=0;
 setInterval(()=>{
   const now=Date.now(),gap=(now-last)/1000;last=now;
