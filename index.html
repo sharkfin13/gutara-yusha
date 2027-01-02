@@ -596,7 +596,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="134312b44db2"</script>
+<script>window.BUILD="39f2086b6693"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -794,7 +794,7 @@ if(!S.lendV2){S.lend="";S.lendV2=1}
 if(!S.own[S.lend]||S.party.includes(S.lend))S.lend="";
 S.guild=[];S.helper=null;if(S.bor&&!CH[S.bor.c])S.bor=null;
 const localStorage_has=()=>{try{return !!localStorage.getItem(KEY)}catch(e){return true}};
-let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{S.card=myCard()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{S.card=myCard()}catch(e){}try{const k=JSON.parse(localStorage.getItem("kesinagu-acc"));if(k&&k.n&&k.c)S.kesiAcc={n:k.n,c:k.c}}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function rollover(){
   if(S.ev.week!==week()){S.ev={week:week(),tries:{},best:0,got:[]}}
   if(S.missions.day!==day())S.missions={day:day(),kills:0,pulls:0,got:[]};
@@ -1606,15 +1606,16 @@ const accSet=v=>{try{v?(localStorage.removeItem("gutara-accoff"),localStorage.se
 const ACC_ERR={name:"ユーザー名は2〜12文字(ひらがな・カタカナ・漢字・英数字・_)にしてください",taken:"そのユーザー名はもう使われています",auth:"名前かパスコードが違います",locked:"何度も間違えたので10分ほど待ってください",full:"いまは新しく登録できません。時間をおいてください",big:"データが大きすぎて保存できません",net:"通信できませんでした。電波を確認してください"};
 const accCall=async q=>{try{const r=await fetch(ACC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q),redirect:"follow"});return await r.json()}catch(e){return{ok:false,error:"net"}}};
 let accMsg="",accBusy=false,accOpen=false,accInName="";
+const accForm=nm=>`<p class="sub">前の端末の名前とパスコードを入れてください。</p><label class="vol"><span>名前</span><input id="accname" maxlength="12" autocomplete="off" value="${esc(accInName||nm)}"></label><label class="vol"><span>パスコード</span><input id="acccode" maxlength="14" autocomplete="off" placeholder="10文字"></label><div class="wide"><button data-a="accIn">引き継ぐ</button></div>`
+    ;
 function accHTML(){
   const head='<p class="sub">アカウント連携</p>';
   if(!accOn())return head+'<p class="sub">公開版のページで使えます。</p>';
   const a=accGet(),msg=accMsg?`<p class="line">${esc(accMsg)}</p>`:"";
-  if(a)return head+`<p class="line">引き継ぎ用の名前：<b>${esc(a.n)}</b><br>パスコード：<b class="gold" style="user-select:all;letter-spacing:2px">${esc(a.c)}</b></p><p class="sub">別の端末で続きを遊ぶときに、この2つを入れます。人に教えないでね。</p>${msg}<div class="wide"><button data-a="accSync">今すぐ保存</button><button data-a="accOff">連携をやめる</button></div>`;
+  if(a)return head+`<p class="line">引き継ぎ用の名前：<b>${esc(a.n)}</b><br>パスコード：<b class="gold" style="user-select:all;letter-spacing:2px">${esc(a.c)}</b></p><p class="sub">別の端末で続きを遊ぶときに、この2つを入れます。人に教えないでね。</p>${msg}<div class="wide"><button data-a="accSync">今すぐ保存</button><button data-a="accOff">連携をやめる</button></div>`+(accOpen?accForm(""):'<div class="wide"><button data-a="accOpen">ほかの端末から引き継ぐ</button></div>');
   const nm=S.name==="ななし団長"?"":S.name;
   return head+`<p class="sub">${accOffed()?"この端末は連携が切れています。":"引き継ぎ用のパスコードは自動で作ります。"}</p>`
-    +(accOpen?`<p class="sub">前の端末の名前とパスコードを入れてください。</p><label class="vol"><span>名前</span><input id="accname" maxlength="12" autocomplete="off" value="${esc(accInName||nm)}"></label><label class="vol"><span>パスコード</span><input id="acccode" maxlength="14" autocomplete="off" placeholder="10文字"></label><div class="wide"><button data-a="accIn">引き継ぐ</button></div>`
-    :`<div class="wide"><button data-a="accOpen">ほかの端末から引き継ぐ</button></div>`)+msg;
+    +(accOpen?accForm(nm):`<div class="wide"><button data-a="accOpen">ほかの端末から引き継ぐ</button></div>`)+msg;
 }
 const accShow=m=>{accMsg=m;if(document.querySelector('[data-a^="acc"]'))settings()};
 A.accOpen=()=>{accOpen=true;accMsg="";settings()};
@@ -1650,7 +1651,7 @@ async function accSync(manual){
     }
     const got=kesiAdd();save();const d=JSON.stringify(S),at=S.last;
     const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID,team:tTeam()});
-    kesiDone(got,w.ok);if(w.ok)accSet({...a,at});else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
+    kesiDone(got,w.ok);if(w.ok){accSet({...a,at});try{const k=JSON.parse(d).kesiAcc;if(k)localStorage.setItem("gutara-linked",k.c)}catch(e){}}else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
 }
@@ -1691,8 +1692,10 @@ A.accIn=async()=>{const n=($("#accname")?.value||"").trim(),c=($("#acccode")?.va
   let o=null;try{o=JSON.parse(r.data)}catch(e){}
   if(!o||!o.own)return accShow("セーブデータが読めませんでした");
   accPending={data:r.data,a:{n,c}};accMsg="";
-  modal(`<h2>このデータに引き継ぐ？</h2><p class="line">${esc(o.name||n)}　ステージ${+o.best||1}　団員${Object.keys(o.own).length}人</p><p class="line">この端末の今のデータは消えて、上のデータになります。</p><div class="wide"><button class="main" data-a="accYes">引き継ぐ</button><button data-a="close">やめる</button></div>`)};
-A.accYes=()=>{if(accPending)accApply(accPending.data,accPending.a)};
+  modal(`<h2>このデータに引き継ぐ？</h2><p class="line">${esc(o.name||n)}　ステージ${+o.best||1}　団員${Object.keys(o.own).length}人</p><p class="line">この端末の今のデータは消えて、上のデータになります。</p>${o.kesiAcc?'<p class="line">けしなぐのデータも、このアカウントのものに置き換わります。</p>':""}<div class="wide"><button class="main" data-a="accYes">引き継ぐ</button><button data-a="close">やめる</button></div>`)};
+/* けしなぐのアカウントも一緒につなぐ。中身は次にけしなぐを開いた時に読み込まれる */
+const accKesi=data=>{try{const k=JSON.parse(data).kesiAcc;if(!k||!k.n||!k.c)return;const cur=JSON.parse(localStorage.getItem("kesinagu-acc")||"null");if(cur&&cur.c===k.c&&cur.n===k.n)return;const old=localStorage.getItem("kesinagu1");if(old)localStorage.setItem("kesinagu-backup",old);localStorage.setItem("kesinagu-acc",JSON.stringify({n:k.n,c:k.c,at:0}));localStorage.removeItem("kesinagu-accoff");localStorage.setItem("gutara-linked",k.c)}catch(e){}};
+A.accYes=()=>{if(accPending){accKesi(accPending.data);accApply(accPending.data,accPending.a)}};
 A.accSync=()=>{accShow("保存しています…");accSync(true)};
 A.accOff=()=>{modal('<h2>ほかの端末の連携を切る？</h2><p class="line">この端末は連携したままで、パスコードが新しくなります。ほかの端末は連携が切れます。</p><div class="wide"><button class="main" data-a="accOffYes">切る</button><button data-a="accDelNo">もどる</button></div>')};
 /* サーバーの引き継ぎデータを消して、同じ名前・新しいパスコードで作り直す */
