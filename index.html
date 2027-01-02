@@ -587,6 +587,14 @@ body.has-side{padding-right:264px}
 #enemy2>span{display:block;width:100%;height:100%;animation:idle 2.6s ease-in-out -1s infinite}
 #enemy2 img,#enemy2 svg{width:100%;height:100%;object-fit:contain}
 .duon{font-size:.7em;font-weight:900;background:#c0262a;color:#ffe45c;border-radius:8px;padding:1px 7px}
+#bj .bjrow{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:80px;margin:6px 0}
+#bj .pc{width:54px;height:76px;border-radius:8px;background:#fffaf0;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:19px;line-height:1.15;box-shadow:0 3px 6px #0008}
+#bj .pc i{font-style:normal;font-size:24px}#bj .pc.red{color:#d3263a}
+#bj .pc.back{background:repeating-linear-gradient(45deg,#6a3b6e 0 6px,#43234a 6px 12px);border:2px solid #c99a3e}
+#bj .pc.new,#bj .bjres.new{animation:bjin .35s both}
+@keyframes bjin{from{opacity:0;transform:translateY(-14px) scale(.8)}to{opacity:1;transform:none}}
+#bj .bjres{text-align:center;font-size:20px;font-weight:900;margin:6px 0}
+#bj .bjbet{flex-wrap:wrap}#bj .bjbet button{min-width:70px}#bj button small{display:block;font-size:12px}
 </style>
 </head>
 <body>
@@ -596,7 +604,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="25c0f6977676"</script>
+<script>window.BUILD="bd7916f3575d"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -906,7 +914,7 @@ side(){
   return `<div class="box"><h2>🎮 サイドゲーム</h2><p><b>けしなぐ</b></p><p class="sub">なぞって消してボスを攻撃するパズル。</p>
   <p class="line">ボスを倒すと <b class="gem">💎100</b> がここに届きます。</p>
   <div class="wide"><a class="sidego" href="https://sharkfin13.github.io/kesinagu/" target="_blank" rel="noopener">▶ けしなぐで遊ぶ</a></div>
-  <p class="sub">${here?"同じ端末の同じブラウザで遊んだ分が届きます。":"ジュエルが届くのは、公開版(HIReの物置)で遊んだときだけです。"}</p></div>`;
+  <p class="sub">${here?"同じ端末の同じブラウザで遊んだ分が届きます。":"ジュエルが届くのは、公開版(HIReの物置)で遊んだときだけです。"}</p></div>`+bjHTML();
 },
 home(){
   return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy2"><span id="ef2"></span></div><div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
@@ -1097,6 +1105,57 @@ const A={
   giveback:()=>{bMsg="";bFetch("giveback")},
   breload:()=>{bMsg="";bFetch()},
 };
+/* ===== サイドゲーム:ブラックジャック(賭けるのはゴールドだけ) ===== */
+const BJ_RATES=[["1%",.01],["10%",.1],["半分",.5],["全部",1]],BJ_MIN=10;
+let bjSeen=[0,0,false]; /* 前に描いたカードの枚数(新しい札だけ動かす) */
+const bjStake=r=>Math.min(Math.floor(S.gold),Math.max(BJ_MIN,Math.floor(S.gold*r)));
+function bjDraw(g){const used=g.p.concat(g.d);let c;do c=Math.random()*52|0;while(used.includes(c));return c}
+function bjSum(h){let n=0,a=0;for(const c of h){const r=c%13;n+=r===0?11:Math.min(10,r+1);if(r===0)a++}while(n>21&&a){n-=10;a--}return n}
+const bjNatural=h=>h.length===2&&bjSum(h)===21;
+/* 勝敗を決めて払い戻す。賭け金は配る時に引いてある */
+function bjEnd(g){
+  const p=bjSum(g.p),d=bjSum(g.d),pn=bjNatural(g.p),dn=bjNatural(g.d);
+  let m,t;
+  if(p>21){m=0;t="バースト！ 負け"}
+  else if(pn&&!dn){m=2.5;t="ブラックジャック！"}
+  else if(dn&&!pn){m=0;t="相手がブラックジャック… 負け"}
+  else if(d>21){m=2;t="相手がバースト！ 勝ち"}
+  else if(p>d){m=2;t="勝ち！"}
+  else if(p<d){m=0;t="負け…"}
+  else{m=1;t="引き分け"}
+  g.done=true;g.text=t;g.pay=Math.floor(g.bet*m);S.gold+=g.pay;
+}
+function bjStand(g){while(bjSum(g.d)<17)g.d.push(bjDraw(g));bjEnd(g)}
+A.bjdeal=v=>{
+  if(S.bj&&!S.bj.done)return;
+  const bet=bjStake(+v);if(bet<BJ_MIN)return;
+  S.gold-=bet;const g=S.bj={bet,p:[],d:[],done:false};
+  g.p.push(bjDraw(g));g.d.push(bjDraw(g));g.p.push(bjDraw(g));g.d.push(bjDraw(g));
+  bjSeen=[0,0,false];
+  if(bjNatural(g.p)||bjNatural(g.d))bjEnd(g);
+};
+A.bjhit=()=>{const g=S.bj;if(!g||g.done)return;g.p.push(bjDraw(g));const n=bjSum(g.p);if(n>21)bjEnd(g);else if(n===21)bjStand(g)};
+A.bjstand=()=>{const g=S.bj;if(g&&!g.done)bjStand(g)};
+A.bjdouble=()=>{const g=S.bj;if(!g||g.done||g.p.length!==2||S.gold<g.bet)return;S.gold-=g.bet;g.bet*=2;g.p.push(bjDraw(g));bjSum(g.p)>21?bjEnd(g):bjStand(g)};
+function bjHTML(){
+  const g=S.bj,head='<div class="box" id="bj"><h2>🃏 ブラックジャック</h2><p class="sub">ゴールド🪙を賭けて勝負。21に近いほうが勝ち。勝ちは2倍、ブラックジャックは2.5倍で戻ります。相手は17以上になるまで引きます。</p>';
+  const bets=()=>{const ok=Math.floor(S.gold)>=BJ_MIN;
+    return `<p class="line" style="text-align:center">持っているゴールド <b class="gold">🪙 ${fmt(S.gold)}</b></p><div class="wide bjbet">${BJ_RATES.map(([n,r])=>`<button data-a="bjdeal" data-v="${r}" ${ok?"":"disabled"}>${n}<small>🪙${ok?fmt(bjStake(r)):"-"}</small></button>`).join("")}</div>${ok?"":`<p class="sub">ゴールドが${BJ_MIN}以上あると遊べます。</p>`}`};
+  if(!g)return head+'<p class="sub">賭ける量を選ぶと始まります。</p>'+bets()+"</div>";
+  let n=0;
+  const card=(c,old,hide)=>{const delay=old?"":`style="animation-delay:${n++*.18}s"`,cl=old?"":" new";
+    if(hide)return `<div class="pc back${cl}" ${delay}></div>`;
+    const s=c/13|0,r=c%13;return `<div class="pc${s===1||s===2?" red":""}${cl}" ${delay}>${["A",2,3,4,5,6,7,8,9,10,"J","Q","K"][r]}<i>${"♠♥♦♣"[s]}</i></div>`};
+  const [sp,sd,sdone]=bjSeen;
+  const pl=g.p.map((c,i)=>card(c,i<sp)).join("");
+  /* 2枚目は伏せ札。勝負がついたらめくる */
+  const dl=g.d.map((c,i)=>card(c,i<sd&&!(i===1&&g.done&&!sdone),i===1&&!g.done)).join("");
+  const res=g.done?`<div class="bjres${sdone?"":" new"}" ${sdone?"":`style="animation-delay:${n*.18}s"`}>${g.text}<br><span class="${g.pay>g.bet?"gold":"sub"}" style="font-size:15px">${g.pay>g.bet?"🪙 +"+fmt(g.pay-g.bet):g.pay===g.bet?"賭けた分が戻りました":"🪙 −"+fmt(g.bet)}</span></div>`:"";
+  bjSeen=[g.p.length,g.d.length,g.done];
+  return head+`<p class="sub" style="text-align:center">相手　${g.done?bjSum(g.d):"？"}</p><div class="bjrow">${dl}</div>
+  <p class="sub" style="text-align:center">あなた　<b>${bjSum(g.p)}</b>　(賭け 🪙${fmt(g.bet)})</p><div class="bjrow">${pl}</div>${res}`
+    +(g.done?bets():`<div class="wide"><button class="main" data-a="bjhit">もう1枚</button><button data-a="bjstand">勝負する</button><button data-a="bjdouble" ${g.p.length===2&&S.gold>=g.bet?"":"disabled"}>ダブル<small>賭け2倍で1枚</small></button></div>`)+"</div>";
+}
 let shoutCopy=false,pendingG=null;
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;
