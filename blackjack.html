@@ -141,6 +141,17 @@ const FX=(()=>{
       if(to)o.frequency.exponentialRampToValueAtTime(to,s+len);
       g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch(e){}
   }
+  /* Geminiで作った音。読み込めない時は上の合成音を鳴らす */
+  const RAW={},BUF={},live={};
+  ["win","bj","lose","bust","draw","card","drum"].forEach(n=>fetch("bj_"+n+".mp3").then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)RAW[n]=b}).catch(()=>{}));
+  function play(n,at=0,vol=.9){
+    if(opt().mute)return true;if(!RAW[n])return false;
+    try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+      const t=ac.currentTime+at,list=live[n]=live[n]||[],h={stop(){h.off=true;if(h.src)try{h.src.stop()}catch(e){}}};list.push(h);
+      (BUF[n]=BUF[n]||ac.decodeAudioData(RAW[n].slice(0))).then(b=>{if(h.off)return;const src=h.src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=vol;src.connect(g).connect(ac.destination);src.start(Math.max(t,ac.currentTime))}).catch(()=>{});
+      return true}catch(e){return false}
+  }
+  function hush(...names){(names.length?names:Object.keys(live)).forEach(n=>{(live[n]||[]).forEach(h=>h.stop());live[n]=[]})}
   function add(p){if(ps.length<900)ps.push(p);if(!run){run=true;requestAnimationFrame(tick)}}
   let prev=0;
   function tick(now){
@@ -164,35 +175,36 @@ const FX=(()=>{
     el.style.setProperty("--a",a);el.style.setProperty("--b",b);el.style.setProperty("--glow",glow);el.classList.remove("go");void el.offsetWidth;el.classList.add("go")}
   function veil(bg){const v=$("#veil");v.style.background=bg;v.classList.remove("go");void v.offsetWidth;v.classList.add("go")}
   function shake(){if(opt().soft)return;const a=$("#app");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake")}
-  function clear(){timers.forEach(clearTimeout);timers=[];ps=[];document.body.classList.remove("win","bj","lose");$("#banner").className="";$("#veil").className=""}
+  function clear(){hush();timers.forEach(clearTimeout);timers=[];ps=[];document.body.classList.remove("win","bj","lose");$("#banner").className="";$("#veil").className=""}
   function result(g){
     const soft=!!opt().soft,q=soft?.3:1,big=g.pay>g.bet,bj=g.text.startsWith("ブラックジャック");
+    hush("drum");const real=play(bj?"bj":big?"win":g.pay===g.bet?"draw":g.text.startsWith("バースト")?"bust":"lose"),beep=(...a)=>{if(!real)tone(...a)};
     document.body.classList.add(bj?"bj":big?"win":g.pay===g.bet?"draw":"lose");
     if(big){
       banner(bj?"BLACK\nJACK!!":"大勝利!!",bj?"#fff":"#fffbe0",bj?"#ff3fd0":"#ff9d00",bj?"#ff5ad5":"#ffb300");
       veil("radial-gradient(circle,#ffe27acc,transparent 70%)");shake();
-      (bj?[523,659,784,1047,1319,1568,2093]:[523,659,784,1047,1319]).forEach((f,i)=>{tone(f,i*.09,.35);tone(f/2,i*.09,.35,"triangle",.14)});
-      tone(70,0,.5,"sine",.5,30);for(let i=0;i<14;i++)tone(R(1500,3200),.5+i*.08,.09,"triangle",.07);
+      (bj?[523,659,784,1047,1319,1568,2093]:[523,659,784,1047,1319]).forEach((f,i)=>{beep(f,i*.09,.35);beep(f/2,i*.09,.35,"triangle",.14)});
+      beep(70,0,.5,"sine",.5,30);for(let i=0;i<14;i++)beep(R(1500,3200),.5+i*.08,.09,"triangle",.07);
       rain("coin",(bj?260:150)*q);rain("paper",(bj?180:90)*q);cannon(0,1,80*q);cannon(W,-1,80*q);
-      for(let i=0;i<(bj?14:7)*(soft?.4:1);i++)later(()=>{burst(R(40,W-40),R(60,H*.6),45*q);tone(R(90,160),0,.25,"sawtooth",.08,40);shake()},250+i*330);
+      for(let i=0;i<(bj?14:7)*(soft?.4:1);i++)later(()=>{burst(R(40,W-40),R(60,H*.6),45*q);beep(R(90,160),0,.25,"sawtooth",.08,40);shake()},250+i*330);
       if(bj)later(()=>{rain("text",40*q,["👑","💎","🎉","🌈","⭐"]);banner("爆勝ち\n確定!!","#fffbe0","#ff9d00","#ffb300")},2400);
     }else if(g.pay===g.bet){
       banner("引き分け!?","#e8f6ff","#49a8ff","#49a8ff");veil("radial-gradient(circle,#49a8ff99,transparent 70%)");shake();
-      [440,440,440].forEach((f,i)=>tone(f,i*.18,.15));burst(W*.15,H*.4,60*q,"#7cc4ff");burst(W*.85,H*.4,60*q,"#ff8a8a");rain("text",24*q,["🤝","❓","💦"]);
+      [440,440,440].forEach((f,i)=>beep(f,i*.18,.15));burst(W*.15,H*.4,60*q,"#7cc4ff");burst(W*.85,H*.4,60*q,"#ff8a8a");rain("text",24*q,["🤝","❓","💦"]);
     }else{
       banner(g.text.startsWith("バースト")?"ドカーン!!\nバースト":"敗北…",g.text.startsWith("バースト")?"#fff2b0":"#d9d2ff",g.text.startsWith("バースト")?"#ff2a00":"#6a4bd1","#b00020");
       veil("radial-gradient(circle,transparent 20%,#a0001ee6)");shake();later(shake,600);
-      tone(160,0,.7,"sawtooth",.25,35);tone(60,0,.9,"sine",.5,25);[392,370,349,262].forEach((f,i)=>tone(f,.5+i*.28,i===3?.9:.28,"sawtooth",.09,i===3?150:undefined));
+      beep(160,0,.7,"sawtooth",.25,35);beep(60,0,.9,"sine",.5,25);[392,370,349,262].forEach((f,i)=>beep(f,.5+i*.28,i===3?.9:.28,"sawtooth",.09,i===3?150:undefined));
       if(g.text.startsWith("バースト")){burst(W/2,H*.55,160*q,"#ff7b00");burst(W/2,H*.55,90*q,"#ffd000");rain("text",30*q,["💥","🔥"])}
       else rain("text",34*q,["💀","💸","😭","🌧"]);
     }
   }
   return{clear,cards(n,g,done){
     if(!n)return;if(!g.done||!done)clear();
-    for(let i=0;i<n-(g.done&&!done?1:0);i++){tone(900,i*.18,.08,"triangle",.14,240);later(()=>burst(R(W*.25,W*.75),R(H*.2,H*.55),opt().soft?6:18,"#ffe27a"),i*180+300)}
+    for(let i=0;i<n-(g.done&&!done?1:0);i++){if(!play("card",i*.18))tone(900,i*.18,.08,"triangle",.14,240);later(()=>burst(R(W*.25,W*.75),R(H*.2,H*.55),opt().soft?6:18,"#ffe27a"),i*180+300)}
     if(g.done&&!done){
       /* めくる前にためる */
-      const wait=n*180+150;tone(180,wait/1000,.6,"sawtooth",.09,900);later(()=>result(g),wait+600)}
+      const wait=n*180+150;if(!play("drum",wait/1000,.8))tone(180,wait/1000,.6,"sawtooth",.09,900);later(()=>result(g),wait+600)}
   }};
 })();
 const g0=load().g;if(g0)seen=[g0.p.length,g0.d.length,g0.done];
