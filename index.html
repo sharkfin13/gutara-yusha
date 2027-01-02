@@ -596,7 +596,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="2ab59f78a9fe"</script>
+<script>window.BUILD="4517e0bf5a5b"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -1638,6 +1638,7 @@ function accKick(a){
   modal('<h2>連携が切れました</h2><p class="line">ほかの端末の操作で、この端末の連携が切れました。遊んだデータはこの端末に残っています。</p><p class="sub">もう一度つなぐときは、設定の「ほかの端末から引き継ぐ」に新しいパスコードを入れてね。</p><div class="wide"><button class="main" data-a="close">OK</button></div>');
 }
 /* manual=「今すぐ保存」を押した時 */
+const accSent=at=>{const v=accGet();if(v)accSet({...v,sent:[...(v.sent||[]),at].slice(-20)})};
 async function accSync(manual){
   const a=accGet();if(!a||!accOn()||accBusy||accLocked)return;
   if(!accMine&&!accOld&&document.hidden)return;
@@ -1647,12 +1648,12 @@ async function accSync(manual){
       const r=await accCall({act:accOld?"load":"open",name:a.n,code:a.c,session:SID});
       if(!r.ok){if(r.error==="bad"&&!accOld){accOld=true;return}if(r.error==="auth"){accKick(a);return}if(manual)accShow(ACC_ERR[r.error]||ACC_ERR.net);return}
       let cl=null;try{cl=JSON.parse(r.data)}catch(e){}
-      if(cl&&cl.last!==a.at&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
+      if(cl&&cl.last!==a.at&&!(a.sent||[]).includes(cl.last)&&cl.own){if(!(allOut||$(".summon")||$("#raid")))accApply(r.data,a);return}
       if(!accOld)accMine=true;
     }
-    const got=kesiAdd();save();const d=JSON.stringify(S),at=S.last;
+    const got=kesiAdd();save();const d=JSON.stringify(S),at=S.last;accSent(at);
     const w=await accCall({act:"save",name:a.n,code:a.c,data:d,session:SID,team:tTeam()});
-    kesiDone(got,w.ok);if(w.ok){accSet({...a,at});try{const k=JSON.parse(d).kesiAcc;if(k)localStorage.setItem("gutara-linked",k.c)}catch(e){}}else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
+    kesiDone(got,w.ok);if(w.ok){accSet({...a,at,sent:accGet()?.sent});try{const k=JSON.parse(d).kesiAcc;if(k)localStorage.setItem("gutara-linked",k.c)}catch(e){}}else if(w.error==="other"){accLock();return}else if(w.error==="auth"){accKick(a);return}
     if(manual)accShow(w.ok?"保存しました":ACC_ERR[w.error]||ACC_ERR.net);
   }finally{accBusy=false}
 }
@@ -1760,9 +1761,9 @@ async function lendSync(){
   lendBusy=accBusy=true;
   try{
     if(S.lendReset){
-      save();const at=S.last,w=await accCall({act:"save",name:a.n,code:a.c,data:JSON.stringify({...S,lend:""}),session:SID,team:tTeam()});
+      save();const at=S.last;accSent(at);const w=await accCall({act:"save",name:a.n,code:a.c,data:JSON.stringify({...S,lend:""}),session:SID,team:tTeam()});
       if(w.error==="other"){accLock();return}if(!w.ok)return;
-      accSet({...a,at});
+      accSet({...a,at,sent:accGet()?.sent});
       const b=await accCall({act:"board",name:a.n,code:a.c});if(!b.ok)return;
       delete S.lendReset;save();
     }
@@ -1795,6 +1796,7 @@ const bjRead=()=>{try{return JSON.parse(localStorage.getItem(BJKEY))||{d:0}}catc
 const bjWrite=v=>{try{localStorage.setItem(BJKEY,JSON.stringify(v))}catch(e){}};
 function bjApply(){
   if(noSave||$("#title"))return;
+  if(accGet()&&accOn()&&!accMine&&!accOld&&navigator.onLine&&performance.now()<15000)return;
   /* 前の版で途中だった勝負は別画面へ引き継ぐ */
   if(S.bj){const l=bjRead();if(!S.bj.done&&(!l.g||l.g.done)){l.g=S.bj;bjWrite(l)}delete S.bj;save()}
   const n=bjRead().d;if(!n)return;
