@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ブラックジャック|ぐうたら勇者団</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1830;color:#f3e9d2;font-family:system-ui,"Hiragino Sans","Meiryo",sans-serif;font-size:14px;line-height:1.5;min-height:100vh;min-height:100dvh}
+#app{max-width:480px;margin:0 auto;padding:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+h1{font-size:19px;color:#ffe08a}
+button,.btn{font:inherit;font-weight:700;color:#f3e9d2;background:linear-gradient(#6a3b6e,#43234a);border:1px solid #c99a3e;border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;box-shadow:0 2px 0 #0008;touch-action:manipulation;text-decoration:none}
+button.main{background:linear-gradient(#ffe58a,#f0a52c);color:#4a1c10;border-color:#fff0b0}
+button:disabled{opacity:.4;cursor:default}
+button small{display:block;font-size:12px}
+.sub{font-size:13px;color:#d9cdf0}.gold{color:#ffcf4a}.mid{text-align:center}
+.box{background:linear-gradient(#14523a,#0b2f22);border:2px solid #c99a3e;border-radius:18px;padding:12px;margin-bottom:8px}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;min-height:104px;margin:8px 0}
+.pc{width:68px;height:98px;border-radius:9px;background:#fffaf0;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:23px;line-height:1.15;box-shadow:0 3px 6px #0008}
+.pc i{font-style:normal;font-size:30px}.pc.red{color:#d3263a}
+.pc.back{background:repeating-linear-gradient(45deg,#6a3b6e 0 6px,#43234a 6px 12px);border:2px solid #c99a3e}
+.new{animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(-14px) scale(.8)}to{opacity:1;transform:none}}
+.res{text-align:center;font-size:23px;font-weight:900;margin:8px 0;min-height:70px}
+.wide{display:flex;gap:8px;margin:8px 0 10px}.wide button{flex:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>🃏 ブラックジャック</h1><button id="back">← 勇者団へ</button></header>
+  <p class="mid">持っているゴールド <b class="gold" id="money"></b></p>
+  <div id="table"></div>
+  <div id="ctl"></div>
+  <p class="sub">21に近いほうが勝ち。勝ちは2倍、ブラックジャックは2.5倍で戻ります。相手は17以上になるまで引きます。</p>
+</div>
+<script>
+const KEY="gutara-yusha-v1",BJKEY="gutara-bj",RATES=[["1%",.01],["10%",.1],["半分",.5],["全部",1]],MIN=10;
+const $=s=>document.querySelector(s);
+const fmt=n=>{n=Math.floor(n);if(n<10000)return n.toLocaleString();const u=["万","億","兆","京"];let i=-1;while(n>=10000&&i<u.length-1){n/=10000;i++}return n.toFixed(n<100?1:0)+u[i]};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+/* 勇者団のセーブは読むだけ。増減は gutara-bj に書いて、本体に反映してもらう */
+const load=()=>get(BJKEY)||{d:0};
+const store=l=>{try{localStorage.setItem(BJKEY,JSON.stringify(l))}catch(e){}};
+const money=l=>{const s=get(KEY);return s?Math.max(0,(+s.gold||0)+(l.d||0)):null};
+let seen=[0,0,false];
+function draw(g){const used=g.p.concat(g.d);let c;do c=Math.random()*52|0;while(used.includes(c));return c}
+function sum(h){let n=0,a=0;for(const c of h){const r=c%13;n+=r===0?11:Math.min(10,r+1);if(r===0)a++}while(n>21&&a){n-=10;a--}return n}
+const natural=h=>h.length===2&&sum(h)===21;
+function end(l){
+  const g=l.g,p=sum(g.p),d=sum(g.d),pn=natural(g.p),dn=natural(g.d);let m,t;
+  if(p>21){m=0;t="バースト！ 負け"}
+  else if(pn&&!dn){m=2.5;t="ブラックジャック！"}
+  else if(dn&&!pn){m=0;t="相手がブラックジャック… 負け"}
+  else if(d>21){m=2;t="相手がバースト！ 勝ち"}
+  else if(p>d){m=2;t="勝ち！"}
+  else if(p<d){m=0;t="負け…"}
+  else{m=1;t="引き分け"}
+  g.done=true;g.text=t;g.pay=Math.floor(g.bet*m);l.d+=g.pay;
+}
+function stand(l){while(sum(l.g.d)<17)l.g.d.push(draw(l.g));end(l)}
+const stakeOf=(have,r)=>Math.min(Math.floor(have),Math.max(MIN,Math.floor(have*r)));
+const ACT={
+  deal(l,r){
+    if(l.g&&!l.g.done)return;const have=money(l);if(have===null||have<MIN)return;
+    const bet=stakeOf(have,r);l.d-=bet;const g=l.g={bet,p:[],d:[],done:false};seen=[0,0,false];
+    g.p.push(draw(g));g.d.push(draw(g));g.p.push(draw(g));g.d.push(draw(g));
+    if(natural(g.p)||natural(g.d))end(l);
+  },
+  hit(l){const g=l.g;if(!g||g.done)return;g.p.push(draw(g));const n=sum(g.p);if(n>21)end(l);else if(n===21)stand(l)},
+  stand(l){if(l.g&&!l.g.done)stand(l)},
+  double(l){const g=l.g;if(!g||g.done||g.p.length!==2||money(l)<g.bet)return;l.d-=g.bet;g.bet*=2;g.p.push(draw(g));sum(g.p)>21?end(l):stand(l)}
+};
+function table(){
+  const g=load().g;
+  if(!g){$("#table").innerHTML='<div class="box mid"><div class="row"><div class="pc back"></div><div class="pc back"></div></div><p>賭ける量を選ぶと始まります。</p></div>';return}
+  let n=0;const delay=()=>`style="animation-delay:${n++*.18}s"`;
+  const card=(c,old,hide)=>{const cl=old?"":" new",st=old?"":delay();
+    if(hide)return `<div class="pc back${cl}" ${st}></div>`;
+    const s=c/13|0;return `<div class="pc${s===1||s===2?" red":""}${cl}" ${st}>${["A",2,3,4,5,6,7,8,9,10,"J","Q","K"][c%13]}<i>${"♠♥♦♣"[s]}</i></div>`};
+  const [sp,sd,done]=seen;
+  const pl=g.p.map((c,i)=>card(c,i<sp)).join("");
+  /* 2枚目は伏せ札。勝負がついたらめくる */
+  const dl=g.d.map((c,i)=>card(c,i<sd&&!(i===1&&g.done&&!done),i===1&&!g.done)).join("");
+  const res=g.done?`<div class="${done?"":"new"}" ${done?"":delay()}>${g.text}<br><span class="${g.pay>g.bet?"gold":"sub"}" style="font-size:16px">${g.pay>g.bet?"🪙 +"+fmt(g.pay-g.bet):g.pay===g.bet?"賭けた分が戻りました":"🪙 −"+fmt(g.bet)}</span></div>`:"";
+  seen=[g.p.length,g.d.length,g.done];
+  $("#table").innerHTML=`<div class="box"><p class="sub mid">相手　${g.done?sum(g.d):"？"}</p><div class="row">${dl}</div><div class="res">${res}</div><div class="row">${pl}</div><p class="sub mid">あなた　<b>${sum(g.p)}</b>　(賭け 🪙${fmt(g.bet)})</p></div>`;
+}
+let last="";
+function ctl(){
+  const l=load(),g=l.g,have=money(l);let h;
+  $("#money").textContent=have===null?"-":"🪙 "+fmt(have);
+  if(have===null)h='<p class="line mid">先に「ぐうたら勇者団」を遊んでから来てね。</p>';
+  else if(g&&!g.done)h=`<div class="wide"><button class="main" data-a="hit">もう1枚</button><button data-a="stand">勝負する</button><button data-a="double" ${g.p.length===2&&have>=g.bet?"":"disabled"}>ダブル<small>賭け2倍で1枚</small></button></div>`;
+  else{const ok=have>=MIN;h=`<p class="sub mid">賭ける量</p><div class="wide">${RATES.map(([n,r])=>`<button data-a="deal" data-v="${r}" ${ok?"":"disabled"}>${n}<small>🪙${ok?fmt(stakeOf(have,r)):"-"}</small></button>`).join("")}</div>${ok?"":`<p class="sub mid">ゴールドが${MIN}以上あると遊べます。</p>`}`}
+  if(h!==last)$("#ctl").innerHTML=last=h;
+}
+addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const l=load();ACT[b.dataset.a](l,+b.dataset.v);store(l);table();ctl()});
+/* 別タブで開いたときは閉じる。閉じられなければ勇者団を開く */
+$("#back").onclick=()=>{close();setTimeout(()=>location.href="./",300)};
+const g0=load().g;if(g0)seen=[g0.p.length,g0.d.length,g0.done];
+table();ctl();setInterval(ctl,1000);addEventListener("storage",ctl);
+</script>
+</body>
+</html>
