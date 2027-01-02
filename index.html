@@ -595,17 +595,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="3a17ab33f274"</script>
-<script src="data1.js?v=3a17ab33f274"></script>
-<script src="data2.js?v=3a17ab33f274"></script>
-<script src="data3.js?v=3a17ab33f274"></script>
-<script src="data4.js?v=3a17ab33f274"></script>
-<script src="data5.js?v=3a17ab33f274"></script>
-<script src="data6.js?v=3a17ab33f274"></script>
-<script src="data7.js?v=3a17ab33f274"></script>
-<script src="data8.js?v=3a17ab33f274"></script>
-<script src="data9.js?v=3a17ab33f274"></script>
-<script src="data10.js?v=3a17ab33f274"></script>
+<script>window.BUILD="7424f1068f69"</script>
+<script src="data1.js?v=7424f1068f69"></script>
+<script src="data2.js?v=7424f1068f69"></script>
+<script src="data3.js?v=7424f1068f69"></script>
+<script src="data4.js?v=7424f1068f69"></script>
+<script src="data5.js?v=7424f1068f69"></script>
+<script src="data6.js?v=7424f1068f69"></script>
+<script src="data7.js?v=7424f1068f69"></script>
+<script src="data8.js?v=7424f1068f69"></script>
+<script src="data9.js?v=7424f1068f69"></script>
+<script src="data10.js?v=7424f1068f69"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -941,7 +941,7 @@ event(){
 guild(){
   const a=accOn()&&accGet(),l=bInfo?bInfo.players:[],me=a?a.n.toLowerCase():"";
   const mine=l.find(p=>p.name.toLowerCase()===me),bor=S.bor&&CH[S.bor.c]?S.bor:null;
-  const rows=l.filter(p=>p!==mine&&!isAdmin(p.name)&&p.lend&&CH[p.lend.c]).sort((x,y)=>(!!x.by&&x.by.toLowerCase()!==me)-(!!y.by&&y.by.toLowerCase()!==me)||y.lend.l-x.lend.l);
+  const rows=l.filter(p=>p!==mine&&p.lend&&CH[p.lend.c]).sort((x,y)=>(!!x.by&&x.by.toLowerCase()!==me)-(!!y.by&&y.by.toLowerCase()!==me)||y.lend.l-x.lend.l);
   const list=!accOn()?'<p class="sub">公開版のページで使えます。</p>':!a?'<p class="sub">アカウント(設定のパスコード)ができると使えます。</p>':!bInfo?`<p class="sub">${bMsg?esc(bMsg):"読み込み中…"}</p>`
     :rows.length?rows.map(p=>{const c=CH[p.lend.c],is=p.by.toLowerCase()===me&&me;return `<div class="row">${face(c)}<div class="grow"><b>${esc(p.name)}</b> ${is?'<span class="gst on">借りている</span>':p.by?`<span class="gst">${esc(p.by)}さんが借りています</span>`:'<span class="gst ok">借りられます</span>'}<div class="sub">${c.name} Lv${p.lend.l} ★${p.lend.s}</div></div>${is?'<button class="main" data-a="giveback">返す</button>':`<button data-a="borrow" data-v="${esc(p.name)}" ${p.by||bBusy?"disabled":""}>${p.by?"貸出中":"借りる"}</button>`}</div>`}).join(""):'<p class="sub">いま貸し出している人はいません。</p>';
   return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><p class="line">戦闘力 <b class="gold">${fmt(myPower())}</b></p><label class="sub">貸し出す団員（タップで選ぶ）</label><p class="sub">貸し出すと、全員の一覧に出ます。貸し出している間、その団員は編成できません。編成中の子を貸すと編成から外れます。</p>${S.lend?`<p class="line">貸し出し中：<b class="gold">${CH[S.lend].name}</b>${mine&&mine.by?`（${esc(mine.by)}さんが借りています）`:""}</p><button data-a="unlend">貸し出しをやめる</button>`:""}${lendHTML()}</div>
