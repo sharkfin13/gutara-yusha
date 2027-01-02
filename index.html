@@ -595,17 +595,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="851e4c32e28d"</script>
-<script src="data1.js?v=851e4c32e28d"></script>
-<script src="data2.js?v=851e4c32e28d"></script>
-<script src="data3.js?v=851e4c32e28d"></script>
-<script src="data4.js?v=851e4c32e28d"></script>
-<script src="data5.js?v=851e4c32e28d"></script>
-<script src="data6.js?v=851e4c32e28d"></script>
-<script src="data7.js?v=851e4c32e28d"></script>
-<script src="data8.js?v=851e4c32e28d"></script>
-<script src="data9.js?v=851e4c32e28d"></script>
-<script src="data10.js?v=851e4c32e28d"></script>
+<script>window.BUILD="3a17ab33f274"</script>
+<script src="data1.js?v=3a17ab33f274"></script>
+<script src="data2.js?v=3a17ab33f274"></script>
+<script src="data3.js?v=3a17ab33f274"></script>
+<script src="data4.js?v=3a17ab33f274"></script>
+<script src="data5.js?v=3a17ab33f274"></script>
+<script src="data6.js?v=3a17ab33f274"></script>
+<script src="data7.js?v=3a17ab33f274"></script>
+<script src="data8.js?v=3a17ab33f274"></script>
+<script src="data9.js?v=3a17ab33f274"></script>
+<script src="data10.js?v=3a17ab33f274"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -941,20 +941,21 @@ event(){
 guild(){
   const a=accOn()&&accGet(),l=bInfo?bInfo.players:[],me=a?a.n.toLowerCase():"";
   const mine=l.find(p=>p.name.toLowerCase()===me),bor=S.bor&&CH[S.bor.c]?S.bor:null;
-  const rows=l.filter(p=>p!==mine&&p.lend&&CH[p.lend.c]).sort((x,y)=>(!!x.by&&x.by.toLowerCase()!==me)-(!!y.by&&y.by.toLowerCase()!==me)||y.lend.l-x.lend.l);
+  const rows=l.filter(p=>p!==mine&&!isAdmin(p.name)&&p.lend&&CH[p.lend.c]).sort((x,y)=>(!!x.by&&x.by.toLowerCase()!==me)-(!!y.by&&y.by.toLowerCase()!==me)||y.lend.l-x.lend.l);
   const list=!accOn()?'<p class="sub">公開版のページで使えます。</p>':!a?'<p class="sub">アカウント(設定のパスコード)ができると使えます。</p>':!bInfo?`<p class="sub">${bMsg?esc(bMsg):"読み込み中…"}</p>`
     :rows.length?rows.map(p=>{const c=CH[p.lend.c],is=p.by.toLowerCase()===me&&me;return `<div class="row">${face(c)}<div class="grow"><b>${esc(p.name)}</b> ${is?'<span class="gst on">借りている</span>':p.by?`<span class="gst">${esc(p.by)}さんが借りています</span>`:'<span class="gst ok">借りられます</span>'}<div class="sub">${c.name} Lv${p.lend.l} ★${p.lend.s}</div></div>${is?'<button class="main" data-a="giveback">返す</button>':`<button data-a="borrow" data-v="${esc(p.name)}" ${p.by||bBusy?"disabled":""}>${p.by?"貸出中":"借りる"}</button>`}</div>`}).join(""):'<p class="sub">いま貸し出している人はいません。</p>';
   return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><p class="line">戦闘力 <b class="gold">${fmt(myPower())}</b></p><label class="sub">貸し出す団員（タップで選ぶ）</label><p class="sub">貸し出すと、全員の一覧に出ます。貸し出している間、その団員は編成できません。編成中の子を貸すと編成から外れます。</p>${S.lend?`<p class="line">貸し出し中：<b class="gold">${CH[S.lend].name}</b>${mine&&mine.by?`（${esc(mine.by)}さんが借りています）`:""}</p><button data-a="unlend">貸し出しをやめる</button>`:""}${lendHTML()}</div>
   <div class="box"><h2>貸し出し中の団員（全員）</h2><p class="sub">早い者勝ちで、借りられるのは1人1体まで。借りた団員のLvは、自分の団の最高Lv+10まで。3日ゲームを開かないと自動で返却されます。</p>${bor&&bInfo&&!bInfo.borrowed?"":bor?`<p class="line">借り中：<b class="gold">${esc(bor.n)}さんの${CH[bor.c].name}</b></p>`:""}${bInfo&&bMsg?`<p class="line">${esc(bMsg)}</p>`:""}${list}${a?'<div class="wide"><button data-a="breload">一覧を更新</button></div>':""}</div>`+rankingHtml();
 },
 };
+const isAdmin=n=>String(n||"").trim().toLowerCase()==="hire"; /* 管理者は順位に載せない */
 function rankingHtml(){
   if(!bInfo)return "";
   const me=(accGet()?.n||"").toLowerCase(),self=p=>p.name.toLowerCase()===me;
   const row=(p,i,v)=>`<div class="row"><b>${i+1}位</b><div class="grow">${esc(p.name)}${self(p)?"（自分）":""}<div class="sub">ステージ${p.stage}</div></div><b class="gold">${v}</b></div>`;
   const pw=p=>self(p)?myPower():p.power,sc=p=>self(p)?S.ev.best:p.week===String(week())?p.score:0;
   /* 0や「—」の人は載せない */
-  const list=(h,val)=>{const l=bInfo.players.filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));return `<div class="box"><h2>${h}（${l.length}人）</h2>${l.length?l.map((p,i)=>row(p,i,fmt(val(p)))).join(""):'<p class="sub">まだ誰もいません。</p>'}</div>`};
+  const list=(h,val)=>{const l=bInfo.players.filter(p=>!isAdmin(p.name)&&val(p)>0).sort((a,b)=>val(b)-val(a));return `<div class="box"><h2>${h}（${l.length}人）</h2>${l.length?l.map((p,i)=>row(p,i,fmt(val(p)))).join(""):'<p class="sub">まだ誰もいません。</p>'}</div>`};
   return list("⚔️ 戦闘力ランキング",pw)+list("イベントスコア(今週)",sc);
 }
 /* ===== みんなの団員証(サーバー) ===== */
@@ -1719,7 +1720,7 @@ function tHTML(){
   if(!tInfo)return head+'<p class="sub">読み込み中…</p></div>';
   const t=tInfo,l=t.last;
   return head+`<p class="line">${tMD(t.month)}の参加者 <b class="gold">${t.count}人</b></p>`
-    +(t.joined?'<p class="line gold">✔ 参加中</p><p class="sub">月末まで、最後に保存された編成で戦います。負けても何も失いません。</p>':`<button class="main" data-a="tjoin">${+t.month.split("-")[1]}月の大会に参加する</button><p class="sub">参加すると、ユーザー名が結果の順位表に載ります。</p>`)
+    +(isAdmin(accOn()&&accGet()?.n)?'<p class="sub">管理者のアカウントは大会に参加しません。</p>':t.joined?'<p class="line gold">✔ 参加中</p><p class="sub">月末まで、最後に保存された編成で戦います。負けても何も失いません。</p>':`<button class="main" data-a="tjoin">${+t.month.split("-")[1]}月の大会に参加する</button><p class="sub">参加すると、ユーザー名が結果の順位表に載ります。</p>`)
     +(t.members&&t.members.length?`<p class="sub lendh">参加者一覧</p><p class="line">${t.members.map(esc).join("、")}</p>`:"")
     +(tMsg?`<p class="line">${esc(tMsg)}</p>`:"")
     +(l?`<p class="sub lendh">${tMD(l.month)}の結果（${l.count}人）</p>${l.winners.length?"":'<p class="sub">参加が2人に満たなかったので、優勝はありません。</p>'}${l.ranking.map((x,i)=>`<p class="line">${l.winners.includes(x.name)?"👑":(i+1)+"位"}　${esc(x.name)}　<b class="gold">${x.points}点</b> <small>${x.win}勝${x.lose}敗${x.draw}分</small></p>`).join("")}`:"")+'</div>';
