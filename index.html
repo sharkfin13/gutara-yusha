@@ -603,6 +603,19 @@ body.gc .summon .crystal{width:200px;height:230px;margin:-115px 0 0 -100px}
 body.gc .summon .crystal i{clip-path:none;background:url(gc_r.webp) center/contain no-repeat}
 body.gc .summon[data-c=SR] .crystal i{background-image:url(gc_sr.webp)}
 body.gc .summon[data-c=SSR] .crystal i{background-image:url(gc_ssr.webp)}
+body.gc .summon .crystal svg{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px var(--k));-webkit-mask:url(gc_r.webp) center/contain no-repeat;mask:url(gc_r.webp) center/contain no-repeat}
+body.gc .summon[data-c=SR] .crystal svg{-webkit-mask-image:url(gc_sr.webp);mask-image:url(gc_sr.webp)}
+body.gc .summon[data-c=SSR] .crystal svg{-webkit-mask-image:url(gc_ssr.webp);mask-image:url(gc_ssr.webp)}
+body.gc .summon .crystal svg path.edge{fill:none;stroke:#1b0f3a;stroke-width:2.6px;stroke-linejoin:bevel;opacity:.65}
+body.gc .summon .crystal svg path.core{fill:#fff;stroke:none}
+body.gc .summon .crystal svg path.web{fill:none;stroke:#fff;stroke-width:.9px;opacity:.75}
+body.gc .summon .crystal svg circle{fill:#fff;stroke:none;filter:blur(3px)}
+body.gc .summon .crystal svg .cr{animation:crflash .25s ease-out}
+body.gc .summon .crystal[data-s="0"] svg{animation:cj .3s infinite}
+body.gc .summon .crystal[data-s="1"] svg{animation:cj .16s infinite}
+body.gc .summon .crystal[data-s="2"] svg{animation:cj .08s infinite}
+body.gc .summon .crystal.half svg{animation:none}
+@keyframes crflash{from{opacity:0}40%{opacity:1;filter:brightness(2) drop-shadow(0 0 12px #fff)}}
 </style>
 </head>
 <body>
@@ -612,7 +625,7 @@ body.gc .summon[data-c=SSR] .crystal i{background-image:url(gc_ssr.webp)}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="da4e400b29a8"</script>
+<script>window.BUILD="e48f16b3f0f2"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -1179,6 +1192,17 @@ function loadSnd(){if(!AC||loading)return;loading=true;loadGc();const c=AC.creat
   for(const k in SND)AC.decodeAudioData(Uint8Array.from(atob(SND[k]),ch=>ch.charCodeAt(0)).buffer).then(b=>BUF[k]=b)}
 const CAT={tap:"tap",combo:"tap",rush:"tap",hit:"auto",ui:"ui",tab:"ui",back:"ui"};
 const volOf=c=>(OPT.vol?.[c]??(c==="auto"?60:100))/100;
+/* ガラスのひび: 先が細くなる折れ線を、枝分かれさせながら作る(座標はクリスタルの絵 358x400 に合わせる) */
+function crackPath(x,y,ang,len,w,depth){const n=Math.max(2,Math.round(len/34)),L=[[x,y]];let a=ang;
+  for(let i=1;i<=n;i++){a=ang+(i%2?1:-1)*(.12+Math.random()*.38);x+=Math.cos(a)*len/n;y+=Math.sin(a)*len/n;L.push([x,y])}
+  const side=k=>L.map(([px,py],i)=>{const[qx,qy]=L[Math.min(i+1,n)],[ox,oy]=L[Math.max(i-1,0)],t=Math.atan2(qy-oy,qx-ox)+k*Math.PI/2,h=w*(1-i/n)/2;return(px+Math.cos(t)*h).toFixed(1)+" "+(py+Math.sin(t)*h).toFixed(1)});
+  let d="M"+side(1).join("L")+"L"+side(-1).reverse().join("L")+"Z";
+  if(depth>0)for(let b=0;b<1;b++){const i=1+Math.floor(Math.random()*(n-1));d+=crackPath(L[i][0],L[i][1],ang+(Math.random()<.5?-1:1)*(.6+Math.random()*.7),len*(.3+Math.random()*.25),w*.5,depth-1)}
+  return d}
+function crackStage(i){const[x,y]=[[196,150],[160,238],[182,196]][i],rays=[3,4,7][i],len=[95,150,240][i],w=[4.5,5.5,7][i],turn=Math.random()*6;let d="";
+  for(let r=0;r<rays;r++)d+=crackPath(x,y,turn+r*6.283/rays+(Math.random()-.5)*.6,len*(.65+Math.random()*.5),w,i?2:1);
+  let web="";for(let r=0;r<rays;r++){const R=14+i*9+Math.random()*8,a=turn+r*6.283/rays,b=a+6.283/rays;web+=`M${(x+Math.cos(a)*R).toFixed(1)} ${(y+Math.sin(a)*R).toFixed(1)}L${(x+Math.cos(b)*R*.8).toFixed(1)} ${(y+Math.sin(b)*R*.8).toFixed(1)}`}
+  return `<g class="cr"><path class="edge" d="${d}"/><path class="core" d="${d}"/><path class="web" d="${web}"/><circle cx="${x}" cy="${y}" r="${3+i*2}"/></g>`}
 /* ガチャの音(Gemini)。読み込めない時は元の音を使う */
 const GC_SND={gcharge:"charge",gcrack:"crack",gboom:"boom",gR:"r",gSR:"sr",gSSR:"ssr"};
 function loadGc(){for(const k in GC_SND)fetch("gc_"+GC_SND[k]+".mp3").then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&AC.decodeAudioData(b)).then(b=>{if(b)BUF[k]=b}).catch(()=>{})}
@@ -1503,7 +1527,7 @@ async function summon(res){skip=false;
   const steps=["R",best==="R"?"R":"SR",best];
   const lines=["M50 20L44 52L58 70L48 96","M44 52L20 66L26 92M58 70L82 62","M48 96L62 122M50 20L68 38L90 58M26 92L12 80M48 96L30 118"];
   for(let i=0;i<3&&!skip;i++){hint.textContent=["タップして砕け！","もう一回！","とどめ！！"][i];await waitTap(2200);if(skip)break;
-    const up=steps[i]!==(steps[i-1]||"R");tone(steps[i]);cracks.innerHTML+=`<path d="${lines[i]}"/>`;cracks.style.strokeWidth=2.5+i*1.8;cr.dataset.s=i;
+    const up=steps[i]!==(steps[i-1]||"R");tone(steps[i]);if(document.body.classList.contains("gc")){cracks.setAttribute("viewBox","0 0 358 400");cracks.innerHTML+=crackStage(i)}else cracks.innerHTML+=`<path d="${lines[i]}"/>`;cracks.style.strokeWidth=2.5+i*1.8;cr.dataset.s=i;
     if(up)add(o,"sure "+steps[i],steps[i]==="SSR"?"SSR確定！！":"SR以上確定！",1100);shake(o,1.5+i);BUF.gcrack?play("gcrack"):play("heart",{vol:.8});SE.tap();
     burst(cx(),cy(),[RC[steps[i]][0],"#fff"],30+i*25,9+i*2);shards(o,RC[steps[i]][0]);
     cr.animate([{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:200});
