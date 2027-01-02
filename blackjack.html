@@ -26,12 +26,14 @@ button small{display:block;font-size:12px}
 .wide{display:flex;gap:8px;margin:8px 0 10px}.wide button{flex:1}
 
 /* ---- 派手な演出 ---- */
+html,body{overflow-x:hidden}
+#app{overflow:clip;overflow-clip-margin:12px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 body::before{content:"";position:fixed;inset:-50vmax;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:repeating-conic-gradient(from 0deg,var(--ray,#ffd54a33) 0 8deg,transparent 8deg 18deg);animation:spin 9s linear infinite}
 body.win::before,body.bj::before{opacity:1}
 body.bj::before{--ray:#ff5ad555;animation-duration:3.5s}
 @keyframes spin{to{transform:rotate(360deg)}}
-#banner{position:fixed;left:0;right:0;top:32%;z-index:60;pointer-events:none;text-align:center;font-weight:900;font-size:min(17vw,84px);line-height:1.15;white-space:pre-line;-webkit-text-stroke:3px #3a0b3f;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0009) drop-shadow(0 0 22px var(--glow,#ffb300))}
+#banner{opacity:0;position:fixed;left:0;right:0;top:32%;z-index:60;pointer-events:none;text-align:center;font-weight:900;font-size:min(17vw,84px);line-height:1.15;white-space:pre-line;-webkit-text-stroke:3px #3a0b3f;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0009) drop-shadow(0 0 22px var(--glow,#ffb300))}
 #banner span{background:linear-gradient(var(--a,#fffbe0),var(--b,#ff9d00));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;display:inline-block}
 #banner.go{animation:slam 2.4s both}
 @keyframes slam{0%{opacity:0;transform:scale(5) rotate(-18deg)}14%{opacity:1;transform:scale(.85) rotate(4deg)}20%{transform:scale(1.15) rotate(-3deg)}28%,80%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.5) translateY(-60px)}}
@@ -122,8 +124,8 @@ function ctl(){
   if(h!==last)$("#ctl").innerHTML=last=h;
 }
 addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const l=load();ACT[b.dataset.a](l,+b.dataset.v);store(l);table();ctl()});
-/* 別タブで開いたときは閉じる。閉じられなければ勇者団を開く */
-$("#back").onclick=()=>{close();setTimeout(()=>location.href="./",300)};
+/* 同じ画面で勇者団へもどる(版の番号を付けると、スタート画面を飛ばせる) */
+$("#back").onclick=()=>{const v=new URLSearchParams(location.search).get("v");location.href="./"+(v?"?v="+v:"")};
 /* ---- 派手な演出(勇者団の設定の「音なし」「演出ひかえめ」に合わせる) ---- */
 const FX=(()=>{
   const opt=()=>get("gutara-fx")||{};

@@ -596,7 +596,7 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="39f2086b6693"</script>
+<script>window.BUILD="052be06dbf27"</script>
 <script src="data1.js?v=25c0f6977676"></script>
 <script src="data2.js?v=25c0f6977676"></script>
 <script src="data3.js?v=25c0f6977676"></script>
@@ -907,7 +907,7 @@ side(){
   <p class="line">ボスを倒すと <b class="gem">💎100</b> がここに届きます。</p>
   <div class="wide"><a class="sidego" href="https://sharkfin13.github.io/kesinagu/" target="_top">▶ けしなぐで遊ぶ</a></div>
   <p class="sub">${here?"同じ端末の同じブラウザで遊んだ分が届きます。":"ジュエルが届くのは、公開版(HIReの物置)で遊んだときだけです。"}</p></div>`+`<div class="box"><p><b>ブラックジャック</b></p><p class="sub">ゴールド🪙を賭けて勝負するカードゲーム。</p>
-  <div class="wide"><a class="sidego" href="blackjack.html?v=${window.BUILD||""}" target="_blank" rel="noopener">▶ ブラックジャックで遊ぶ</a></div></div>`;
+  <div class="wide"><a class="sidego" href="blackjack.html?v=${window.BUILD||""}" target="_top">▶ ブラックジャックで遊ぶ</a></div></div>`;
 },
 home(){
   return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy2"><span id="ef2"></span></div><div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
