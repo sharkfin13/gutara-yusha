@@ -572,6 +572,12 @@ body.has-side{padding-right:264px}
 .lendgrid b{font-size:12px;line-height:1.3}.lendgrid small{font-size:11px}.lendgrid i{font-style:normal;padding:0 4px;border-radius:4px}.lendgrid button.sel{outline:3px solid #6fe08a;outline-offset:-1px}.lendgrid button.sel b::before{content:"✔ "}
 .tix{text-align:center;font-size:18px}.tix b{font-size:28px;color:var(--gold);margin:0 4px}.tix small{display:block;font-size:12px;color:var(--sub)}
 .sklist{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 0;border-bottom:1px solid #ffffff22}.sklist>span{flex:0 0 56px;height:70px}.sklist .art-img,.sklist .art{width:56px;height:70px;object-fit:contain}.sklist>div{flex:1;min-width:0}.sklist p{margin:0}.sklist em{display:block;font-style:normal;font-weight:bold;font-size:16px;color:var(--gold)}.sklist small{display:block;font-size:12px}.sklist i{font-style:normal;font-size:11px;padding:0 4px;border-radius:4px}.sklist i.heal{background:#2f8f4f;color:#d8ffe0}.sklist.no>span{filter:grayscale(1) brightness(.6)}
+#enemy2{display:none}
+.battle #stage.duo #enemy{width:36%;height:47%;right:1%;bottom:3%}
+.battle #stage.duo #enemy2{display:block;position:absolute;right:2%;bottom:46%;width:30%;height:36%;font-size:0;filter:drop-shadow(0 6px 3px #0008) brightness(.9)}
+#enemy2>span{display:block;width:100%;height:100%;animation:idle 2.6s ease-in-out -1s infinite}
+#enemy2 img,#enemy2 svg{width:100%;height:100%;object-fit:contain}
+.duon{font-size:.7em;font-weight:900;background:#c0262a;color:#ffe45c;border-radius:8px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -581,16 +587,17 @@ body.has-side{padding-right:264px}
 </div>
 <nav id="nav"></nav>
 <div id="modal"><div id="mbox"></div></div>
-<script>window.BUILD="7ba16fc40a33"</script>
-<script src="data1.js?v=7ba16fc40a33"></script>
-<script src="data2.js?v=7ba16fc40a33"></script>
-<script src="data3.js?v=7ba16fc40a33"></script>
-<script src="data4.js?v=7ba16fc40a33"></script>
-<script src="data5.js?v=7ba16fc40a33"></script>
-<script src="data6.js?v=7ba16fc40a33"></script>
-<script src="data7.js?v=7ba16fc40a33"></script>
-<script src="data8.js?v=7ba16fc40a33"></script>
-<script src="data9.js?v=7ba16fc40a33"></script>
+<script>window.BUILD="0f1a4d9e6d2b"</script>
+<script src="data1.js?v=0f1a4d9e6d2b"></script>
+<script src="data2.js?v=0f1a4d9e6d2b"></script>
+<script src="data3.js?v=0f1a4d9e6d2b"></script>
+<script src="data4.js?v=0f1a4d9e6d2b"></script>
+<script src="data5.js?v=0f1a4d9e6d2b"></script>
+<script src="data6.js?v=0f1a4d9e6d2b"></script>
+<script src="data7.js?v=0f1a4d9e6d2b"></script>
+<script src="data8.js?v=0f1a4d9e6d2b"></script>
+<script src="data9.js?v=0f1a4d9e6d2b"></script>
+<script src="data10.js?v=0f1a4d9e6d2b"></script>
 <script>
 /* --- PCでスマホ画面に切り替える --- */
 const VKEY="gutara-view",FRAMED=!!window.PHONE_FRAME;
@@ -636,7 +643,7 @@ for(const a of [["kaede", "カエデ", "🍁", "SR", 0, 22, 180, 0, "落ち葉�
 CHARS.push({id:"neguse",name:"ネグセ",face:"🌀",rare:"R",col:1,atk:11,hp:110,heal:5,skill:"寝ぐせアンテナ",desc:"髪のはねた向きで天気がわかる"});
 for(const a of [["sabo", "サボテン番人", "🌵", "R", 2, 9, 150, 0, "とげとげ見張り", "水やりは月に一度でいい"], ["kutsu", "くつした片方", "🧦", "R", 0, 14, 80, 0, "相方どこだアタック", "もう片方を探して三千里"], ["kappa", "傘忘れカッパ", "☔", "R", 1, 10, 105, 4, "にわか雨", "傘はいつも駅に置いてくる"], ["slime", "風呂掃除スライム", "🫧", "R", 2, 8, 120, 3, "ぬるぬる磨き", "掃除した場所が一番ぬれる"], ["regi", "レジ打ちゴーレム", "🛒", "R", 0, 11, 180, 0, "袋はご利用ですか", "指が太くてボタンを二つ押す"], ["pen", "ペンギン駅員", "🚩", "R", 1, 12, 100, 0, "指差し確認", "次の電車はたぶん来る"], ["nabe", "鍋ぶた剣士", "🍲", "R", 0, 10, 145, 0, "ふた二刀流", "盾も武器も鍋のふた"], ["mimi2", "耳かき職人", "🥢", "R", 2, 7, 90, 6, "奥まで一掻き", "膝枕は別料金"], ["oden", "おでんの親父", "🍢", "R", 0, 12, 155, 4, "熱々だいこん", "味は染みても話は染みない"], ["hamm", "ハンモック漁師", "🎣", "R", 1, 14, 110, 0, "寝ながら一本釣り", "魚が自分で来るのを待つ"], ["kafun", "花粉症の弓使い", "🏹", "R", 2, 15, 80, 0, "くしゃみ三連射", "照準はくしゃみ次第"], ["aruma", "アイロンアルマジロ", "♨️", "R", 0, 10, 160, 0, "しわ伸ばし転がり", "自分の背中のしわは伸びない"], ["tako", "たこ焼きダコ", "🐙", "R", 0, 13, 95, 0, "八刀流ころがし", "仲間は焼かない主義"], ["fuku", "図書館フクロウ", "🦉", "R", 1, 11, 125, 3, "お静かに！", "返却期限には厳しい"], ["shiro", "冷蔵庫番のシロクマ", "🧊", "R", 1, 9, 175, 2, "キンキン冷気", "扉の開けっぱなしは許さない"], ["radio", "ラジオ体操じいちゃん", "📻", "R", 2, 8, 100, 6, "第二まで本気", "第一で息が切れる"], ["kyuu", "残業吸血鬼", "🦇", "SR", 1, 22, 210, 6, "終電ドレイン", "夜型なので残業は得意"], ["oni", "二日酔い鬼", "👹", "SR", 0, 25, 230, 0, "頭痛の金棒", "昨日のことは覚えていない"], ["nin", "長電話の人魚", "📞", "SR", 1, 14, 190, 12, "終わらない相づち", "切るタイミングを知らない"], ["tsun", "積ん読の賢者", "📚", "SR", 2, 21, 165, 0, "未読の雪崩", "買った本ほど読まない"], ["same", "歯医者ぎらいのサメ", "🦈", "SR", 1, 24, 180, 0, "がぶがぶ逃走", "虫歯は気合で治す"], ["neko2m", "こたつ猫又", "🔥", "SR", 0, 19, 170, 6, "二又ぬくぬく火", "こたつから半径一歩"], ["dyi", "日曜大工の鉄人", "🔨", "SR", 2, 26, 220, 0, "寸足らず大ハンマー", "棚は必ず傾く"], ["dj", "深夜ラジオゾンビ", "🎧", "SR", 1, 18, 200, 8, "リクエスト爆音", "寝たことがない"], ["yude", "ゆで加減番長", "⏳", "SR", 0, 23, 190, 0, "アルデンテ拳", "一秒の差も許さない"], ["shime", "締切の死神", "⌛", "SSR", 1, 46, 300, 0, "本日締切の大鎌", "期限は待ってくれない"], ["ryu", "寝落ちの龍神", "🐉", "SSR", 1, 34, 400, 14, "寝言の大津波", "起こすと天気が荒れる"], ["nenkin", "年金暮らしの大賢者", "☄️", "SSR", 2, 40, 320, 18, "悠々自適メテオ", "世界はもう若者に任せた"]])CHARS.push({id:a[0],name:a[1],face:a[2],rare:a[3],col:a[4],atk:a[5],hp:a[6],heal:a[7],skill:a[8],desc:a[9]});
 const CH=Object.fromEntries(CHARS.map(c=>[c.id,c]));
-const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"}};
+const EVO={dora:{lv:30,name:"本気おこたドラゴン",mul:1.6,skill:"こたつごと大噴火"},neko:{lv:30,name:"肉球大神官",mul:1.6,skill:"天まで届く大肉球"},denki:{lv:30,name:"超発電メカ博士",mul:1.6,skill:"全力放電パンチ"},tanuki:{lv:30,name:"ぽんぽこ山大明神",mul:1.6,skill:"大見得・百葉の舞"},robo:{lv:30,name:"超合金ピカピカ王",mul:1.6,skill:"誤作動ハイパー砲"},kabu:{lv:30,name:"大地の総番長",mul:1.6,skill:"根こそぎ大地割り"},yuki:{lv:30,name:"白銀の除雪大帝",mul:1.6,skill:"大雪原まるごと落とし"},kyuu:{lv:30,name:"定時帰りの真祖",mul:1.6,skill:"定時退社ドレイン"},oni:{lv:30,name:"迎え酒の大鬼神",mul:1.6,skill:"三日酔い大金棒"},nin:{lv:30,name:"通話無制限の海姫",mul:1.6,skill:"朝まで相づち大津波"},dj:{lv:30,name:"終夜放送の冥王DJ",mul:1.6,skill:"冥界リクエスト大音量"},same:{lv:30,name:"白い歯の海王",mul:1.6,skill:"ピカピカ大がぶり"},neko2m:{lv:30,name:"九尾のこたつ神",mul:1.6,skill:"九尾ぬくもり鬼火"},maou:{lv:30,name:"正社員大魔王",mul:1.6,skill:"固定給の暗黒剣"},ten:{lv:30,name:"三度寝の熾天使",mul:1.6,skill:"あと五時間の福音"},hotaru:{lv:30,name:"初日の出の大鳳凰",mul:1.6,skill:"初日の出の大羽ばたき"},cosmo:{lv:30,name:"銀河不労神",mul:1.6,skill:"銀河まるごと寝返り"},shime:{lv:30,name:"納期の冥府神",mul:1.6,skill:"永久締切の大鎌"},ryu:{lv:30,name:"万年熟睡の天龍王",mul:1.6,skill:"万年寝言の大海嘯"},koyomi:{lv:30,name:"大型連休の創世神",mul:1.6,skill:"十連休の大後光"}};
 for(const id in EVO){EVO[id].star=5;EVO[id].mul=2;CH[id+"2"]={...CH[id],id:id+"2",base:id,name:EVO[id].name,skill:EVO[id].skill,rare:"GR"}}
 const GFX={"hiru": ["drop", "🛡️", "おやすみガード！"], "momo": ["throw", "🌸", "がんばって〜！"], "yoru": ["rain", "⭐", "まだ寝ない…！"], "musubi": ["slash", "🍙", "いただきます！"], "mofu": ["drop", "☁️", "ふわっふわ〜"], "mayo": ["rain", "🏹", "こっちで合ってる？"], "nyako": ["slash", "🐟", "いただきっ！"], "shiori": ["drop", "📚", "崩れます！"], "riki": ["rain", "👊", "おりゃりゃりゃ！"], "bonko": ["throw", "💣", "たぶん成功！"], "teru": ["throw", "🪖", "前が見えん！"], "nabe": ["throw", "🥄", "おかわりある！"], "suya": ["rain", "💤", "むにゃむにゃ…"], "muki": ["drop", "🏋️", "ふんぬっ！"], "sam": ["rain", "❄️", "さむいでござる"], "tsuri": ["drop", "🐟", "かかった！"], "negu": ["rain", "🎵", "ら〜ら〜♪"], "tateno": ["throw", "🛡️", "こないでー！"], "kota": ["throw", "🐕", "行け、たのむ！"], "zeni": ["rain", "🪙", "まいどあり！"]};
 Object.assign(GFX,{"sabo": ["slash", "🌵", "通さない！"], "kutsu": ["throw", "🧦", "相方ー！"], "kappa": ["rain", "☔", "傘どこ〜！"], "slime": ["rain", "🫧", "つるっつる！"], "regi": ["drop", "🛒", "ピッ！"], "pen": ["throw", "🚩", "出発進行！"], "nabe": ["slash", "🍲", "ふたっ！"], "mimi2": ["slash", "🥢", "動かないで"], "oden": ["throw", "🍢", "熱いよ！"], "hamm": ["throw", "🎣", "zzz…釣れた"], "kafun": ["rain", "🏹", "はくしょん！"], "aruma": ["throw", "♨️", "アチチッ"], "tako": ["rain", "🐙", "焼けたで〜"], "fuku": ["drop", "🦉", "しーっ！"], "shiro": ["throw", "🧊", "閉めて！"], "radio": ["rain", "📻", "いっちにー！"], "kyuu": ["rain", "🦇", "まだ帰れん…"], "oni": ["drop", "👹", "頭ひびく〜"], "nin": ["rain", "📞", "うんうん、それで？"], "tsun": ["rain", "📚", "いつか読む！"], "same": ["slash", "🦈", "痛くない！"], "neko2m": ["throw", "🔥", "出ないにゃ"], "dyi": ["drop", "🔨", "だいたい合ってる！"], "dj": ["rain", "🎧", "眠らせないぜ！"], "yude": ["slash", "⏳", "今だ！"], "shime": ["slash", "⌛", "本日締切です"], "ryu": ["rain", "🐉", "むにゃ…大波"], "nenkin": ["rain", "☄️", "よっこらせ"]});
@@ -644,7 +651,7 @@ Object.assign(GFX,{"kaede": ["rain", "🍁", "にんっ！"], "chiyo": ["slash",
 Object.assign(GFX,{"yuu": ["slash", "🧹", "ほこり！"], "nao": ["rain", "✉️", "あとで返す！"], "hibiki": ["drop", "🥁", "どどん！"], "luna": ["throw", "🔮", "大吉です！"], "ren": ["throw", "🎣", "釣れた！"], "tobi": ["throw", "🪁", "上がれ！"], "yakumo": ["rain", "☕", "眠気覚まし！"], "goro": ["throw", "🍙", "ごろごろ〜"], "issei": ["rain", "🖌️", "はねる！"], "rai": ["rain", "⚡", "まだ1％！"], "kurou": ["rain", "🦅", "舞え！"], "teppei": ["throw", "🚒", "放水！"], "sei": ["drop", "💊", "飲んでね"], "gantetsu": ["drop", "🪨", "ふんっ！"], "kazuha": ["slash", "🪭", "ひらり！"], "ryuga": ["slash", "🐉", "ふあぁ…斬！"], "shiden": ["rain", "🌙", "一度だけだ"], "hotaru": ["drop", "🔥", "おはよう！"]});
 Object.assign(GFX,{"asa": ["throw", "⏰", "起きてー！"], "purin": ["rain", "🍮", "はんぶんこ！"], "kasa": ["slash", "☔", "ぬれちゃう！"], "hana": ["rain", "🌼", "すくすく〜"], "rin": ["throw", "🛼", "どいてー！"], "pote": ["rain", "🍟", "塩いる？"], "mimi": ["throw", "🎧", "なんて？"], "sora": ["drop", "🎈", "ふわ〜っ"], "koko": ["throw", "🍫", "とけちゃう！"], "shizuku": ["drop", "🛁", "いい湯〜"], "mako": ["throw", "🎨", "できた！"], "hayate": ["throw", "🏃", "やばい！"], "daizu": ["rain", "🫘", "鬼は外！"], "koro": ["drop", "🎲", "何が出る？"], "gen": ["drop", "🔨", "トンカン！"], "shun": ["throw", "⚽", "シュート！"], "moku": ["drop", "🌲", "よいしょ"]});
 Object.assign(GFX,{"futon": ["throw", "🛏️", "出たくない！"], "tofu": ["drop", "🧊", "角だぞ！"], "yubin": ["rain", "📮", "お届けです！"], "hachi": ["slash", "🐝", "残業はしない！"], "moyashi": ["slash", "🌱", "ひょろり！"], "sentaku": ["rain", "🧺", "すすぎは1回！"], "kame": ["throw", "🐢", "どっこいしょ"], "ame": ["rain", "🍬", "ひとつあげる！"], "kaisha": ["throw", "🐺", "帰ります！"], "onsen": ["rain", "♨️", "いい湯だな！"], "denki": ["rain", "🔌", "バチッといくぞ"], "hanko": ["drop", "🔴", "承認します！"], "bus": ["throw", "🚌", "ここどこ？"], "sushi": ["throw", "🍣", "へい、お待ち！"], "yuki": ["drop", "⛏️", "腰にくる！"], "game": ["slash", "🎮", "あと1回！"], "koyomi": ["drop", "🎌", "お休みです！"], "oyaji": ["slash", "🍵", "ふぅ……参る"], "tanuki": ["drop", "🦝", "ぽんぽこ！"], "cosmo": ["rain", "🪐", "重力だるい"]});
-const SKD={makura:"大きな枕を投げつけて、敵の寝かたをひっくり返す",taisho:"熱々の麺をお見舞いして、団にはスープで元気を配る",yukyu:"たまりにたまった有給を、剣に込めて一気に振り下ろす",nebo:"寝ぼけたまま転がって、敵に体当たりする",pan:"焼きたての熱々フランスパンを、盾ごと敵に叩きつける",mame:"節分の残りの豆を、全力でばらまいてぶつける",
+const SKD={robo2:"金ピカの超合金ボディから、特大の誤作動ビームをぶっ放す",kabu2:"大地に根を張った剛腕で、地面ごと引っこ抜く",yuki2:"吹雪をまとい、氷の大スコップで雪原ごと叩き落とす",kyuu2:"赤い月を背に精気を吸い上げて、自分たちは定時で回復する",oni2:"四本の腕で金棒を振り回し、頭に響く一撃を落とす",nin2:"終わらない長話が大波になって敵を飲み込み、団は癒やされる",dj2:"青い炎の音圧で敵を吹き飛ばし、団を叩き起こして回復する",same2:"磨き上げた白い歯と大波で、敵にかぶりつく",neko2m2:"九本の尾に灯る青い鬼火を放ち、団をぬくめて回復する",maou2:"安定した給料で鍛えた大魔剣を振り下ろす",ten2:"まどろみの光で敵を打ち、味方をたっぷり回復する",hotaru2:"大鳳凰の羽ばたきで朝日を浴びせ、団に元気を配る",cosmo2:"惑星を従えた寝返りで敵を押しつぶす",shime2:"時計の歯車が止まる前に、巨大な大鎌を振り抜く",ryu2:"天龍の寝返りと寝言で大海嘯を起こし、団を回復する",koyomi2:"暦の光輪から休みの光を降らせ、敵を打って団を大きく回復する",makura:"大きな枕を投げつけて、敵の寝かたをひっくり返す",taisho:"熱々の麺をお見舞いして、団にはスープで元気を配る",yukyu:"たまりにたまった有給を、剣に込めて一気に振り下ろす",nebo:"寝ぼけたまま転がって、敵に体当たりする",pan:"焼きたての熱々フランスパンを、盾ごと敵に叩きつける",mame:"節分の残りの豆を、全力でばらまいてぶつける",
 okan:"ほうきで敵を追い回し、味方には布団をかけて回る",ika:"刀3本とイカの足の勢いで、十刀流っぽく斬りまくる",robo:"出るはずのないビームが、なぜか敵の方に飛んでいく",
 majo:"呪文はうろ覚えだが、隕石はちゃんと落ちてくる",neko:"肉球で敵をぺしっと叩き、味方はぷにっと癒やす",kabu:"畑仕込みの腕力で、敵を根っこから引っこ抜きにかかる",
 maou:"時給千円ぶんの恨みがこもった闇を放つ",ten:"「あと5分」の光で敵を打ち、味方を夢見心地で回復する",dora:"こたつに入ったまま、面倒そうに火を吐く",dora2:"こたつを背負ったまま立ち上がり、特大の炎を噴き上げる"};
@@ -742,6 +749,10 @@ const MON={
    free がない衣装は S.skinOwn に id が入ると着られる（限定ガチャの景品用） */
 const SKINS={};
 for(const c of CHARS)if(c.g)SKINS[c.id]=[{id:c.id+"_ny",name:"年末年始の晴れ着",cost:20,ev:"年末年始"}];
+/* 進化後の晴れ着。進化前の衣装を持っていればそのまま着られる */
+SKINS.hotaru2=[{id:"hotaru2_ny",name:"年末年始の晴れ着",cost:20,ev:"年末年始"}];
+const skinTwin=k=>k==="hotaru_ny"?"hotaru2_ny":k==="hotaru2_ny"?"hotaru_ny":k;
+const hasSkin=k=>(S.skinOwn||[]).includes(k)||(S.skinOwn||[]).includes(skinTwin(k));
 const skinned=id=>{const k=S&&S.skin&&S.skin[id];return k&&IMG[k]?k:id};
 const art=(id,cls="")=>{const k=skinned(id);return IMG[k]?`<img class="art-img ${cls}" src="${IMG[k]}" alt="">`:`<svg class="art ${cls}" viewBox="-4 -4 108 134" aria-hidden="true">${ART[id]()}</svg>`};
 const mon=(k,n)=>IMG[n]?`<img class="art-img foe" src="${IMG[n]}" alt="">`:`<svg class="art" viewBox="-6 -6 112 136" aria-hidden="true">${MON[k]()}</svg>`;
@@ -766,9 +777,9 @@ if(!S.party.length)S.party=Object.keys(S.own).slice(0,4);
 /* 貸し出した団員は使えない。前の版で最初から入っていた貸し出しは一度外す */
 if(!S.lendV2){S.lend="";S.lendV2=1}
 if(!S.own[S.lend]||S.party.includes(S.lend))S.lend="";
-S.guild=S.guild.filter(g=>CH[g.c]);if(!S.guild[S.helper])S.helper=null;
+S.guild=[];S.helper=null;if(S.bor&&!CH[S.bor.c])S.bor=null;
 const localStorage_has=()=>{try{return !!localStorage.getItem(KEY)}catch(e){return true}};
-let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let noSave=false;const save=()=>{if(noSave)return;S.last=Date.now();try{S.card=myCard()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function rollover(){
   if(S.ev.week!==week()){S.ev={week:week(),tries:{},best:0,got:[]}}
   if(S.missions.day!==day())S.missions={day:day(),kills:0,pulls:0,got:[]};
@@ -786,18 +797,19 @@ const unit=(id,lv,star,evo,guest)=>{const bonus=!guest&&skinBonus(id);const c={.
 const kamiGold=()=>1+.15*S.party.filter(id=>CH[id].base).length;
 function team(){
   const t=S.party.map(id=>unit(id,S.own[id].lv,S.own[id].star,S.own[id].evo));
-  const g=S.guild[S.helper];
-  if(g&&CH[g.c]){const cap=Math.max(...Object.values(S.own).map(o=>o.lv))+10;t.push({...unit(g.c,Math.min(g.l,cap),g.s,g.e,true),guest:g.n})}
+  const g=S.bor;
+  if(g&&CH[g.c]){const cap=Math.max(...Object.values(S.own).map(o=>o.lv))+10;t.push({...unit(g.c,Math.min(g.l,cap),g.s,0,true),guest:g.n})}
   return t;
 }
 const adv=(a,b)=>(a+2)%3===b?1.5:(b+2)%3===a?.75:1;
 const dpsOf=(t,col)=>t.reduce((s,u)=>s+u.atk*adv(u.col,col),0);
-const enemyAt=s=>{const boss=s%5===0,col=(s*7+Math.floor(s/3))%3,e=boss?BOSSES[(s/5-1)%BOSSES.length]:ENEMIES[(s-1)%ENEMIES.length];
-  return{boss,col,face:e[0],name:e[1],hp:55*Math.pow(1.16,s-1)*(boss?5:1),atk:4*Math.pow(1.14,s-1)*(boss?1.6:1),gold:12*Math.pow(1.15,s-1)*(boss?5:1)}};
+const DUO_FROM=200;
+const enemyAt=(s,second)=>{const boss=s%5===0,duo=!boss&&s>=DUO_FROM,col=((s*7+Math.floor(s/3))+(second?1:0))%3,e=boss?BOSSES[(s/5-1)%BOSSES.length]:ENEMIES[(s-1+(second?13:0))%ENEMIES.length];
+  return{boss,duo,col,face:e[0],name:e[1],hp:55*Math.pow(1.16,s-1)*(boss?5:1)*(duo?.75:1),atk:4*Math.pow(1.14,s-1)*(boss?1.6:1)*(duo?.65:1),gold:12*Math.pow(1.15,s-1)*(boss?5:1)*(duo?.75:1)}};
 const lvCost=id=>Math.ceil(15*Math.pow(1.14,S.own[id].lv-1)*({R:1,SR:1.5,SSR:2.2,GR:2.5})[CH[id].rare]);
 /* ===== 戦闘 ===== */
 let B=null,shoutT=0;
-function newBattle(){const t=team(),e=enemyAt(S.stage),mhp=t.reduce((s,u)=>s+u.hp,0);B={t,e,ehp:e.hp,mhp,php:mhp,time:0,sk:0,who:0}}
+function newBattle(){const t=team(),e=enemyAt(S.stage),mhp=t.reduce((s,u)=>s+u.hp,0);const f=e.duo?enemyAt(S.stage,true):null;B={t,e,ehp:e.hp,foe2:f&&{e:f,ehp:f.hp},mhp,php:mhp,time:0,sk:0,who:0}}
 function refresh(){if(!B)return newBattle();const r=B.php/B.mhp;B.t=team();B.mhp=B.t.reduce((s,u)=>s+u.hp,0);B.php=B.mhp*r}
 function shout(m){const el=$("#shout");if(el){el.textContent=m;shoutT=1.6}}
 let holdT=0,skT=2,skW=0,cutT=0,foeT=0;
@@ -826,17 +838,20 @@ function tick(dt){
   }
   const seen=curTab==="home"&&!document.hidden;
   /* 体力は攻撃が当たった瞬間だけ減る */
-  foeT+=dt;const gap=B.e.boss?1.2:2.4;if(foeT>=gap){foeT-=gap;const d=B.e.atk*gap;B.php-=d;if(seen){allyNum("-"+fmt(d),"hurt");foeHit()}}
+  foeT+=dt;const gap=B.e.boss?1.2:2.4;if(foeT>=gap){foeT-=gap;const d=(B.e.atk+(B.foe2?B.foe2.e.atk:0))*gap;B.php-=d;if(seen){allyNum("-"+fmt(d),"hurt");foeHit()}}
   hitT+=dt;if(hitT>=.45){hitT-=.45;const i=hitN++%B.t.length,u=B.t[i],d=dpsOf(B.t,B.e.col)*.45;B.ehp-=d;if(seen){attack(i);popup(d,false,u.col);const f=$("#enemy span");if(f){f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}}}
   if(B.php>0)B.php=Math.min(B.mhp,B.php+B.t.reduce((s,u)=>s+u.heal,0)*dt);
-  if(B.ehp<=0){
+  if(B.ehp<=0&&B.foe2){ /* 1体目をたおしたら残りの1体へ */
+    S.gold+=B.e.gold*kamiGold();S.missions.kills++;S.kill++;FX.kill(B.e);
+    B.e=B.foe2.e;B.ehp=B.foe2.ehp;B.foe2=null;updateHome();
+  }else if(B.ehp<=0){
     S.gold+=B.e.gold*kamiGold();S.missions.kills++;S.kill++;
     if(S.stage===S.best){S.best++;S.gem+=B.e.boss?100:10}
     if(S.lost&&S.stage>=S.lost.stage)S.lost=null;
     if(S.auto)S.stage++;
     const boss=B.e.boss;FX.kill(B.e);if(boss&&curTab==="home"&&!document.hidden)holdT=performance.now()+1600;newBattle();updateHome();if(B.e.boss)setTimeout(FX.boss,boss?1600:0);
   }else if(B.php<=0||(B.e.boss&&B.time>30)){
-    if(!S.lost||S.stage>=S.lost.stage)S.lost={stage:S.stage,name:B.e.name,boss:B.e.boss,dead:B.php<=0,left:Math.max(1,Math.ceil(B.ehp/B.e.hp*100)),col:B.e.col};
+    if(!S.lost||S.stage>=S.lost.stage)S.lost={stage:S.stage,name:B.e.name,boss:B.e.boss,dead:B.php<=0,left:Math.max(1,Math.ceil((Math.max(0,B.ehp)+(B.foe2?B.foe2.ehp:0))/(B.e.hp*(B.e.duo?2:1))*100)),col:B.e.col};
     S.stage=Math.max(1,S.stage-1);S.auto=false;newBattle();save();
     updateHome();shout("ステージ"+S.lost.stage+"で負けました");
   }
@@ -846,8 +861,8 @@ function foeHit(){const e=$("#enemy");if(e)e.animate([{translate:"0 0"},{transla
 function offline(){
   const sec=Math.min(8*3600,(Date.now()-S.last)/1000);
   if(sec<60)return;
-  const s=Math.max(1,S.auto?S.stage-1:S.stage),e=enemyAt(s),per=Math.max(1,e.hp/dpsOf(team(),e.col));
-  const g=sec/per*e.gold*.5*kamiGold();S.gold+=g;save();
+  const s=Math.max(1,S.auto?S.stage-1:S.stage),e=enemyAt(s),n=e.duo?2:1,per=Math.max(1,e.hp*n/dpsOf(team(),e.col));
+  const g=sec/per*e.gold*n*.5*kamiGold();S.gold+=g;save();
   modal(`<h2>おかえりなさい、${esc(S.name)}</h2><p>${Math.floor(sec/60)}分のあいだ、団はだらだら戦っていました。</p><p class="line gold">🪙 ${fmt(g)} を拾いました</p><button class="main" data-a="close">受け取る</button>`);
 }
 /* ===== 画面 ===== */
@@ -868,7 +883,7 @@ const swapHTML=id=>{const card=(x,tagName,attr)=>{const o=S.own[x],u=unit(x,o.lv
   return `<h2>だれと交代する？</h2><div class="swin">${card(id,"div","")}<span>が入る</span></div><p class="sub" style="text-align:center">外す団員をタップしてください</p><div class="swgrid">${S.party.map(x=>card(x,"button",`data-a="swap" data-v="${id}:${x}"`)).join("")}</div><button data-a="close">やめる</button>`};
 const V={
 home(){
-  return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
+  return `<div class="battle"><div id="stage">${scenery()}${B.t.map((u,i)=>`<div class="ally${u.id==="mofu"?" big":""}" id="al${i}" style="left:${[20,0,27,2,38][i]}%;top:${[21,24,56,61,37][i]}%;z-index:${[2,2,3,3,1][i]};height:35%;width:27%;animation-delay:-${i*.3}s">${art(akey(u))}<span>${u.guest?"助っ人":u.name}${u.lv?`<em>Lv${u.lv}</em>`:""}</span>${SG}</div>`).join("")}<div id="enemy2"><span id="ef2"></span></div><div id="enemy"><span id="ef"></span></div><div id="fx"></div><div class="foebar"><div class="fline"><div id="et"></div><b id="tm"></b></div><div class="bar e"><i id="eg"></i><i id="eb"></i><span id="et2"></span></div></div>
   <button class="chipbtn board" data-a="board" id="bd" aria-label="ミッションとログインボーナス">🎁</button></div>
   <div id="shout"></div><div class="bar"><i id="pb"></i><span id="pt"></span></div>
   <button id="ult" data-a="ult"></button><p class="hint" id="hint"></p>
@@ -879,7 +894,7 @@ chars(){
   const list=Object.keys(S.own).map(own).filter(u=>cf<0||u.col===cf).sort((a,b)=>cs==="lv"?b.lv-a.lv||rank[b.rare]-rank[a.rare]:cs==="atk"?b.atk-a.atk:rank[b.rare]-rank[a.rare]||b.lv-a.lv);
   const chip=(a,v,cur,n)=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?"sel":""}">${n}</button>`;
   /* 期間中の衣装を持っている(着ている)団員 */
-  const ev=eventNow(),upNow=id=>!!ev&&(SKINS[id]||[]).some(x=>x.ev===ev[0]&&(x.free||(S.skinOwn||[]).includes(x.id)));
+  const ev=eventNow(),upNow=id=>!!ev&&(SKINS[id]||[]).some(x=>x.ev===ev[0]&&(x.free||hasSkin(x.id)));
   const card=u=>`<button class="ccard ${u.rare}" data-a="open" data-v="${u.id}"><div class="pic">${art(akey(u))}</div><em>${RL(u.rare)}</em>${upNow(u.id)?'<span class="upb">ステータスUP中！</span>':""}<i class="dotc c${u.col}">${COL[u.col]}</i>${S.party.includes(u.id)?'<u>編成中</u>':""}${S.lend===u.id?'<u class="lent">貸し出し中</u>':""}<b>${u.name}</b>${lvUp[u.id]?`<i class="lvb">▲Lv+${lvUp[u.id]}</i>`:""}<small>${starTx(u.star)}</small><small>Lv ${u.lv}　攻 ${fmt(u.atk)}</small></button>`;
   return `<div class="box"><p>編成 ${S.party.length}/4人<span class="sub">（タップでくわしく・長押しドラッグで入れ替え）</span></p><div class="slots">${[0,1,2,3].map(i=>{const id=S.party[i];return id?`<button class="slot ${CH[id].rare}" data-a="open" data-v="${id}">${art(akey(own(id)))}<span>${own(id).name}</span><small class="sinfo"><i class="dotc c${own(id).col}">${COL[own(id).col]}</i>Lv${own(id).lv} 攻${fmt(own(id).atk)}</small></button>`:'<button class="slot empty" data-a="slotadd" aria-label="団員を編成する">＋</button>'}).join("")}</div>
   <p class="foeinfo">いまの敵 ${tag(B.e.col)}　有利な ${tag((B.e.col+1)%3)} は編成に <b>${team().filter(u=>u.col===(B.e.col+1)%3).length}人</b></p><div class="wide"><button data-a="best">おまかせ編成</button><button data-a="allup" class="main">まとめて強化</button></div></div>
@@ -918,16 +933,44 @@ event(){
   <button class="main" data-a="raid" ${left<=0?"disabled":""}>挑戦する(今日あと${left}回)</button><p class="sub">挑戦ごとに💎50。ベストは「ギルド」のランキングに載ります。</p></div>`+rankingHtml();
 },
 guild(){
-  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><label class="sub">貸し出す団員（タップで選ぶ）</label><p class="sub">貸し出している間、その団員は編成できません。編成中の子を貸すと編成から外れます。</p>${S.lend?`<p class="line">貸し出し中：<b class="gold">${CH[S.lend].name}</b></p><button data-a="unlend">貸し出しをやめる</button>`:""}${lendHTML()}
-  ${S.lend?`<textarea id="mycode" readonly rows="4" onclick="this.select()">${myCode()}</textarea><button data-a="copy">コードをコピー</button><p class="sub">このコードを友達に送ると、友達があなたの団員を借りられます。強化やスコア更新のあとは送り直してください。</p>`:'<p class="sub">団員を貸し出すと、友達に送るコードが出ます。</p>'}</div>
-  <div class="box"><h2>友達を登録</h2><textarea id="fcode" rows="3" placeholder="友達のコードをはりつけ"></textarea><button class="main" data-a="add">登録・更新</button></div>
-  <div class="box"><h2>ギルドメンバー</h2>${S.guild.length?S.guild.map((g,i)=>`<div class="row">${face({...CH[g.c],evo:g.e})}<div class="grow"><b>${esc(g.n)}</b> <span class="gst ${S.helper===i?"on":""}">${S.helper===i?"借りている":"借りていない"}</span> <span class="gst ${g.w===week()?"ok":""}">${g.w===week()?"今週の記録あり":"記録が古い"}</span><div class="sub">${g.e&&EVO[g.c]?EVO[g.c].name:CH[g.c].name} Lv${g.l} ★${g.s}</div></div><button data-a="borrow" data-v="${i}" class="${S.helper===i?"main":""}">${S.helper===i?"貸出中":"借りる"}</button><button data-a="del" data-v="${i}">✕</button></div>`).join(""):'<p class="sub">まだだれもいません。コードを交換すると増えます。</p>'}<p class="sub">借りた団員のLvは、自分の団の最高Lv+10まで。</p></div>`+rankingHtml();
+  const a=accOn()&&accGet(),l=bInfo?bInfo.players:[],me=a?a.n.toLowerCase():"";
+  const mine=l.find(p=>p.name.toLowerCase()===me),bor=S.bor&&CH[S.bor.c]?S.bor:null;
+  const rows=l.filter(p=>p!==mine&&p.lend&&CH[p.lend.c]).sort((x,y)=>(!!x.by&&x.by.toLowerCase()!==me)-(!!y.by&&y.by.toLowerCase()!==me)||y.lend.l-x.lend.l);
+  const list=!accOn()?'<p class="sub">公開版のページで使えます。</p>':!a?'<p class="sub">アカウント(設定のパスコード)ができると使えます。</p>':!bInfo?`<p class="sub">${bMsg?esc(bMsg):"読み込み中…"}</p>`
+    :rows.length?rows.map(p=>{const c=CH[p.lend.c],is=p.by.toLowerCase()===me&&me;return `<div class="row">${face(c)}<div class="grow"><b>${esc(p.name)}</b> ${is?'<span class="gst on">借りている</span>':p.by?`<span class="gst">${esc(p.by)}さんが借りています</span>`:'<span class="gst ok">借りられます</span>'}<div class="sub">${c.name} Lv${p.lend.l} ★${p.lend.s}</div></div>${is?'<button class="main" data-a="giveback">返す</button>':`<button data-a="borrow" data-v="${esc(p.name)}" ${p.by||bBusy?"disabled":""}>${p.by?"貸出中":"借りる"}</button>`}</div>`}).join(""):'<p class="sub">いま貸し出している人はいません。</p>';
+  return `<div class="box"><h2>自分の団員証</h2><label class="sub">団長の名前</label><input id="gname" maxlength="10" value="${esc(S.name)}"><p class="line">戦闘力 <b class="gold">${fmt(myPower())}</b></p><label class="sub">貸し出す団員（タップで選ぶ）</label><p class="sub">貸し出すと、全員の一覧に出ます。貸し出している間、その団員は編成できません。編成中の子を貸すと編成から外れます。</p>${S.lend?`<p class="line">貸し出し中：<b class="gold">${CH[S.lend].name}</b>${mine&&mine.by?`（${esc(mine.by)}さんが借りています）`:""}</p><button data-a="unlend">貸し出しをやめる</button>`:""}${lendHTML()}</div>
+  <div class="box"><h2>貸し出し中の団員（全員）</h2><p class="sub">早い者勝ちで、借りられるのは1人1体まで。借りた団員のLvは、自分の団の最高Lv+10まで。3日ゲームを開かないと自動で返却されます。</p>${bor&&bInfo&&!bInfo.borrowed?"":bor?`<p class="line">借り中：<b class="gold">${esc(bor.n)}さんの${CH[bor.c].name}</b></p>`:""}${bInfo&&bMsg?`<p class="line">${esc(bMsg)}</p>`:""}${list}${a?'<div class="wide"><button data-a="breload">一覧を更新</button></div>':""}</div>`+rankingHtml();
 },
 };
 function rankingHtml(){
-  const l=[{n:S.name+"(自分)",sc:S.ev.best},...S.guild.map(g=>({n:g.n,sc:g.w===week()?g.sc:0}))].sort((a,b)=>b.sc-a.sc);
-  return `<div class="box"><h2>ギルド内ランキング(今週)</h2>${l.map((r,i)=>`<div class="row"><b>${i+1}位</b><div class="grow">${esc(r.n)}</div><b class="gold">${fmt(r.sc)}</b></div>`).join("")}</div>`;
+  if(!bInfo)return "";
+  const me=(accGet()?.n||"").toLowerCase(),self=p=>p.name.toLowerCase()===me;
+  const row=(p,i,v)=>`<div class="row"><b>${i+1}位</b><div class="grow">${esc(p.name)}${self(p)?"（自分）":""}<div class="sub">ステージ${p.stage}</div></div><b class="gold">${v}</b></div>`;
+  const pw=p=>self(p)?myPower():p.power,sc=p=>self(p)?S.ev.best:p.week===String(week())?p.score:0;
+  return `<div class="box"><h2>⚔️ 戦闘力ランキング（全員 ${bInfo.players.length}人）</h2>${[...bInfo.players].sort((a,b)=>pw(b)-pw(a)).map((p,i)=>row(p,i,pw(p)?fmt(pw(p)):"—")).join("")}<p class="sub">「—」の人は、更新後にまだゲームを開いていません。</p></div>
+  <div class="box"><h2>イベントスコア(今週・全員)</h2>${[...bInfo.players].sort((a,b)=>sc(b)-sc(a)).map((p,i)=>row(p,i,fmt(sc(p)))).join("")}</div>`;
 }
+/* ===== みんなの団員証(サーバー) ===== */
+let bInfo=null,bAt=0,bBusy=false,bMsg="";
+const powerOf=u=>u.atk+u.heal*1.5+u.hp*.05;
+function myPower(){return Math.round(S.party.reduce((s,id)=>{const o=S.own[id];return o&&CH[id]?s+powerOf(unit(id,o.lv,o.star,o.evo)):s},0))}
+function myCard(){return{pw:myPower()}}
+const bDraw=()=>{if(curTab==="guild"&&!$("#detail")&&document.activeElement?.id!=="gname"){const y=scrollY;render();scrollTo(0,y)}};
+async function bFetch(act,target){
+  const a=accOn()&&accGet();
+  if(!a){if(S.bor){S.bor=null;if(B)newBattle()}return}
+  if(bBusy||accLocked)return;
+  bBusy=true;bAt=Date.now();
+  try{
+    const r=await accCall({act:act||"board",name:a.n,code:a.c,target});
+    if(!r.ok||!r.players){bMsg=r.error==="auth"?ACC_ERR.auth:"一覧を読み込めませんでした";return}
+    bInfo=r;
+    bMsg=r.error==="taken"?"先に借りられました":r.error==="gone"?"その団員は貸し出しをやめています":"";
+    const p=r.players.find(x=>x.name===r.borrowed),g=p&&p.lend&&CH[p.lend.c]?{n:p.name,c:p.lend.c,l:p.lend.l,s:p.lend.s}:null;
+    if(JSON.stringify(g)!==JSON.stringify(S.bor||null)){S.bor=g;if(B)newBattle();save()}
+  }finally{bBusy=false;bDraw()}
+}
+setTimeout(()=>bFetch(),4000);setInterval(()=>{if(Date.now()-bAt>(curTab==="guild"||S.bor?30000:300000)||(curTab==="guild"&&!bInfo&&Date.now()-bAt>5000))bFetch()},3000);
 function scenery(){return ""}
 function scene(){const el=$("#stage");if(!el)return;let g=el.querySelector(".bgl");if(!g){g=document.createElement("div");g.className="bgl";el.prepend(g)}g.style.backgroundImage=`url(${BGS[((S.stage-1)/5|0)%4]})`;el.classList.toggle("calm",!!soft)}
 function attack(i){const a=$("#al"+i);if(a){a.classList.remove("atk");void a.offsetWidth;a.classList.add("atk")}}
@@ -943,7 +986,8 @@ function lostView(){
 }
 function updateHome(){
   if(curTab!=="home"||!$("#et"))return;const e=B.e;lostView();
-  $("#et").innerHTML=`<b>${e.boss?"👑ボス：":""}${e.name}</b> ${tag(e.col)}`;
+  $("#et").innerHTML=`<b>${e.boss?"👑ボス：":""}${e.name}</b> ${tag(e.col)}${B.foe2?' <span class="duon">あと2体</span>':""}`;
+  $("#stage").classList.toggle("duo",!!B.foe2);$("#ef2").innerHTML=B.foe2?mon(B.foe2.e.face,B.foe2.e.name):"";
   const good=(e.col+1)%3,has=B.t.some(u=>u.col===good);$("#hint").innerHTML=`<span class="adchip ${has?"ok":""}">有利 ${tag(good)} 1.5倍　${has?"✔ 編成にいます":"✖ 編成にいません"}</span>`;$("#ef").innerHTML=mon(e.face,e.name);$("#enemy").className=e.boss?"boss":"";scene();
   const n=$("#nb");n.textContent=S.auto?"自動で先へ：ON":S.stage<S.best?"▶ 自動で先へ進む":"自動で先へ：OFF";n.className=S.auto?"":"main";
   n.dataset.a="next";if(training()){n.textContent=`👑 ${S.lost.boss?"ボス":"次"}に再挑戦`;n.className="main rebtn";n.dataset.a="retry"}
@@ -972,13 +1016,6 @@ const loginGem=()=>[150,150,200,200,250,300,600][S.login.n%7];
 const lendOpen={};
 const lendHTML=()=>{const rk={R:0,SR:1,SSR:2,GR:3},ids=Object.keys(S.own).sort((a,b)=>rk[CH[b].rare]-rk[CH[a].rare]||S.own[b].lv-S.own[a].lv);
   return [["神寝",c=>c.base],["ぐうたら",c=>!c.base&&!c.g],["ガールズ",c=>c.g==="girl"],["ボーイズ",c=>c.g==="boy"]].map(([t,f])=>{const l=ids.filter(i=>f(CH[i]));return l.length?`<details class="lendfold" ${(lendOpen[t]??(S.lend?l.includes(S.lend):t==="ぐうたら"))?"open":""} ontoggle="lendOpen['${t}']=this.open"><summary class="lendh">${t}（${l.length}人）${l.includes(S.lend)?`<small>✔ ${CH[S.lend].name}</small>`:""}</summary><div class="lendgrid">${l.map(id=>`<button data-a="lend" data-v="${id}" class="${CH[id].rare}${S.lend===id?" sel":""}"><span>${art(id)}</span><b>${CH[id].name}</b><small><i class="rb ${CH[id].rare}">${RL(CH[id].rare)}</i> Lv${S.own[id].lv}</small></button>`).join("")}</div></details>`:""}).join("")};
-const myCode=()=>{const o=S.own[S.lend];if(!o)return"";return "GUTA-"+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({n:S.name,c:S.lend,l:o.lv,s:o.star,e:0,sc:Math.floor(S.ev.best),w:week()}))))};
-function readCode(t){
-  try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.trim().replace(/^GUTA-/,"")),c=>c.charCodeAt(0))));
-    if(j.e&&Object.hasOwn(CH,j.c+"2")){j.c+="2";j.e=0}if(!Object.hasOwn(CH,j.c))return null;const int=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||a));
-    return{n:String(j.n).slice(0,10)||"ななし",c:j.c,l:int(j.l,1,300),s:int(j.s,1,CH[j.c].base?MAXS:5),e:j.e?1:0,sc:int(j.sc,0,1e18),w:int(j.w,0,1e6)};
-  }catch(e){return null}
-}
 /* ===== ガチャ ===== */
 const eventNext=()=>{const n=mmdd();return EVG.slice().sort((a,b)=>((a[1]-n+1300)%1300)-((b[1]-n+1300)%1300))[0]};
 const md=v=>Math.floor(v/100)+"/"+v%100;
@@ -1028,13 +1065,9 @@ const A={
     if(i>=0){if(S.party.length<2){setTimeout(()=>modal('<h2>貸し出せません</h2><p class="line">編成がこの団員だけです。ほかの団員を編成してから貸し出してね。</p><button class="main" data-a="close">OK</button>'),0);return}S.party.splice(i,1);newBattle()}
     S.lend=v},
   unlend:()=>{S.lend=""},
-  copy:()=>{const t=$("#mycode");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand("copy"));shoutCopy=true;setTimeout(()=>toast("コードを全部コピーしました"),0)},
-  add:()=>{const g=readCode($("#fcode").value);if(!g)return modal('<p class="line">コードが読み取れません。全部コピーできているか確認してください。</p><button data-a="close">OK</button>');
-    pendingG=g;const lv=Math.min(g.l,Math.max(...Object.values(S.own).map(o=>o.lv))+10),u=unit(g.c,lv,g.s,g.e,true);
-    modal(`<h2>この友達を登録する？</h2><div class="row">${face({...CH[g.c],evo:g.e})}<div class="grow"><b>${esc(g.n)}</b><div class="sub">${u.name} Lv${lv} ★${g.s}</div></div></div><p class="line">借りると編成に助っ人が1人増えます<br>攻撃 <b class="gold">+${fmt(u.atk)}</b>　体力 <b class="gold">+${fmt(u.hp)}</b></p><div class="wide"><button class="main" data-a="addok">登録する</button><button data-a="close">やめる</button></div>`)},
-  addok:()=>{const g=pendingG;if(!g)return;const i=S.guild.findIndex(x=>x.n===g.n);if(i>=0)S.guild[i]=g;else if(S.guild.length<20)S.guild.push(g);pendingG=null;$("#modal").style.display="none";refresh()},
-  borrow:v=>{S.helper=S.helper===+v?null:+v;newBattle()},
-  del:v=>{const i=+v;S.guild.splice(i,1);if(S.helper===i)S.helper=null;else if(S.helper>i)S.helper--;newBattle()},
+  borrow:v=>{bMsg="";bFetch("borrow",v)},
+  giveback:()=>{bMsg="";bFetch("giveback")},
+  breload:()=>{bMsg="";bFetch()},
 };
 let shoutCopy=false,pendingG=null;
 document.addEventListener("click",ev=>{
@@ -1083,7 +1116,7 @@ addEventListener("pointerup",ev=>{if(!d)return;if(!d.ghost)return end();
 addEventListener("click",ev=>{if(Date.now()<block){block=0;ev.preventDefault();ev.stopImmediatePropagation()}},true);
 }
 const setName=v=>{S.name=String(v).trim().slice(0,10)||"ななし団長"};
-document.addEventListener("change",ev=>{const id=ev.target.id;if(id!=="gname"&&id!=="setname")return;setName(ev.target.value);save();if(id==="gname"&&$("#mycode"))$("#mycode").value=myCode()});
+document.addEventListener("change",ev=>{const id=ev.target.id;if(id!=="gname"&&id!=="setname")return;setName(ev.target.value);save()});
 function help(n=0){const P=[["⚔️","放置で強くなる",'戦いは自動。たまったコインで<b class="gold">まとめて強化</b>。<br>5ステージごとのボスは30秒以内に倒そう。'],["👆","タップと総攻撃",'戦闘画面を<b class="gold">タップで追撃</b>。<br>ゲージがたまったら<b class="gold">総攻撃</b>！'],["🎁","ガチャと相性",'💎がたまったらガチャ。<br>色の相性は <b class="gold">赤→緑→青→赤</b>。']],c=P[n];
   modal(`<div class="hcard"><i>${c[0]}</i><h2>${c[1]}</h2><p class="line">${c[2]}</p><div class="hdots">${P.map((_,k)=>`<u class="${k===n?"on":""}"></u>`).join("")}</div></div>${n<2?`<div class="wide"><button class="main" data-a="help" data-v="${n+1}">次へ</button><button data-a="close">とばす</button></div>`:'<button class="main big" data-a="close">はじめる！</button>'}<p class="sub">音の大きさや種類は、右上の⚙️で変えられます。</p>`)}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")A.close()});
@@ -1453,7 +1486,7 @@ A.pull=v=>{const[c,ban=""]=String(v).split(":"),n=+c,cost=150*n;gb=ban;if(S.gem<
 /* --- 進化 --- */
 A.evo=async v=>{const o=S.own[v],x=EVO[v],id2=v+"2",had=x&&S.own[id2];if(!o||!x||o.star<x.star||(had&&had.star>=MAXS))return;
   if(had){had.star++;had.lv=Math.max(had.lv,o.lv)}else S.own[id2]={lv:o.lv,star:5};
-  delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=S.party.includes(id2)?"":id2;dt=id2;refresh();save();
+  delete S.own[v];const i=S.party.indexOf(v);if(i>=0){if(S.party.includes(id2))S.party.splice(i,1);else S.party[i]=id2}if(S.lend===v)S.lend=S.party.includes(id2)?"":id2;if(S.skin&&S.skin[v]&&SKINS[id2])S.skin[id2]=skinTwin(S.skin[v]);dt=id2;refresh();save();
   const note=had?`★が1つ増えた！（★${had.star}）`:"攻撃と体力が2倍・レア度が神寝に！";
   const s=add(document.body,"summon evo",`<div class="rays"></div><div class="stagebox"><div class="hero glow">${art(v)}</div></div>`);
   SE.charge();await wait(700);shake(s,2);burst(innerWidth/2,innerHeight*.42,["#fff3b0","#8be38b"],60,8);await wait(600);add(s,"flash","",600);SE.boom();shake(s,3);
@@ -1499,11 +1532,11 @@ for(const k of["allup","up","up10"]){const f=A[k];A[k]=v=>{const lv=Object.fromE
   const q=team().reduce((s,u)=>s+u.atk,0),names=Object.keys(up).map(i=>`${CH[i].name} +${up[i]}`).join("、");toast(`団の火力 +${fmt(q-p)}<small>Lv：${names}</small>`)}}
 const skinModal=id=>{const o=S.own[id],u=unit(id,o.lv,o.star,o.evo),key=akey(u),now=skinned(key),list=[{id:key,name:"いつもの",free:true},...(SKINS[key]||[])];
   const thumb=k=>IMG[k]?`<img class="art-img" src="${IMG[k]}" alt="">`:art(k);
-  modal(`<h2>👕 ${u.name}の着せ替え</h2><div class="skins">${list.map(x=>{const has=x.free||(S.skinOwn||[]).includes(x.id),on=now===x.id;return `<button data-a="${has?"wear":"buyskin"}" data-v="${id}:${x.id}" class="${on?"main":""}" ${has||(x.cost&&(S.coin||0)>=x.cost)?"":"disabled"}><span class="sthumb">${x.id===key?(IMG[key]?`<img class="art-img" src="${IMG[key]}" alt="">`:""):thumb(x.id)}</span>${x.name}<small>${on?"着ています":has?"着る":x.cost?"🎟️"+x.cost+"で開放":"未入手"}</small></button>`}).join("")}</div>
+  modal(`<h2>👕 ${u.name}の着せ替え</h2><div class="skins">${list.map(x=>{const has=x.free||hasSkin(x.id),on=now===x.id;return `<button data-a="${has?"wear":"buyskin"}" data-v="${id}:${x.id}" class="${on?"main":""}" ${has||(x.cost&&(S.coin||0)>=x.cost)?"":"disabled"}><span class="sthumb">${x.id===key?(IMG[key]?`<img class="art-img" src="${IMG[key]}" alt="">`:""):thumb(x.id)}</span>${x.name}<small>${on?"着ています":has?"着る":x.cost?"🎟️"+x.cost+"で開放":"未入手"}</small></button>`}).join("")}</div>
   ${list.some(x=>x.ev)?`<p class="sub">衣装は、そのイベントの期間中に着ると<b class="gold">全ステータス10%アップ</b>${list.some(x=>x.ev&&x.ev===eventNow()?.[0])?"（いま期間中！）":""}</p>`:""}
   ${list.some(x=>x.cost)?`<p class="sub">いま 🎟️${S.coin||0}（ガールズ・ボーイズ召喚を引くと増えます）</p>`:""}${list.length<2?'<p class="sub">新しい見た目は準備中です。増えるとここで選べます。</p>':""}<button data-a="close">とじる</button>`)};
 A.skin=skinModal;
-A.buyskin=v=>{const[id,k]=v.split(":"),x=(SKINS[id]||[]).find(x=>x.id===k);if(!x||(S.coin||0)<x.cost||(S.skinOwn||[]).includes(k))return;S.coin-=x.cost;(S.skinOwn=S.skinOwn||[]).push(k);SE.up();A.wear(v)};
+A.buyskin=v=>{const[id,k]=v.split(":"),x=(SKINS[id]||[]).find(x=>x.id===k);if(!x||(S.coin||0)<x.cost||hasSkin(k))return;S.coin-=x.cost;(S.skinOwn=S.skinOwn||[]).push(k);SE.up();A.wear(v)};
 A.wear=v=>{const[id,k]=v.split(":"),o=S.own[id],key=akey(unit(id,o.lv,o.star,o.evo));S.skin=S.skin||{};if(k===key)delete S.skin[key];else S.skin[key]=k;save();refresh();render();skinModal(id)};
 A.lineup=v=>{const ban=gb=v||"",pool=CHARS.filter(c=>(c.g||"")===ban),rate={SSR:3,SR:17,R:80};
   modal(`<h2>📋 ${ban?(ban==="girl"?"ガールズ":"ボーイズ"):"ぐうたら"}召喚の中身</h2>${["SSR","SR","R"].map(r=>{const l=pool.filter(c=>c.rare===r);return `<p class="line"><b class="rb ${r}">${r}</b> 合計${rate[r]}%（1人あたり ${(rate[r]/l.length).toFixed(1)}%）</p><div class="lineup">${l.map(c=>{const o=S.own[c.id];return `<div class="lu ${r}"><div class="pic">${art(c.id)}</div><b>${c.name}</b><small>${c.skill}</small><small>${o?"★"+o.star+" 入手済":S.own[c.id+"2"]?"神寝に進化":"未入手"}</small></div>`}).join("")}</div>`}).join("")}<button data-a="close">とじる</button>`)};
@@ -1683,6 +1716,7 @@ function tHTML(){
   const t=tInfo,l=t.last;
   return head+`<p class="line">${tMD(t.month)}の参加者 <b class="gold">${t.count}人</b></p>`
     +(t.joined?'<p class="line gold">✔ 参加中</p><p class="sub">月末まで、最後に保存された編成で戦います。負けても何も失いません。</p>':`<button class="main" data-a="tjoin">${+t.month.split("-")[1]}月の大会に参加する</button><p class="sub">参加すると、ユーザー名が結果の順位表に載ります。</p>`)
+    +(t.members&&t.members.length?`<p class="sub lendh">参加者一覧</p><p class="line">${t.members.map(esc).join("、")}</p>`:"")
     +(tMsg?`<p class="line">${esc(tMsg)}</p>`:"")
     +(l?`<p class="sub lendh">${tMD(l.month)}の結果（${l.count}人）</p>${l.winners.length?"":'<p class="sub">参加が2人に満たなかったので、優勝はありません。</p>'}${l.ranking.map((x,i)=>`<p class="line">${l.winners.includes(x.name)?"👑":(i+1)+"位"}　${esc(x.name)}　<b class="gold">${x.points}点</b> <small>${x.win}勝${x.lose}敗${x.draw}分</small></p>`).join("")}`:"")+'</div>';
 }
